@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Platform on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/platform/</link><description>Recent content in Platform on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 27 Sep 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/platform/atom.xml" rel="self" type="application/rss+xml"/><item><title>AppLab - An Application Deployment Platform Better Suited to VibeCoding</title><link>https://www.chenshaowen.com/en/blog/applab.html</link><pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 27 Sep 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/applab.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This is an open-source project: &lt;a href="https://github.com/shaowenchen/applab"&gt;https://github.com/shaowenchen/applab&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-building-an-application-with-applab"&gt;1. Building an Application with AppLab&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Clone the repository&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone https://x:xxx@applab.chenshaowen.com/applab/git/app.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Let the Agent build it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;claude
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Once you describe what you need, just sit back and wait — you will see output like this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;span class="lnt"&gt;28
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;构建成功，镜像已产出（shaowenchen/applab:demo-myapp1-cb6c88944e41）。但 deploy 那次只是触发了构建，应用还没部署。再部署一次复用这个镜像。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 3s, ran &lt;span class="m"&gt;2&lt;/span&gt; shell commands
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;部署成功：1/1 就绪，0 次重启。现在对线上地址做端到端验证。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;线上服务已跑起来。现在测完整的上传→列表→下载→删除链路，重点验证中文文件名（走 filename*）和二进制的类型嗅探。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;路径里的空格把我的 curl 参数拆散了，换个无空格的临时文件名。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;⏺ Running &lt;span class="m"&gt;1&lt;/span&gt; shell command…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ⎿ $ &lt;span class="nv"&gt;BASE&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://applab.chenshaowen.com/applab/apps/myapp1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;hello 文件上传\n第二行\n&amp;#39;&lt;/span&gt; &amp;gt; /tmp/src.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nv"&gt;NAME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;python3 -c &lt;span class="s2"&gt;&amp;#34;import urllib.parse;print(urllib.parse.quote(&amp;#39;测试 文档.txt&amp;#39;))&amp;#34;&lt;/span&gt;&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;=== 上传中文名文本 ===&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; curl -sS -X POST &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$BASE&lt;/span&gt;&lt;span class="s2"&gt;/api/upload?name=&lt;/span&gt;&lt;span class="nv"&gt;$NAME&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; -H &lt;span class="s2"&gt;&amp;#34;Content-Type: text/plain&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --data-binary @/tm…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✶ 部署上线… &lt;span class="o"&gt;(&lt;/span&gt;5m 42s · ↓ 61.0k tokens · thinking with medium effort&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 用 Python 重写文件上传服务
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改 Dockerfile 为单阶段 Python 构建
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改前端上传为原始请求体
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 删除 Go 源码并更新 README
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;◼ 推送构建并部署上线
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;No need to switch back and forth between a web console and an Agent — a Git repository and a single CLI are enough to complete the full development and deployment of an application.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AppLab</category><category>VibeCoding</category><category>AI Agent</category><category>Platform</category><category>Deployment</category><category>R&amp;D</category></item><item><title>Will the Middle Platform Disappear Under AI Agents?</title><link>https://www.chenshaowen.com/en/blog/will-middle-platform-disappear-under-ai-agent.html</link><pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 20 Aug 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/will-middle-platform-disappear-under-ai-agent.html</guid><description>&lt;h2 id="1-business-bypasses-the-middle-platform"&gt;1. Business Bypasses the Middle Platform&lt;/h2&gt;
+&lt;p&gt;At the moment I work on Infra at a fairly large AI middle-platform team. After a department meeting early this year, I started wondering whether the middle platform would disappear.&lt;/p&gt;
+&lt;p&gt;OpenClaw was very popular at the time. Business colleagues using OpenClaw with a large model could already get a great many things done without cooperating with other teams — the division of labor disappeared. Non-AI departments vibe-coded general-purpose Agents out of open-source projects for the whole company to use — the barrier to entry disappeared too.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>Agent</category><category>Middle Platform</category><category>Platform</category><category>Thoughts</category><category>R&amp;D</category></item><item><title>Transforming the Operations System with an Event Bus</title><link>https://www.chenshaowen.com/en/blog/transform-ops-system-using-event-bus.html</link><pubDate>Fri, 17 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Fri, 17 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/transform-ops-system-using-event-bus.html</guid><description>&lt;h2 id="1-an-operations-service-system-that-has-piled-up-beyond-repair"&gt;1. An Operations Service System That Has Piled Up Beyond Repair&lt;/h2&gt;
+&lt;p&gt;Developing a corresponding operations service for a clear operations need, so that operations and business users can use it, is entirely reasonable. But if you are satisfied with only that, the following situation easily appears:&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2023/02/event-1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Users constantly look for the entry point of each system, jumping back and forth between systems, busy hunting for buttons and copying parameters.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Operations System</category><category>PaaS</category><category>Platform</category><category>Event</category><category>Architecture</category><category>Thoughts</category><category>Event-Driven</category><category>Learning</category><category>Automation</category></item><item><title>Some Thoughts on Platform Construction</title><link>https://www.chenshaowen.com/en/blog/some-thoughts-on-the-construction-of-platform.html</link><pubDate>Wed, 31 Aug 2022 00:00:00 +0000</pubDate><atom:modified>Wed, 31 Aug 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/some-thoughts-on-the-construction-of-platform.html</guid><description>&lt;h2 id="1-only-platformization-lets-you-go-further"&gt;1. Only Platformization Lets You Go Further&lt;/h2&gt;
+&lt;p&gt;As long as you respond to the market a little faster than your competitors and live a little longer, you can win more room to survive. A brilliant business model or market opportunity is more like magic: it can grow a company fast, but it is not something human effort can control. What we can do is polish our tools and platforms, so that when the wind rises we can change with it — with a little mastery, we can ride it straight up.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Platform</category><category>Thoughts</category><category>Construction</category><category>PaaS</category><category>R&amp;D</category><category>Operations</category></item><item><title>Application Configuration Management: The Assembly Model and the Template Model</title><link>https://www.chenshaowen.com/en/blog/using-assembly-and-template-model-to-manage-app-config.html</link><pubDate>Wed, 10 Nov 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 10 Nov 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-assembly-and-template-model-to-manage-app-config.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Application configuration management is about the configuration that an application depends on at runtime, which is different from the static configuration of a project. This article is a summary drawn from real development work, offered for your reference; discussion is welcome too.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-about-configuration-management"&gt;1. About Configuration Management&lt;/h2&gt;
+&lt;h3 id="11-terminology"&gt;1.1 Terminology&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Configuration item&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A single key=value pair&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Configuration Management</category><category>PaaS</category><category>Platform</category><category>Configuration</category><category>R&amp;D</category></item><item><title>Cherish the BlueKing You Encounter</title><link>https://www.chenshaowen.com/en/blog/blueking-is-a-platform-worth-having.html</link><pubDate>Sat, 15 May 2021 00:00:00 +0000</pubDate><atom:modified>Sat, 15 May 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/blueking-is-a-platform-worth-having.html</guid><description>&lt;h2 id="1-my-experience-building-platforms"&gt;1. My Experience Building Platforms&lt;/h2&gt;
+&lt;p&gt;After graduation I joined Tencent BlueKing, mainly working on SaaS development. After nearly three years there, I went back to my hometown of Wuhan and joined QingCloud, where I was responsible for DevOps R&amp;amp;D. After nearly two years, I joined a new company, took part in building a business support platform, and thought about how the business side puts Kubernetes into practice.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>PaaS</category><category>BlueKing</category><category>Thoughts</category><category>Platform</category><category>DevOps</category><category>Operations</category></item><item><title>DevOps Platform under Cloud Native</title><link>https://www.chenshaowen.com/en/blog/devops-platform-under-cloud-native.html.html</link><pubDate>Wed, 24 Mar 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 24 Mar 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/devops-platform-under-cloud-native.html.html</guid><description>&lt;h2 id="1-what-is-cloud-native"&gt;1. What Is Cloud Native&lt;/h2&gt;
+&lt;p&gt;Cloud native is a rapidly evolving field.&lt;/p&gt;
+&lt;p&gt;In 2013, Pivotal proposed the concept of cloud native and has continued to interpret it. Below is Pivotal&amp;rsquo;s description of the characteristics of cloud-native architecture:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;2015: 12-Factor, microservices-oriented, anti-fragile&lt;/li&gt;
+&lt;li&gt;2017: Observability, modularity, replaceability, disposability&lt;/li&gt;
+&lt;li&gt;2019: DevOps, continuous delivery, microservices, containers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Many people&amp;rsquo;s first encounter with cloud native may have been through the CNCF. CNCF projects and the landscape are focal points you cannot avoid in cloud native; below is the CNCF&amp;rsquo;s description of the characteristics of cloud native:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>Thoughts</category><category>Cloud Native</category><category>Operations</category><category>Platform</category><category>CICD</category><category>Kubernetes</category></item><item><title>Domain Output Is the Core Competitiveness of PaaS</title><link>https://www.chenshaowen.com/en/blog/domain-knowledge-is-the-key-of-paas.html</link><pubDate>Sat, 12 Jan 2019 00:00:00 +0000</pubDate><atom:modified>Sat, 12 Jan 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/domain-knowledge-is-the-key-of-paas.html</guid><description>&lt;h2 id="1-what-i-am-thinking-about"&gt;1. What I Am Thinking About&lt;/h2&gt;
+&lt;p&gt;At a big company, you get more opportunities to learn about industry trends and take part in industry change.&lt;/p&gt;
+&lt;p&gt;A large platform does not run on the strength of one person or a few people. If it really could, it would not deserve to be called a large platform. One person to a post, each with their own division of labor, coordinating with one another — that is the modern way to manage.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>PaaS</category><category>Thoughts</category><category>Operations</category><category>Platform</category><category>Management</category></item><item><title>Free APP Domain Name Service Provided by the PaaS Platform</title><link>https://www.chenshaowen.com/en/blog/free-app-domain-name-service-of-paas-platform.html</link><pubDate>Tue, 05 Sep 2017 19:00:58 +0000</pubDate><atom:modified>Tue, 05 Sep 2017 19:00:58 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/free-app-domain-name-service-of-paas-platform.html</guid><description>&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Domain&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Google App Engine&lt;/td&gt;
+&lt;td&gt;appspot.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sina App Engine&lt;/td&gt;
+&lt;td&gt;sinaapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Baidu App Engine&lt;/td&gt;
+&lt;td&gt;duapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Heroku&lt;/td&gt;
+&lt;td&gt;herokuapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AWS Elastic Beanstalk&lt;/td&gt;
+&lt;td&gt;elasticbeanstalk.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenShift&lt;/td&gt;
+&lt;td&gt;rhcloud.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DaoCloud&lt;/td&gt;
+&lt;td&gt;daocloud.io second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TenxCloud&lt;/td&gt;
+&lt;td&gt;tenxapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Alauda&lt;/td&gt;
+&lt;td&gt;myalauda.cn second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Domain Names</category><category>Services</category><category>PaaS</category><category>Platform</category><category>Operations</category></item><item><title>Introducing the PaaS Platform App Engine 2.0</title><link>https://www.chenshaowen.com/en/blog/app-engine-2-0.html</link><pubDate>Tue, 04 Apr 2017 15:14:40 +0000</pubDate><atom:modified>Tue, 04 Apr 2017 15:14:40 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/app-engine-2-0.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-1.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-2.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-3.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-4.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-5.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-6.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-7.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-8.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-9.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-10-1.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-11.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-12.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-13.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-14.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-15.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-16.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-17.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-18.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-19.png" alt=""&gt;&lt;br /&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2017/04/appengine2-0-20.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Note:&lt;br /&gt;
+A few brief words on a sharing session by a teammate. App Engine frees development from the tedious deployment and configuration process and provides full-fledged automated support services. Its Controller is the brain of App Engine, coordinating and controlling the operation of the whole engine. The slides mainly cover App Engine&amp;rsquo;s design approach and evolution, and also give thought to resource scheduling and failure disaster recovery.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>PaaS</category><category>Architecture</category><category>Platform</category><category>Introduction</category></item></channel></rss>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>标签 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%A0%87%E7%AD%BE/</link><description>Recent content in 标签 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 18 Sep 2021 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%A0%87%E7%AD%BE/atom.xml" rel="self" type="application/rss+xml"/><item><title>多环境下的应用运行时定义</title><link>https://www.chenshaowen.com/blog/the-definition-of-application-runtime-under-multiple-env.html</link><pubDate>Sat, 18 Sep 2021 00:00:00 +0000</pubDate><atom:modified>Sat, 18 Sep 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-definition-of-application-runtime-under-multiple-env.html</guid><description>&lt;h2 id="1-为什么需要定义应用运行时"&gt;1. 为什么需要定义应用运行时&lt;/h2&gt;
+&lt;p&gt;运行时更多选择。传统的应用运行时有，物理机、虚拟机、云主机。容器时代，常见的运行时有 Docker、Kubernetes。这些运行时，提供给我们的不再是一个单一的运行时选择。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>标签</category><category>开发</category><category>环境</category><category>运维</category><category>研发</category></item><item><title>Kubernetes 之 Labels、Selectors</title><link>https://www.chenshaowen.com/blog/labels-and-selectors-of-kubernetes.html</link><pubDate>Sun, 04 Aug 2019 00:00:00 +0000</pubDate><atom:modified>Sun, 04 Aug 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/labels-and-selectors-of-kubernetes.html</guid><description>&lt;h2 id="1-labels"&gt;1. Labels&lt;/h2&gt;
+&lt;h3 id="11-什么是-labels"&gt;1.1 什么是 Labels&lt;/h3&gt;
+&lt;p&gt;Labels 是一对关联到对象的键值对。可以在创建对象时，直接添加 Labels ，也可以在创建之后动态修改。&lt;/p&gt;
+&lt;p&gt;Labels 格式:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;labels&amp;#34;&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;key1&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;value1&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nt"&gt;&amp;#34;key2&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;value2&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;格式要求：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Key，不能重复&lt;/li&gt;
+&lt;li&gt;Value，须以字母或数字开头，可以使用字母、数字、连字符、点和下划线，最长63个字符&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-labels-的用途"&gt;1.2 Labels 的用途&lt;/h3&gt;
+&lt;p&gt;用户使用 Labels，对资源对象进行标识、组织和选择。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>学习</category><category>运维</category><category>标签</category><category>选择器</category></item></channel></rss>

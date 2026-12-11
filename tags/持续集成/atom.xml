@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>持续集成 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/</link><description>Recent content in 持续集成 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 05 Aug 2018 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%8C%81%E7%BB%AD%E9%9B%86%E6%88%90/atom.xml" rel="self" type="application/rss+xml"/><item><title>Jenkins 集成 Robot Framework 自动化测试</title><link>https://www.chenshaowen.com/blog/jenkins-integrated-robot-framework-testing.html</link><pubDate>Sun, 05 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 05 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/jenkins-integrated-robot-framework-testing.html</guid><description>&lt;h2 id="1-安装无头浏览器"&gt;1. 安装无头浏览器&lt;/h2&gt;
+&lt;h3 id="11-centos-安装-phantomjs"&gt;1.1 CentOS 安装 Phantomjs&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;下载并解压&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;访问 &lt;a href="http://phantomjs.org/download.html"&gt;Phantomjs&lt;/a&gt; ，找到 &lt;code&gt;Download phantomjs-2.1.1-linux-x86_64.tar.bz2&lt;/code&gt; 的下载链接，并拷贝。&lt;/p&gt;
+&lt;p&gt;在 CentOS 执行命令:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 如果没有安装 bzip2 可能会报错&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install bzip2.x86_64
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar -jxvf phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mv phantomjs-2.1.1-linux-x86_64 /usr/local/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;添加到环境变量&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim /etc/profile
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;在行尾新增，如下内容&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>RobotFramework</category><category>自动化</category><category>持续集成</category><category>测试</category><category>DevOps</category><category>Jenkins</category><category>研发</category></item><item><title>常用的一些 CI 脚本</title><link>https://www.chenshaowen.com/blog/some-common-scripts-in-ci.html</link><pubDate>Tue, 17 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/some-common-scripts-in-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;由于负责小组的 CI 公共事项，经常需要配置 CI 流程，或者帮助其他人解决一些问题，整理了一下常用的 CI 脚本，以方便查阅。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-gitlab-ciyml-结构"&gt;1. &lt;code&gt;.gitlab-ci.yml&lt;/code&gt; 结构&lt;/h2&gt;
+&lt;p&gt;下面是， GitLab CI 的配置文件结构。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>DevOps</category><category>持续集成</category><category>研发</category></item><item><title>GitLab CI 之前端 Webpack 实践</title><link>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</link><pubDate>Wed, 08 Nov 2017 09:15:56 +0000</pubDate><atom:modified>Wed, 08 Nov 2017 09:15:56 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;从 GitLab 8.0 开始，GitLab 开始集成 CI（持续集成） 功能。只需要在服务器上添加一个 Runner，同时在项目中添加一个 .gitlab-ci.yml 文件，就可以进行 CI。在 &lt;a href="https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html"&gt;GitLab 搭建与配置&lt;/a&gt; 中笔者记录了从零开始搭建 GitLab 服务的整个流程。在 &lt;a href="https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html"&gt;GitLab CI 持续集成&lt;/a&gt; 中笔者交代了 GitLab CI 的一些基本概念，并给出了一个简单的 Demo。&lt;br /&gt;
+本文主要讨论的是使用 Git 作为代码仓库时，多人开发的工作模式；在前端开发过程中，如何利用 GitLab-CI 工具，自动化编译 Webpack 项目。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>持续集成</category><category>工具</category><category>DevOps</category><category>GitLab</category><category>CICD</category></item><item><title>Jenkins Pipeline 使用及调试</title><link>https://www.chenshaowen.com/blog/jenkins-pipeline-usging-and-debug.html</link><pubDate>Mon, 14 Aug 2017 13:13:55 +0000</pubDate><atom:modified>Mon, 14 Aug 2017 13:13:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/jenkins-pipeline-usging-and-debug.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;master&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;master 就是 Jenkins 安装和运行的地方，它负责解析 job 脚本，处理任务，调度计算资源。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;agent&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;agent 负责处理从 master 分发的任务，操作实际上是通过 executor 来执行的。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;executor&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;executor 就是执行任务的计算资源，它可以在 master 或者 agent 上运行。多个 executor 也可以合作执行一些任务。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Jenkins</category><category>Pipeline</category><category>持续集成</category><category>DevOps</category><category>CICD</category><category>调试</category><category>研发</category></item><item><title>GitLab CI 持续集成</title><link>https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html</link><pubDate>Sun, 13 Aug 2017 08:03:17 +0000</pubDate><atom:modified>Sun, 13 Aug 2017 08:03:17 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitLab-CI：GitLab 提供的持续集成系统，管理项目的构建状态，通过 GitLab Runner 来执行构建任务。&lt;/li&gt;
+&lt;li&gt;GitLab-Runner：用于执行构建任务，.gitlab-ci.yml 的 script 部分的运行就是由 GitLab-Runner 来完成。&lt;/li&gt;
+&lt;li&gt;.gitlab-ci.yml：在git项目的根目录下的一个文件，记录了一系列的阶段和执行规则。GitLab-CI 在 git push 后会解析它，根据里面的内容调用 GitLab-Runner 来执行。&lt;/li&gt;
+&lt;li&gt;Pipeline：一次 Pipeline 相当于一次构建任务，里面可以包含多个流程，比如安装依赖、运行测试、编译、部署测试服务器、部署生产服务器等流程。&lt;/li&gt;
+&lt;li&gt;Stages：构建阶段，在一次 Pipeline 中可以定义多个 Stages，所有 Stages 会按照顺序运行，如果任何一个 Stage 失败，那么后面的 Stages 不会执行。&lt;/li&gt;
+&lt;li&gt;Jobs：构建任务，每个 Stage 里面执行的任务。一个 Stage 可以有多个 Job ，全部 Job 会并行执行。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-安装-gitlab-runner"&gt;2. 安装 GitLab-Runner&lt;/h2&gt;
+&lt;p&gt;以 Ubuntu 为例：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>DevOps</category><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>工具</category><category>持续集成</category><category>研发</category></item><item><title>GitLab 搭建与配置</title><link>https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html</link><pubDate>Sat, 12 Aug 2017 00:51:07 +0000</pubDate><atom:modified>Sat, 12 Aug 2017 00:51:07 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html</guid><description>&lt;h2 id="1-简介"&gt;1. 简介&lt;/h2&gt;
+&lt;p&gt;GitLab 是一个利用 Ruby on Rails 开发的开源应用程序，实现了自托管的 Git 项目仓库，可通过 Web 界面进行访问公开的或者私人项目。&lt;/p&gt;
+&lt;p&gt;它拥有与 GitHub 类似的功能，能够浏览源代码，管理缺陷和注释。可以管理团队对仓库的访问，它非常易于浏览提交过的版本并提供一个文件历史库。团队成员可以利用内置的简单聊天程序（Wall）进行交流。它还提供一个代码片段收集功能可以轻松实现代码复用，便于日后有需要的时候进行查找。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>管理</category><category>持续集成</category><category>GitLab</category><category>DevOps</category><category>运维</category></item></channel></rss>

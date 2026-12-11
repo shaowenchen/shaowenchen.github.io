@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/OpenCode on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/opencode/</link><description>Recent content in Tags/OpenCode on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 01 Jul 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/opencode/atom.xml" rel="self" type="application/rss+xml"/><item><title>OpenCode Custom Model Configuration and Usage Tips</title><link>https://www.chenshaowen.com/en/blog/opencode-custom-model-config-and-tips.html</link><pubDate>Wed, 01 Jul 2026 00:00:00 +0000</pubDate><atom:modified>Wed, 01 Jul 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/opencode-custom-model-config-and-tips.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;References: &lt;a href="https://opencode.ai/docs/config/"&gt;OpenCode Config&lt;/a&gt;, &lt;a href="https://opencode.ai/docs/providers/"&gt;Providers&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;OpenCode uses the &lt;strong&gt;OpenAI Chat Completions API&lt;/strong&gt;. When connecting to a custom gateway, declare the endpoint and the model list in the &lt;code&gt;provider&lt;/code&gt; block of &lt;code&gt;opencode.jsonc&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id="1-installation-and-configuration-file"&gt;1. Installation and Configuration File&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g opencode-ai
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The user configuration is at &lt;code&gt;~/.config/opencode/opencode.jsonc&lt;/code&gt; by default (&lt;code&gt;opencode.json&lt;/code&gt; also works).&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>OpenCode</category><category>Programming Assistant</category><category>R&amp;D</category></item></channel></rss>

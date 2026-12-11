@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>迁移 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E8%BF%81%E7%A7%BB/</link><description>Recent content in 迁移 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 12 Aug 2024 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E8%BF%81%E7%A7%BB/atom.xml" rel="self" type="application/rss+xml"/><item><title>将 JuiceFS 元数据从 Redis 迁移到 PGSQL</title><link>https://www.chenshaowen.com/blog/migrate-juicefs-metadata-from-redis-to-pgsql.html</link><pubDate>Mon, 12 Aug 2024 00:00:00 +0000</pubDate><atom:modified>Mon, 12 Aug 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/migrate-juicefs-metadata-from-redis-to-pgsql.html</guid><description>&lt;h2 id="1-为什么将元数据存储从-redis-迁移到-pgsql"&gt;1. 为什么将元数据存储从 Redis 迁移到 PGSQL&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;PGSQL 成本低&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Redis 使用内存存储元数据，PGSQL 使用磁盘存储元数据，成本差异显而易见。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;PGSQL 性能可调节&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;不同的 PGSQL 提供了不同的性能 IOPS。如果对性能没有持续高的要求，使用 PGSQL 是不错的选择。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>JuiceFS</category><category>Redis</category><category>PGSQL</category><category>运维</category><category>存储</category><category>学习</category><category>迁移</category><category>元数据</category><category>故障排查</category></item><item><title>迁移 Docker 存储到新的硬盘</title><link>https://www.chenshaowen.com/blog/how-to-migrate-docker-storage-to-new-disk.html</link><pubDate>Thu, 24 Feb 2022 00:00:00 +0000</pubDate><atom:modified>Thu, 24 Feb 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-migrate-docker-storage-to-new-disk.html</guid><description>&lt;h2 id="1-硬盘格式化"&gt;1. 硬盘格式化&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;查看新磁盘&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fdisk -l
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;通常，第二块硬盘的名字会是 &lt;code&gt;/dev/sdb&lt;/code&gt; 。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;磁盘分区&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fdisk /dev/sdb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;会有提示输入参数：&lt;/p&gt;
+&lt;p&gt;command (m for help):n&lt;br /&gt;
+Partition number(1-4):1&lt;br /&gt;
+First cylinder (1-22800,default 1):Enter&lt;br /&gt;
+command (m for help):w&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;格式化磁盘为 ext4&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkfs.ext4 /dev/sdb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;将磁盘挂载到指定目录&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkdir /data
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mount -t ext4 /dev/sdb /data
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;开机自动挂载目录&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;先找到设备的 UUID。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>存储</category><category>运维</category><category>迁移</category><category>故障排查</category></item><item><title>使用 Velero 备份 Kubernetes 集群</title><link>https://www.chenshaowen.com/blog/backup-kubernetes-cluster-using-velero.html</link><pubDate>Wed, 25 Dec 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 25 Dec 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/backup-kubernetes-cluster-using-velero.html</guid><description>&lt;h2 id="1-velero-简介"&gt;1. Velero 简介&lt;/h2&gt;
+&lt;p&gt;Velero 是 heptio 团队（被 VMWare 收购）开源的 Kubernetes 集群备份、迁移工具。&lt;/p&gt;
+&lt;p&gt;Velero 使用对象存储保存集群资源。默认支持的对象存储有 AWS、Azure、GCP ，兼容 S3 协议，也可以通过插件来扩展到其他平台，比如 Aliyun OSS。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Velero</category><category>备份</category><category>运维</category><category>学习</category><category>灾难恢复</category><category>迁移</category><category>集群</category></item><item><title>编写 Python2、Python3 兼容的代码</title><link>https://www.chenshaowen.com/blog/writing-python2-python3-compatible-code.html</link><pubDate>Sat, 20 Oct 2018 14:51:47 +0000</pubDate><atom:modified>Sat, 20 Oct 2018 14:51:47 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/writing-python2-python3-compatible-code.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Python2 到 Python3 是一个较大的版本更新。目前，生产环境依然有大量项目使用的是 Python2。但，这并不意味着项目会一直停留在 Python2，开发者也需要考虑项目对 Python3 的兼容性，以方便迁移，同时也是对新知识的学习。下面是一些学习的知识点整理。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Python</category><category>兼容</category><category>研发</category><category>学习</category><category>迁移</category></item><item><title>如何同步备份 Git 仓库</title><link>https://www.chenshaowen.com/blog/how-to-synchronize-the-backup-of-git-repository.html</link><pubDate>Thu, 19 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 19 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-synchronize-the-backup-of-git-repository.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;由于目前使用的 Git 仓库即将无法使用，需要将仓库代码迁移到新的 Git 仓库。具体操作方法如下：&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;登录新的仓库，然后创建仓库。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;创建后，新仓库地址： &lt;a href="http://gitlab.your-new-domain.com/project.git"&gt;http://gitlab.your-new-domain.com/project.git&lt;/a&gt;&lt;/p&gt;
+&lt;ol start="2"&gt;
+&lt;li&gt;克隆旧仓库镜像到本地：&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --mirror http://gitlab.your-old-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 如果仅需要克隆 Branch 和 Tag，可以使用 --bare 参数替换 --mirror。&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; project.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="3"&gt;
+&lt;li&gt;推送镜像到新仓库&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git remote set-url --push origin http://gitlab.your-new-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git push --mirror
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Tips：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>备份</category><category>迁移</category><category>研发</category><category>运维</category></item><item><title>Python2 VS Python3</title><link>https://www.chenshaowen.com/blog/python2-vs-python3.html</link><pubDate>Fri, 09 Mar 2018 17:22:45 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/python2-vs-python3.html</guid><description>&lt;h2 id="1-python-2-和-3-区别"&gt;1. Python 2 和 3 区别&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特征\版本&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Python 2&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Python 3&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;print 函数化&lt;/td&gt;
+&lt;td style="text-align: center"&gt;print“abc”&lt;/td&gt;
+&lt;td style="text-align: right"&gt;print(&amp;ldquo;abc&amp;rdquo;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;统一类&lt;/td&gt;
+&lt;td style="text-align: center"&gt;旧式类和新式类&lt;/td&gt;
+&lt;td style="text-align: right"&gt;只有新式类&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;浮点运算&lt;/td&gt;
+&lt;td style="text-align: center"&gt;1/2=0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1/2=0.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;字符串格式化&lt;/td&gt;
+&lt;td style="text-align: center"&gt;%,Format&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Format,%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;xrange 替代 range&lt;/td&gt;
+&lt;td style="text-align: center"&gt;xrange&lt;/td&gt;
+&lt;td style="text-align: right"&gt;range&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;long 重命名为 int&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Long,int&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Int&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;包导入&lt;/td&gt;
+&lt;td style="text-align: center"&gt;相对导入&lt;/td&gt;
+&lt;td style="text-align: right"&gt;绝对导入&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;源文件编码&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Ascii&lt;/td&gt;
+&lt;td style="text-align: right"&gt;utf8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Python 官方强烈建议直接学习 Python 3，因为 Python 2 只维护到 2020 年。但是现阶段（2018 年），大量生产环境依然是 Python 2，建议先学 Python 2。同时， Python 2.7 和 Python 3 的差异不超过 10%，在 Python 2 中的 &lt;code&gt;__future__&lt;/code&gt; 库里面包含了大量 Python 3 的特性。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Python</category><category>比较</category><category>研发</category><category>学习</category><category>迁移</category></item><item><title>如何将博客从 Ghost 迁移到 Hexo</title><link>https://www.chenshaowen.com/blog/how-to-migrating-blogs-to-hexo.html</link><pubDate>Sun, 10 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Sun, 10 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-migrating-blogs-to-hexo.html</guid><description>&lt;h2 id="1-hexo-简介"&gt;1. Hexo 简介&lt;/h2&gt;
+&lt;p&gt;Hexo 是使用 Node.js 开发的一个简洁、高效、开源的静态博客生成器。Hexo 能够以非常快的速度将 Markdown 渲染成静态的 HTML 文件。类似于 Jekyll、Ghost、Octopress，可以用于创建博客。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>Hexo</category><category>博客</category><category>Ghost</category><category>运维</category><category>迁移</category></item><item><title>Django-数据迁移的几种方法(附代码)</title><link>https://www.chenshaowen.com/blog/several-methods-of-django-data-migration.html</link><pubDate>Tue, 17 Jan 2017 23:29:15 +0000</pubDate><atom:modified>Tue, 17 Jan 2017 23:29:15 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/several-methods-of-django-data-migration.html</guid><description>&lt;h2 id="1-背景"&gt;1. 背景&lt;/h2&gt;
+&lt;p&gt;在Web开发的过程当中，常会涉及多个环境（本地、测试、正式环境）之间数据的迁移。本文主要探讨在django开发过程中，可能涉及的数据迁移路径，并寻找可行的方法。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>数据</category><category>迁移</category><category>研发</category></item></channel></rss>

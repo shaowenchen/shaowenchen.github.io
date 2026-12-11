@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>命令行 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/</link><description>Recent content in 命令行 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 13 Jul 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/atom.xml" rel="self" type="application/rss+xml"/><item><title>history 命令使用</title><link>https://www.chenshaowen.com/blog/the-use-of-history.html</link><pubDate>Sun, 13 Jul 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 13 Jul 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-use-of-history.html</guid><description>&lt;h2 id="1-history-命令"&gt;1. history 命令&lt;/h2&gt;
+&lt;p&gt;使用 history 命令可以查看当前会话的命令历史记录，当退出 shell 时，命令历史会被保存到对应的历史文件中。&lt;/p&gt;
+&lt;p&gt;如果是 bash，则命令历史会保存在 &lt;code&gt;~/.bash_history&lt;/code&gt; 文件中；如果是 zsh，则保存在 &lt;code&gt;~/.zsh_history&lt;/code&gt; 文件中。也可以使用 &lt;code&gt;HISTFILE&lt;/code&gt; 环境变量来指定历史记录文件的位置，&lt;code&gt;export HISTFILE=/data/ops/bash_history&lt;/code&gt; 。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>history</category><category>命令行</category><category>工具</category><category>Linux</category><category>运维</category></item><item><title>如何配置高效的 Kubernetes 命令行终端</title><link>https://www.chenshaowen.com/blog/how-to-configure-efficient-k8s-terminal.html</link><pubDate>Sat, 16 May 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 16 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-configure-efficient-k8s-terminal.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;磨刀不误砍柴工，无论什么时候，花点时间在工具链上都是值得的。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-自动补全---kubectl"&gt;1. 自动补全 - kubectl&lt;/h2&gt;
+&lt;p&gt;OS X 安装命令：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install bash-complete@2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;不仅仅是 kubectl ，也给其他命令行提供自动补全的命令提示。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>命令行</category><category>工具</category><category>kubectl</category><category>运维</category><category>效率</category><category>学习</category></item><item><title>Homebrew 使用</title><link>https://www.chenshaowen.com/blog/the-use-of-homebrew.html</link><pubDate>Fri, 15 May 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 15 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-use-of-homebrew.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Homebrew 是 OS X 下的包管理工具，类似 CentOS 的 yum ，Ubuntu 的 apt-get 。在 OS X 命令行下，可以通过 brew 和 brew cask 命令安装应用。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-安装-brew-cask"&gt;1. 安装 brew cask&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install brew-cask-completion
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-brew-和-brew-cask-区别"&gt;2. brew 和 brew cask 区别&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;brew&lt;/code&gt; 与 &lt;code&gt;brew cask&lt;/code&gt; 的区别在于偏向的应用类型。brew 更偏向于开发人员，主要安装命令行工具；brew cask 偏向日常用户，主要安装图形界面应用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Homebrew</category><category>MacOS</category><category>命令行</category><category>工具</category><category>运维</category></item><item><title>进阶的 curl 用法</title><link>https://www.chenshaowen.com/blog/the-advanced-usage-of-curl.html</link><pubDate>Thu, 14 May 2020 00:00:00 +0000</pubDate><atom:modified>Thu, 14 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-advanced-usage-of-curl.html</guid><description>&lt;h2 id="1-restful-请求"&gt;1. Restful 请求&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -X POST --data &lt;span class="s1"&gt;&amp;#39;keyword=value&amp;#39;&lt;/span&gt; http://domain.com/mypath/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;-X&lt;/code&gt; 后面还可以是 &lt;code&gt;DELETE&lt;/code&gt; &lt;code&gt;PUT&lt;/code&gt; 等。&lt;/p&gt;
+&lt;h2 id="2-添加头部"&gt;2. 添加头部&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -H &lt;span class="s1"&gt;&amp;#39;Content-Type:application/json&amp;#39;&lt;/span&gt; -H &lt;span class="s1"&gt;&amp;#39;Authorization: bearer MyToken&amp;#39;&lt;/span&gt; http://domain.com/mypath/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-basic-验证访问"&gt;3. Basic 验证访问&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -u username:password http://domain.com/mypath/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="4-下载并执行"&gt;4. 下载并执行&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -sSL http://domain.com/my.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="5-忽略证书校验"&gt;5. 忽略证书校验&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -k https://domain.com/mypath/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="6-设置代理"&gt;6. 设置代理&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -x socks5://proxyuser:proxypassword@proxy.domain.com:8001 https://domain.com/mypath/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="7-指定-host-使用-ip-访问"&gt;7. 指定 Host 使用 IP 访问&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -H &lt;span class="s1"&gt;&amp;#39;Host: www.domain.com&amp;#39;&lt;/span&gt; 1.2.3.4:8000
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description><dc:creator>陈少文</dc:creator><category>curl</category><category>命令行</category><category>Tips</category><category>运维</category><category>学习</category><category>HTTP</category><category>API</category><category>调试</category><category>网络</category></item><item><title>常用 Git 命令</title><link>https://www.chenshaowen.com/blog/common-git-commands.html</link><pubDate>Mon, 18 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Mon, 18 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/common-git-commands.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/git-useful-skills.jpg" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Workspace：工作区，工程文件&lt;/li&gt;
+&lt;li&gt;Index：暂存区，也叫待提交更新区，在提交进入 repo 之前，把所有的更新放在暂存区&lt;/li&gt;
+&lt;li&gt;Local Repository：本地仓库，存放在本地的版本库，HEAD 指向当前的开发分支&lt;/li&gt;
+&lt;li&gt;Remote Repository：远程仓库，远程服务器的版本库&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;基本的 Git 工作流程如下：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>工具</category><category>版本控制</category><category>命令行</category><category>研发</category></item></channel></rss>

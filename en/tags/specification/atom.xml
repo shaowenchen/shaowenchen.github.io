@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Specification on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/specification/</link><description>Recent content in Specification on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 07 Dec 2023 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/specification/atom.xml" rel="self" type="application/rss+xml"/><item><title>My Restful API Specification</title><link>https://www.chenshaowen.com/en/blog/my-restful-api-specification.html</link><pubDate>Thu, 07 Dec 2023 00:00:00 +0000</pubDate><atom:modified>Thu, 07 Dec 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/my-restful-api-specification.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Mainly for standardizing the APIs I write myself, and also to help LLMs understand my APIs better.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-domain"&gt;1. Domain&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Use a dedicated domain whenever possible, for example &lt;code&gt;api.example.com&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-path"&gt;2. Path&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Always use lowercase letters.&lt;/li&gt;
+&lt;li&gt;Do not include an &lt;code&gt;/api&lt;/code&gt; prefix.&lt;/li&gt;
+&lt;li&gt;Do not include file extensions.&lt;/li&gt;
+&lt;li&gt;Do not put &lt;code&gt;/&lt;/code&gt; at the end. For a Restful API, &lt;code&gt;/&lt;/code&gt; separates resource levels, and a trailing &lt;code&gt;/&lt;/code&gt; causes confusion.&lt;/li&gt;
+&lt;li&gt;Use a versioned path &lt;code&gt;/v1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use plural forms, for example &lt;code&gt;/v1/users&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;-&lt;/code&gt; instead of &lt;code&gt;_&lt;/code&gt; for readability, so &lt;code&gt;/v1/mail-tasks&lt;/code&gt; rather than &lt;code&gt;/v1/mail_tasks&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-query"&gt;3. Query&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Name fields in lowercase snake case, for example &lt;code&gt;?first_name=abc&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The total length of a query should stay within 2000 characters.&lt;/li&gt;
+&lt;li&gt;The POST method must not use query parameters.&lt;/li&gt;
+&lt;li&gt;Separate array parameters with commas, for example &lt;code&gt;?ids=1,2,3&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="4-method"&gt;4. Method&lt;/h2&gt;
+&lt;p&gt;Many teams in China use only the GET and POST methods for various reasons, or even only POST. Here I only describe the purpose of each method according to its semantics.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Interface</category><category>API</category><category>R&amp;D</category><category>Specification</category><category>LLM</category></item><item><title>API Interface Specification</title><link>https://www.chenshaowen.com/en/blog/api-interface-specification.html</link><pubDate>Fri, 01 Dec 2017 00:00:00 +0000</pubDate><atom:modified>Fri, 01 Dec 2017 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/api-interface-specification.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In the process of Web application development, backend developers need to deliver API interfaces frequently, and frontend developers need to call API interfaces frequently. To lower communication costs and prevent possible security risks, and following the principle of convention over configuration, it is necessary to standardize the API specification. Restful API is a resource-centric approach to API design, where every operation targets a specific resource. In SaaS development, the Restful API style is recommended; this article mainly discusses some upfront conventions for Restful API in the SaaS development process.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Interface</category><category>API</category><category>R&amp;D</category><category>Specification</category></item></channel></rss>

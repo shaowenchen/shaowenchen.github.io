@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/教程 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%95%99%E7%A8%8B/</link><description>Recent content in Tags/教程 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 11 Oct 2023 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%95%99%E7%A8%8B/atom.xml" rel="self" type="application/rss+xml"/><item><title>FFmpeg 使用简易教程</title><link>https://www.chenshaowen.com/blog/simple-tutorial-on-using-ffmpeg.html</link><pubDate>Wed, 11 Oct 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 11 Oct 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/simple-tutorial-on-using-ffmpeg.html</guid><description>&lt;h2 id="1-安装-ffmpeg"&gt;1. 安装 FFmpeg&lt;/h2&gt;
+&lt;p&gt;macOS 上执行命令:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ffmpeg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-ffmpeg-使用"&gt;2. FFmpeg 使用&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ffmpeg &lt;span class="o"&gt;{&lt;/span&gt;1&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;2&lt;span class="o"&gt;}&lt;/span&gt; -i &lt;span class="o"&gt;{&lt;/span&gt;3&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;4&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;5&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;五个部分的参数依次如下:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;全局参数，&lt;code&gt;-y&lt;/code&gt;、&lt;code&gt;-loglevel&lt;/code&gt;、&lt;code&gt;-preset&lt;/code&gt; 等用来控制的整体行为&lt;/li&gt;
+&lt;li&gt;输入文件参数，&lt;code&gt;-i&lt;/code&gt;、&lt;code&gt;-ss&lt;/code&gt;、&lt;code&gt;-t&lt;/code&gt;、&lt;code&gt;-stream_loop&lt;/code&gt; 等用来控制输入文件的读入方式&lt;/li&gt;
+&lt;li&gt;输入文件，要处理的音视频输入文件路径&lt;/li&gt;
+&lt;li&gt;输出文件参数，&lt;code&gt;-c:v&lt;/code&gt;、&lt;code&gt;-c:a&lt;/code&gt;、&lt;code&gt;-vf&lt;/code&gt;、&lt;code&gt;-af&lt;/code&gt; 等,用来控制输出的编码、过滤方式&lt;/li&gt;
+&lt;li&gt;输出文件，处理后的输出音视频文件路径&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;常见输出参数:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>FFmpeg</category><category>视频</category><category>教程</category><category>工具</category><category>学习</category><category>多媒体</category></item></channel></rss>

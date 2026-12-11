@@ -1,0 +1,957 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tools on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/tools/</link><description>Recent content in Tools on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 26 Feb 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/tools/atom.xml" rel="self" type="application/rss+xml"/><item><title>OpenClaw Installation and Configuration</title><link>https://www.chenshaowen.com/en/blog/installation-and-configuration-of-openclaw.html</link><pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 26 Feb 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/installation-and-configuration-of-openclaw.html</guid><description>&lt;h2 id="1-preparing-the-node-environment"&gt;1. Preparing the Node Environment&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Set the nvm environment variables&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;You need to edit Bash&amp;rsquo;s config file and add the following:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;NVM_DIR&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$HOME&lt;/span&gt;&lt;span class="s2"&gt;/.nvm&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; -s &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/nvm.sh&amp;#34;&lt;/span&gt; &lt;span class="o"&gt;]&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\.&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/nvm.sh&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; -s &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/bash_completion&amp;#34;&lt;/span&gt; &lt;span class="o"&gt;]&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\.&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/bash_completion&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Install Node&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;22&lt;/span&gt; default
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-installing-openclaw"&gt;2. Installing OpenClaw&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install the package&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g openclaw@latest
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Uninstall&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm uninstall -g openclaw
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Set environment variables&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim ~/.openclaw/.env
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You can add &lt;code&gt;KEY=VALUE&lt;/code&gt; entries here for Plugins, Channels, Skills, and so on to use.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>OpenClaw</category><category>AI</category><category>Agent</category><category>LLM</category><category>Tools</category><category>R&amp;D</category><category>Learning</category></item><item><title>Using claude-code on a Server</title><link>https://www.chenshaowen.com/en/blog/using-claude-code-on-server.html</link><pubDate>Fri, 29 Aug 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 29 Aug 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-claude-code-on-server.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The same applies to a desktop environment.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-prepare-the-nodejs-environment"&gt;1. Prepare the node.js environment&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;export NVM_DIR=&amp;#34;$([ -z &amp;#34;${XDG_CONFIG_HOME-}&amp;#34; ] &amp;amp;&amp;amp; printf %s &amp;#34;${HOME}/.nvm&amp;#34; || printf %s &amp;#34;${XDG_CONFIG_HOME}/nvm&amp;#34;)&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;[ -s &amp;#34;$NVM_DIR/nvm.sh&amp;#34; ] &amp;amp;&amp;amp; \. &amp;#34;$NVM_DIR/nvm.sh&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the nvm version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Install node.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Upgrade npm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g npm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-install-claude-code"&gt;2. Install claude-code&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install the package&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g @anthropic-ai/claude-code
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;claude --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1.0.96 &lt;span class="o"&gt;(&lt;/span&gt;Claude Code&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-install-claude-code-router"&gt;3. Install claude-code-router&lt;/h2&gt;
+&lt;p&gt;claude-code can currently only call Claude&amp;rsquo;s API. Using &lt;code&gt;claude-code-router&lt;/code&gt; to start claude-code lets it connect to third-party APIs.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Claude</category><category>CLI</category><category>AI</category><category>LLM</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Using the history Command</title><link>https://www.chenshaowen.com/en/blog/the-use-of-history.html</link><pubDate>Sun, 13 Jul 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 13 Jul 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-use-of-history.html</guid><description>&lt;h2 id="1-the-history-command"&gt;1. The history Command&lt;/h2&gt;
+&lt;p&gt;The history command lets you view the command history of the current session. When you exit the shell, the command history is saved to the corresponding history file.&lt;/p&gt;
+&lt;p&gt;For bash, the command history is saved in the &lt;code&gt;~/.bash_history&lt;/code&gt; file; for zsh, it is saved in &lt;code&gt;~/.zsh_history&lt;/code&gt;. You can also use the &lt;code&gt;HISTFILE&lt;/code&gt; environment variable to specify the location of the history file: &lt;code&gt;export HISTFILE=/data/ops/bash_history&lt;/code&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>history</category><category>Command Line</category><category>Tools</category><category>Linux</category><category>Operations</category></item><item><title>Using Gemini CLI on a Server</title><link>https://www.chenshaowen.com/en/blog/using-gemini-cli-on-server.html</link><pubDate>Fri, 04 Jul 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Jul 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-gemini-cli-on-server.html</guid><description>&lt;h2 id="1-get-the-project-id-and-api-key"&gt;1. Get the Project ID and API Key&lt;/h2&gt;
+&lt;p&gt;Visit &lt;a href="https://aistudio.google.com/apikey"&gt;https://aistudio.google.com/apikey&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/07/aistudio.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Get the project ID and API key, and set them as environment variables&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;export GOOGLE_CLOUD_PROJECT=&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;export GEMINI_API_KEY=&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-prepare-the-nodejs-environment"&gt;2. Prepare the Node.js Environment&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;export NVM_DIR=&amp;#34;$([ -z &amp;#34;${XDG_CONFIG_HOME-}&amp;#34; ] &amp;amp;&amp;amp; printf %s &amp;#34;${HOME}/.nvm&amp;#34; || printf %s &amp;#34;${XDG_CONFIG_HOME}/nvm&amp;#34;)&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;[ -s &amp;#34;$NVM_DIR/nvm.sh&amp;#34; ] &amp;amp;&amp;amp; \. &amp;#34;$NVM_DIR/nvm.sh&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the nvm version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Install node.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Upgrade npm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g npm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-install-gemini"&gt;3. Install gemini&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g @google/gemini-cli
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gemini --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="4-using-gemini"&gt;4. Using gemini&lt;/h2&gt;
+&lt;h3 id="41-interactive"&gt;4.1 Interactive&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gemini
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Output:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Gemini</category><category>CLI</category><category>AI</category><category>LLM</category><category>Learning</category><category>Tools</category><category>Operations</category><category>Programming Assistant</category></item><item><title>Ops v1.0.0 Released</title><link>https://www.chenshaowen.com/en/blog/ops-v1.0.0.html</link><pubDate>Thu, 07 Nov 2024 11:22:55 +0000</pubDate><atom:modified>Thu, 07 Nov 2024 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/ops-v1.0.0.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Based on real production needs, I recently made several important updates to &lt;a href="https://github.com/shaowenchen/ops"&gt;https://github.com/shaowenchen/ops&lt;/a&gt; and released version v1.0.0. Here I mainly introduce the key features of this release.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-support-for-multi-cluster-task-execution"&gt;1. Support for Multi-Cluster Task Execution&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/ops/content/images/ops-multicluster.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;In practice, the recommendation is:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Create the hosts of the current cluster as Hosts&lt;/li&gt;
+&lt;li&gt;You can create multiple Clusters, and the Cluster objects you own are the clusters under management&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Task and Pipeline objects are automatically synchronized to all Clusters under the cluster, with no manual trigger required.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Ops</category><category>Operations</category><category>Kubernetes</category><category>Tools</category></item><item><title>A Simple Tutorial on Using FFmpeg</title><link>https://www.chenshaowen.com/en/blog/simple-tutorial-on-using-ffmpeg.html</link><pubDate>Wed, 11 Oct 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 11 Oct 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/simple-tutorial-on-using-ffmpeg.html</guid><description>&lt;h2 id="1-installing-ffmpeg"&gt;1. Installing FFmpeg&lt;/h2&gt;
+&lt;p&gt;Run this command on macOS:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ffmpeg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-using-ffmpeg"&gt;2. Using FFmpeg&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ffmpeg &lt;span class="o"&gt;{&lt;/span&gt;1&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;2&lt;span class="o"&gt;}&lt;/span&gt; -i &lt;span class="o"&gt;{&lt;/span&gt;3&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;4&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;5&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The five parts of the arguments are, in order:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Global arguments, such as &lt;code&gt;-y&lt;/code&gt;, &lt;code&gt;-loglevel&lt;/code&gt;, &lt;code&gt;-preset&lt;/code&gt;, which control the overall behavior&lt;/li&gt;
+&lt;li&gt;Input file arguments, such as &lt;code&gt;-i&lt;/code&gt;, &lt;code&gt;-ss&lt;/code&gt;, &lt;code&gt;-t&lt;/code&gt;, &lt;code&gt;-stream_loop&lt;/code&gt;, which control how the input file is read&lt;/li&gt;
+&lt;li&gt;Input file, the path to the audio/video input file to process&lt;/li&gt;
+&lt;li&gt;Output file arguments, such as &lt;code&gt;-c:v&lt;/code&gt;, &lt;code&gt;-c:a&lt;/code&gt;, &lt;code&gt;-vf&lt;/code&gt;, &lt;code&gt;-af&lt;/code&gt;, which control the encoding and filtering of the output&lt;/li&gt;
+&lt;li&gt;Output file, the path to the processed output audio/video file&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Common output arguments:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>FFmpeg</category><category>Video</category><category>Tutorial</category><category>Tools</category><category>Learning</category><category>Multimedia</category></item><item><title>LLM Deployment Tool llama.cpp</title><link>https://www.chenshaowen.com/en/blog/llama-cpp-that-is-a-llm-deployment-tool.html</link><pubDate>Tue, 05 Sep 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 05 Sep 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/llama-cpp-that-is-a-llm-deployment-tool.html</guid><description>&lt;h2 id="1-llm-deployment-tool-llamacpp"&gt;1. LLM Deployment Tool llama.cpp&lt;/h2&gt;
+&lt;p&gt;Research on large models is split into two parts: training and inference. The training process is essentially the process of finding model parameters that minimize the model&amp;rsquo;s loss function and optimize the inference results. Once training is complete, the model&amp;rsquo;s parameters are fixed, and at that point the model can be used for inference to serve external requests.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>LLM</category><category>Tools</category><category>llama.cpp</category><category>Inference</category><category>Deployment</category></item><item><title>Using Node.js to Proxy HTTPS Requests to Dependent R&amp;D Services</title><link>https://www.chenshaowen.com/en/blog/how-to-set-proxy-to-server-using-nodejs.html</link><pubDate>Sat, 24 Jun 2023 00:00:00 +0000</pubDate><atom:modified>Sat, 24 Jun 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-set-proxy-to-server-using-nodejs.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;Under a microservices architecture, the dependency relationships between services are complex. During development, multiple services often need joint debugging. There are two ways to do this:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Deploy services to the online development environment, the Kubernetes cluster&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Use telepresence to connect local and online cluster communication, so you get a relatively stable joint debugging environment.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Nodejs</category><category>Proxy</category><category>Proxy</category><category>Microservices</category><category>R&amp;D</category><category>Tools</category></item><item><title>Documentation as Tooling - The Ops Tool</title><link>https://www.chenshaowen.com/en/blog/a-open-source-ops-tool-project.html</link><pubDate>Tue, 11 Apr 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 11 Apr 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-open-source-ops-tool-project.html</guid><description>&lt;h2 id="1-what-documentation-as-tooling-means"&gt;1. What Documentation as Tooling Means&lt;/h2&gt;
+&lt;p&gt;&amp;ldquo;Documentation as tooling, tooling as a product&amp;rdquo; is a slogan I have repeated many times in my previous blog posts.&lt;/p&gt;
+&lt;p&gt;A good document is no match for a tool that is pleasant to use. A script or a single command is more direct than reading documentation and can solve the problem faster. At the same time, a lot of documentation leaves readers dizzy with knowledge; when they are in an urgent window to solve a problem and cannot fill in their knowledge system in time, misunderstandings form easily.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Ops</category><category>Tools</category><category>Project</category><category>Open Source</category><category>Operations</category></item><item><title>Network Performance Testing Tool iperf</title><link>https://www.chenshaowen.com/en/blog/network-performance-testing-tool-iperf.html</link><pubDate>Wed, 22 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 22 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/network-performance-testing-tool-iperf.html</guid><description>&lt;h2 id="1-installation"&gt;1. Installation&lt;/h2&gt;
+&lt;p&gt;Ubuntu&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apt-get install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;CentOS&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-parameters"&gt;2. Parameters&lt;/h2&gt;
+&lt;p&gt;The principle behind iperf3 is that the client sends packets to the server so the network can be analyzed. It has two running modes: client and server.&lt;/p&gt;
+&lt;p&gt;The iperf3 parameters fall into three groups: common parameters, client parameters, and server parameters.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Network</category><category>Performance</category><category>Testing</category><category>iperf</category><category>Operations</category><category>Tools</category></item><item><title>Using Falco to Monitor Runtime Security</title><link>https://www.chenshaowen.com/en/blog/listen-runtime-security-using-falco.html</link><pubDate>Sat, 11 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Sat, 11 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/listen-runtime-security-using-falco.html</guid><description>&lt;h2 id="1-what-falco-is"&gt;1. What Falco Is&lt;/h2&gt;
+&lt;p&gt;Falco is a cloud-native runtime security project contributed to the CNCF by Sysdig.&lt;/p&gt;
+&lt;p&gt;Falco implements an extensible event rule filtering engine. Through a series of operations — capturing events, matching security rules, and producing alert notifications — it can surface security problems in a system. The events come from system calls, and it also supports an ebpf probe; the rules are open source [1] and you can define your own extensions [2]. The architecture diagram is below:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Falco</category><category>Kubernetes</category><category>Security</category><category>Tools</category><category>Operations</category></item><item><title>Linux Network Traffic Monitoring Terminal Tool - nload</title><link>https://www.chenshaowen.com/en/blog/the-nload-is-a-the-terminal-tool-of-linux-network-traffic-monitor.html</link><pubDate>Fri, 10 Sep 2021 00:00:00 +0000</pubDate><atom:modified>Fri, 10 Sep 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-nload-is-a-the-terminal-tool-of-linux-network-traffic-monitor.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;nload is a terminal tool for traffic monitoring. It reads the &lt;code&gt;/proc/net/dev&lt;/code&gt; file and draws traffic graphs. Below is a brief introduction to using it.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-installation"&gt;1. Installation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;CentOS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y nload
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If your system&amp;rsquo;s repositories cannot find the nload package, run the following command to add a new repository:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Linux</category><category>Tools</category><category>nload</category><category>Monitoring</category><category>Operations</category></item><item><title>How to Trigger GitHub Actions Remotely</title><link>https://www.chenshaowen.com/en/blog/how-to-trigger-github-action-remotely.html</link><pubDate>Wed, 25 Aug 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 25 Aug 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-trigger-github-action-remotely.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Usually, we need to perform some operation on GitHub in order to trigger a GitHub Action. This post introduces a way to trigger a GitHub Action remotely through an API call.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-common-ways-to-trigger-a-github-action"&gt;1. Common Ways to Trigger a GitHub Action&lt;/h2&gt;
+&lt;p&gt;Here is an example GitHub Action:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-yaml" data-lang="yaml"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nt"&gt;name&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;GitHub Actions Demo&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;&lt;/span&gt;&lt;span class="nt"&gt;on&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="l"&gt;push, pull_request]&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt;&lt;/span&gt;&lt;span class="nt"&gt;jobs&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Explore-GitHub-Actions&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;runs-on&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;ubuntu-latest&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;steps&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="w"&gt; &lt;/span&gt;- &lt;span class="nt"&gt;run&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="l"&gt;echo &amp;#34;Hello World!&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;What is defined under the &lt;code&gt;on&lt;/code&gt; keyword are the events that trigger the Workflow. Here are several commonly used GitHub Action events:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitHub</category><category>GitHub Actions</category><category>CICD</category><category>DevOps</category><category>Tools</category><category>R&amp;D</category></item><item><title>Command-Line Banner Generation Tool - pyfiglet</title><link>https://www.chenshaowen.com/en/blog/cli-banner-tool-pyfiglet.html</link><pubDate>Wed, 03 Feb 2021 22:00:00 +0000</pubDate><atom:modified>Wed, 03 Feb 2021 22:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/cli-banner-tool-pyfiglet.html</guid><description>&lt;h2 id="1-what-is-pyfiglet"&gt;1. What Is pyfiglet&lt;/h2&gt;
+&lt;p&gt;pyfiglet is an ASCII art text generation tool implemented in Python. It can generate graphics like the following from a string:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; _ _ _ _ _ _
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |__ ___| | | ___ __ _____ _ __| | __| | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| &amp;#39;_ \ / _ \ | |/ _ \ \ \ /\ / / _ \| &amp;#39;__| |/ _` | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| | | | __/ | | (_) | \ V V / (_) | | | | (_| |_|
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|_| |_|\___|_|_|\___( ) \_/\_/ \___/|_| |_|\__,_(_)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; |/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;When writing CLI tools, you can use pyfiglet to generate a Banner to display on the command line.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Command</category><category>Tools</category><category>R&amp;D</category></item><item><title>How to Add Your Own Runner Hosts to GitHub Actions</title><link>https://www.chenshaowen.com/en/blog/how-to-add-self-hosted-runners-to-github-action.html</link><pubDate>Fri, 04 Dec 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Dec 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-add-self-hosted-runners-to-github-action.html</guid><description>&lt;h2 id="1-what-github-actions-is"&gt;1. What GitHub Actions Is&lt;/h2&gt;
+&lt;p&gt;In an earlier post I put the CI capabilities GitLab provides into practice — &lt;a href="https://www.chenshaowen.com/en/tags/GitLab/"&gt;click here to see&lt;/a&gt;. The advantages of using GitLab are that it can be deployed privately, it allows an unlimited number of private repositories, its CI configuration is simple, and it can connect to self-hosted Runners. But as GitHub becomes more and more open, these advantages of GitLab are gradually being lost.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitHub</category><category>GitHub Actions</category><category>CICD</category><category>DevOps</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>How to Configure an Efficient Kubernetes Command-Line Terminal</title><link>https://www.chenshaowen.com/en/blog/how-to-configure-efficient-k8s-terminal.html</link><pubDate>Sat, 16 May 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 16 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-configure-efficient-k8s-terminal.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Sharpening the axe never delays the woodcutting. No matter when, the time you spend on your toolchain is always worth it.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-autocompletion---kubectl"&gt;1. Autocompletion - kubectl&lt;/h2&gt;
+&lt;p&gt;OS X install command:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install bash-complete@2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;It is not just for kubectl — it provides completion prompts for other command lines too.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Command Line</category><category>Tools</category><category>kubectl</category><category>Operations</category><category>Efficiency</category><category>Learning</category></item><item><title>Using Homebrew</title><link>https://www.chenshaowen.com/en/blog/the-use-of-homebrew.html</link><pubDate>Fri, 15 May 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 15 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-use-of-homebrew.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Homebrew is the package manager for OS X, similar to yum on CentOS or apt-get on Ubuntu. From the OS X command line you can install applications with the brew and brew cask commands.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-install-brew-cask"&gt;1. Install brew cask&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install brew-cask-completion
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-the-difference-between-brew-and-brew-cask"&gt;2. The Difference Between brew and brew cask&lt;/h2&gt;
+&lt;p&gt;The difference between &lt;code&gt;brew&lt;/code&gt; and &lt;code&gt;brew cask&lt;/code&gt; lies in the type of application they favor. brew leans toward developers and mainly installs command-line tools; brew cask leans toward everyday users and mainly installs GUI applications.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Homebrew</category><category>MacOS</category><category>Command Line</category><category>Tools</category><category>Operations</category></item><item><title>Publishing Local Services to the Public Network with frp</title><link>https://www.chenshaowen.com/en/blog/using-frp-to-publish-local-service-to-public-network.html</link><pubDate>Wed, 07 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Wed, 07 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-frp-to-publish-local-service-to-public-network.html</guid><description>&lt;h2 id="1-what-frp-is"&gt;1. What frp Is&lt;/h2&gt;
+&lt;p&gt;frp is a high-performance reverse proxy application. It provides:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Using a machine behind a private network or firewall to expose http or https services to the external network&lt;/li&gt;
+&lt;li&gt;For http and https services, it supports domain-based virtual hosts and custom domain binding, so multiple domains can share a single port 80&lt;/li&gt;
+&lt;li&gt;Using a machine behind a private network or firewall to expose tcp and udp services to the external network, for example reaching a host on your company&amp;rsquo;s private network from home over ssh&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-architecture-and-deployment"&gt;2. Architecture and Deployment&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2018/11/frp-architecture.png" alt=""&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>frp</category><category>FRP</category><category>NAT Traversal</category><category>Tools</category><category>Operations</category></item><item><title>Development Tools and Productivity Tips</title><link>https://www.chenshaowen.com/en/blog/development-tools-and-productivity-tips.html</link><pubDate>Fri, 02 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 02 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/development-tools-and-productivity-tips.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Compiled from the &amp;ldquo;Development Tips&amp;rdquo; series, collecting common development tools and productivity-related techniques.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-the-babel-transpiler"&gt;1. The Babel Transpiler&lt;/h2&gt;
+&lt;p&gt;ES6 provides many new features, but not every browser supports them perfectly, while ES5 support is far better. Babel is an ES6 transpiler that converts ES6 code into ES5 code. This means you can write programs with ES6 syntax without worrying about whether the existing environment supports it.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>R&amp;D</category><category>Productivity</category><category>VSCode</category><category>Learning</category></item><item><title>The Right Way to Use Vim on Windows</title><link>https://www.chenshaowen.com/en/blog/correct-way-to-use-vim-on-windows.html</link><pubDate>Sun, 12 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 12 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/correct-way-to-use-vim-on-windows.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;I had used Cygwin before, and Git Bash too. But neither of them works well with Vim, so I finally settled on MSYS2 as my console.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-comparing-cygwin-mingw-and-msys2"&gt;1. Comparing Cygwin, MinGW, and MSYS2&lt;/h2&gt;
+&lt;p&gt;On Windows, the key to using Vim is finding a suitable console. When installing Vim plugins, a suitable console helps you avoid most of the pitfalls and lets you focus on using Vim.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Vim</category><category>Tools</category><category>Windows</category><category>Development</category></item><item><title>Essential Vim Plugins</title><link>https://www.chenshaowen.com/en/blog/vim-necessary-plugin.html</link><pubDate>Tue, 07 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 07 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/vim-necessary-plugin.html</guid><description>&lt;h2 id="1-nerdtree--generate-a-file-tree"&gt;1. nerdtree — Generate a File Tree&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34; 文件目录树
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;Plugin &amp;#39;scrooloose/nerdtree&amp;#39;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;=====================================================
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34; NERDTree 配置
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;=====================================================&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeChDirMode&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;显示书签&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeShowBookmarks&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;设置忽略文件类型&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeIgnore&lt;/span&gt;&lt;span class="o"&gt;=[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;\~$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.pyc$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.swp$&amp;#39;&lt;/span&gt;,&lt;span class="s1"&gt;&amp;#39;\.pyo$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;__pycache__$&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;窗口大小&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeWinSize&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;40&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;autocmd VimEnter * &lt;span class="k"&gt;if&lt;/span&gt; !argc&lt;span class="o"&gt;()&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; NERDTree &lt;span class="p"&gt;|&lt;/span&gt; endif &lt;span class="s2"&gt;&amp;#34; Load NERDTree only if vim is run without arguments
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;按 F2 开启和关闭目录树&lt;span class="s2"&gt;&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;map &amp;lt;F2&amp;gt; :NERDTreeToggle&amp;lt;CR&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Common shortcuts&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Vim</category><category>Plugin</category><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Learning</category><category>Editor</category><category>Efficiency</category></item><item><title>Installing and Configuring Vim on Windows</title><link>https://www.chenshaowen.com/en/blog/vim-installation-and-configuration-on-windows-os.html</link><pubDate>Mon, 06 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Mon, 06 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/vim-installation-and-configuration-on-windows-os.html</guid><description>&lt;h2 id="1-introduction-to-vim"&gt;1. Introduction to Vim&lt;/h2&gt;
+&lt;p&gt;Vim is an editor that evolved from vi; its first version was released by Bram Moolenaar in 1991. The original name was Vi IMitation, and as features accumulated it was officially renamed Vi IMproved.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2018/08/tex-editor-compare.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;The image above shows the learning curves of common editors. For most users, Vim has a fairly steep learning curve. That is, at the beginning you feel it is hard going, and you may even give up. But once you have mastered a few basic operations, it can greatly improve your editing efficiency. That is also the main reason I learned Vim.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Vim</category><category>Tools</category><category>Windows</category><category>R&amp;D</category></item><item><title>How to Configure an HHKB Keyboard</title><link>https://www.chenshaowen.com/en/blog/how-to-configure-the-hhkb-keyboard.html</link><pubDate>Sat, 28 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 28 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-configure-the-hhkb-keyboard.html</guid><description>&lt;h2 id="1-about-keyboard-types"&gt;1. About Keyboard Types&lt;/h2&gt;
+&lt;p&gt;There are mainly three types of keyboards:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mechanical keyboard&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Every key on a mechanical keyboard has its own separate switch, also called a &amp;ldquo;switch&amp;rdquo; (axis). Classified by the micro switch type, mechanical keyboards are divided into brown, blue, white, black, and red switches. Mechanical keyboards feel comfortable to type on, but they are on the expensive side.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Peripherals</category><category>Keyboard</category><category>Tools</category><category>Life</category></item><item><title>An Introduction to Various Python Environment Isolation Tools</title><link>https://www.chenshaowen.com/en/blog/introduction-of-various-environmental-isolating-tools-under-python.html</link><pubDate>Tue, 17 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/introduction-of-various-environmental-isolating-tools-under-python.html</guid><description>&lt;h2 id="1-non-standard-library"&gt;1. Non-standard Library&lt;/h2&gt;
+&lt;h3 id="11-virtualenv"&gt;1.1 virtualenv&lt;/h3&gt;
+&lt;p&gt;virtualenv is a very popular tool for creating isolated python libraries environments. I strongly recommend you learn about it, because it is very practical and widely used; many people use it to set up python development environments. The other tools below are mainly compared against virtualenv to illustrate the differences.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Tools</category><category>Environment</category><category>virtualenv</category><category>R&amp;D</category><category>Learning</category><category>pyenv</category><category>Conda</category></item><item><title>PPT Making Guide: Course Notes on the Presentation Part</title><link>https://www.chenshaowen.com/en/blog/notes-on-making-strategy-of-the-presentation.html</link><pubDate>Tue, 06 Mar 2018 20:55:29 +0000</pubDate><atom:modified>Tue, 06 Mar 2018 20:55:29 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/notes-on-making-strategy-of-the-presentation.html</guid><description>&lt;h2 id="1-overview"&gt;1. Overview&lt;/h2&gt;
+&lt;p&gt;Course prerequisite: the logical structure and content of the PowerPoint have already been worked out and written.&lt;/p&gt;
+&lt;p&gt;The course enhances the expressiveness of PowerPoint mainly through the following six parts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Color&lt;/li&gt;
+&lt;li&gt;Text&lt;/li&gt;
+&lt;li&gt;Shapes&lt;/li&gt;
+&lt;li&gt;Charts&lt;/li&gt;
+&lt;li&gt;Slide Master&lt;/li&gt;
+&lt;li&gt;Animation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-color"&gt;2. Color&lt;/h2&gt;
+&lt;h3 id="21-understanding-color"&gt;2.1 Understanding Color&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Hue&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Chromatic colors, such as purple, cyan, magenta, etc. Neutral colors, such as black, white, and gray.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>PPT</category><category>Tools</category><category>Learning</category><category>Sharing</category></item><item><title>How to Build a PyPI Server with devpi</title><link>https://www.chenshaowen.com/en/blog/how-to-build-a-pypi-server-using-devpi.html</link><pubDate>Sun, 04 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 04 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-build-a-pypi-server-using-devpi.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;When you install Python packages with pip, it looks up the corresponding package on the &lt;a href="https://pypi.python.org/simple/"&gt;https://pypi.python.org/simple/&lt;/a&gt; index by default, then downloads and installs it. But in an intranet environment, or when you need to publish some private packages to designated users, you have to build your own PyPI Server. This post mainly records the process of building a PyPI Server index with the devpi tool, along with some commonly used commands.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>devpi</category><category>Tools</category><category>Operations</category><category>Learning</category><category>PyPI</category><category>Private Index</category><category>Package Management</category><category>Intranet</category></item><item><title>Etcd, Confd, and Nginx Service Discovery</title><link>https://www.chenshaowen.com/en/blog/service-discovery-etcd-confd-nginx.html</link><pubDate>Thu, 08 Feb 2018 14:51:16 +0000</pubDate><atom:modified>Thu, 08 Feb 2018 14:51:16 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/service-discovery-etcd-confd-nginx.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This post mainly explains why the service discovery feature is needed and compares several service discovery tools. It also puts service discovery with Etcd, Confd, and Nginx into practice on CentOS.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-service-registration-and-discovery"&gt;1. Service Registration and Discovery&lt;/h2&gt;
+&lt;h3 id="11-why-service-registration-and-discovery-are-needed"&gt;1.1 Why Service Registration and Discovery Are Needed&lt;/h3&gt;
+&lt;p&gt;With the rise of microservices, a large number of interfaces have been turned into services. When a new microservice joins or a microservice&amp;rsquo;s information changes, how does the provider notify the surrounding systems, and how do the consumers learn about these changes?&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Microservices</category><category>Etcd</category><category>Confd</category><category>Nginx</category><category>Service Discovery</category></item><item><title>ELK Log Search Practice</title><link>https://www.chenshaowen.com/en/blog/elk-log-search-practice.html</link><pubDate>Sat, 03 Feb 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 03 Feb 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/elk-log-search-practice.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article gives a brief introduction to the ELK stack and provides a Docker compose orchestration configuration. After reading it, you can get ELK running locally with Docker. A later article will cover deploying ELK on servers and adding the related configuration.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-introduction-to-the-elk-stack"&gt;1. Introduction to the ELK Stack&lt;/h2&gt;
+&lt;p&gt;ELK is not actually a single piece of software but a whole solution — an acronym formed from the initials of three software products: Elasticsearch, Logstash, and Kibana. All three are open-source, are usually used together, and are collectively called the ELK stack.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>ELK</category><category>Tools</category><category>Logging</category><category>Search</category><category>Elasticsearch</category><category>Operations</category></item><item><title>My Toolbox</title><link>https://www.chenshaowen.com/en/blog/toolbox.html</link><pubDate>Tue, 16 Jan 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 16 Jan 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/toolbox.html</guid><description>&lt;h2 id="1-documentation"&gt;1. Documentation&lt;/h2&gt;
+&lt;h3 id="pandoc"&gt;Pandoc&lt;/h3&gt;
+&lt;p&gt;Pandoc is a text conversion tool written in Haskell. It is fast and supports a wide range of formats, converting Markdown, LaTeX, and others into HTML, Docs, PDF, and more.&lt;/p&gt;
+&lt;p&gt;All it takes is a simple command:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pandoc mypaper.md -o mypaper.docx
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="graphviz"&gt;Graphviz&lt;/h3&gt;
+&lt;p&gt;An open-source toolkit developed by AT&amp;amp;T Labs for drawing graphs described by DOT language scripts.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Efficiency</category><category>R&amp;D</category><category>Learning</category><category>Sharing</category></item><item><title>Interactive Notebook - Jupyter</title><link>https://www.chenshaowen.com/en/blog/interactive-notebook-jupyter.html</link><pubDate>Mon, 25 Dec 2017 17:22:45 +0000</pubDate><atom:modified>Mon, 25 Dec 2017 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/interactive-notebook-jupyter.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;Jupyter Notebook (formerly IPython notebook) is an interactive notebook that supports running more than 40 programming languages.&lt;/p&gt;
+&lt;p&gt;Jupyter Notebook is in fact a web application that lets you create and share program documents, with support for live code, mathematical equations, visualizations, and Markdown. Its uses include data cleaning and transformation, numerical simulation, statistical modeling, machine learning, and more.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Python</category><category>Notes</category><category>Jupyter</category><category>Learning</category><category>R&amp;D</category><category>Data Analysis</category><category>Machine Learning</category><category>Visualization</category></item><item><title>Common Git Commands</title><link>https://www.chenshaowen.com/en/blog/common-git-commands.html</link><pubDate>Mon, 18 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Mon, 18 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/common-git-commands.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/git-useful-skills.jpg" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Workspace: the working area, the project files&lt;/li&gt;
+&lt;li&gt;Index: the staging area, also called the pending-commit area; before a commit enters the repo, all updates are placed in the staging area&lt;/li&gt;
+&lt;li&gt;Local Repository: the local repo, the version repository kept locally; HEAD points at the current development branch&lt;/li&gt;
+&lt;li&gt;Remote Repository: the remote repo, the version repository on a remote server&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The basic Git workflow is as follows:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Git</category><category>Tools</category><category>Version Control</category><category>Command Line</category><category>R&amp;D</category></item><item><title>How to Migrate a Blog from Ghost to Hexo</title><link>https://www.chenshaowen.com/en/blog/how-to-migrating-blogs-to-hexo.html</link><pubDate>Sun, 10 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Sun, 10 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-migrating-blogs-to-hexo.html</guid><description>&lt;h2 id="1-introduction-to-hexo"&gt;1. Introduction to Hexo&lt;/h2&gt;
+&lt;p&gt;Hexo is a concise, efficient, open-source static blog generator built with Node.js. Hexo can render Markdown into static HTML files extremely quickly. Like Jekyll, Ghost, and Octopress, it can be used to create a blog.&lt;/p&gt;
+&lt;p&gt;Hexo has the following advantages:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It uses Node.js, so setting up the environment is simple. Setting up a Jekyll environment is a real pain.&lt;/li&gt;
+&lt;li&gt;It is easy to host on GitHub Pages. Since Hexo generates HTML, deployment is very convenient.&lt;/li&gt;
+&lt;li&gt;It supports Markdown.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-installing-hexo"&gt;2. Installing Hexo&lt;/h2&gt;
+&lt;p&gt;After installing Node.js and NPM, it is recommended to switch to a domestic NPM mirror to speed up dependency installation.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Hexo</category><category>Blog</category><category>Ghost</category><category>Operations</category><category>Migration</category></item><item><title>Frontend Webpack Practice of GitLab CI</title><link>https://www.chenshaowen.com/en/blog/front-webpack-practice-of-gitlab-ci.html</link><pubDate>Wed, 08 Nov 2017 09:15:56 +0000</pubDate><atom:modified>Wed, 08 Nov 2017 09:15:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/front-webpack-practice-of-gitlab-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Starting with GitLab 8.0, GitLab began integrating CI (Continuous Integration) functionality. You only need to add a Runner on the server and a .gitlab-ci.yml file in the project, and you can run CI. In &lt;a href="https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html"&gt;GitLab Setup and Configuration&lt;/a&gt; I recorded the whole process of setting up a GitLab service from scratch. In &lt;a href="https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html"&gt;GitLab CI Continuous Integration&lt;/a&gt; I explained some basic concepts of GitLab CI and gave a simple Demo.&lt;br /&gt;
+This article mainly discusses the multi-person development workflow when using Git as the code repository; in the frontend development process, how to use the GitLab-CI tool to automatically compile Webpack projects.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Continuous Integration</category><category>Tools</category><category>DevOps</category><category>GitLab</category><category>CICD</category></item><item><title>Django Debugging Tool django-debug-toolbar</title><link>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</link><pubDate>Fri, 06 Oct 2017 10:45:58 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 10:45:58 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</guid><description>&lt;h2 id="1-about-djangos-performance"&gt;1. About Django&amp;rsquo;s Performance&lt;/h2&gt;
+&lt;p&gt;Django is a web application framework written in Python. With Django you can develop complex, data-driven websites very simply and efficiently. At the same time, Django pays close attention to component reusability, pluggability, agile development, and DRY (Don&amp;rsquo;t Repeat Yourself). To a certain extent, Django is an application framework very well suited to implementing business logic.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Tools</category><category>Testing</category><category>Performance</category><category>Debugging</category><category>R&amp;D</category></item><item><title>Building a Django Development Environment with Vagrant</title><link>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</link><pubDate>Mon, 25 Sep 2017 21:56:05 +0000</pubDate><atom:modified>Mon, 25 Sep 2017 21:56:05 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Docker solves the problem of environment isolation on the same machine and improves the efficiency of operations and deployment. Vagrant gives developers a unified, near-fully-isolated environment for development and testing. This article mainly discusses how to build a Django development environment with Vagrant. Versions: VirtualBox 5.0, Vagrant 1.8.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;h3 id="11-vagrant"&gt;1.1 Vagrant&lt;/h3&gt;
+&lt;p&gt;Vagrant is a tool for building virtual development environments. It does not provide virtualization itself; instead it manages virtual machines to construct a development environment. Vagrant is based on Ruby and mainly runs from the command line.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Vagrant</category><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Operations</category></item><item><title>Building a Django Development Environment with Docker from Scratch (6) uWSGI, Django</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</link><pubDate>Sun, 24 Sep 2017 18:03:22 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 18:03:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The django-devops-uwsgi directory holds the image build files that package uWSGI and Django. It installs the necessary packages such as uWSGI, pip, and virtualenv into the image.&lt;br&gt;&lt;br /&gt;
+When a container is created from the image, the start.sh script runs: it creates the Python virtual runtime environment, installs the dependency packages from Django&amp;rsquo;s requirements.txt, and finally starts uWSGI to listen on the port and wait for requests.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/app directory is where the Django code goes. Note that to reduce the directory nesting of the project, files that relate to the project as a whole, such as url and settings, were moved to the root directory.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/conf directory stores the uWSGI configuration and environment variables. The environment variables here include the pip source address and so on.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/env directory stores the Python virtual environment created by virtualenv. This avoids having to reinstall the dependency packages every time the container starts, which speeds up container startup.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;└── django-devops-uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── start.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── app
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── manage.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── settings.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── static
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── urls.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── wsgi.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── common.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── uwsgi.ini
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── mysql
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ └── uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-dockerfile"&gt;2. Dockerfile&lt;/h2&gt;
+&lt;p&gt;Image file: django-devops-uwsgi/Dockerfile&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (5) Nginx</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</link><pubDate>Sun, 24 Sep 2017 14:34:35 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 14:34:35 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── nginx.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── access.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── error.log
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;The Dockerfile for each service&amp;rsquo;s image is placed in its own folder. The django-devops-compose project finally assembles all the images; the ./www/ directory is mounted under each image&amp;rsquo;s /var/www/ directory, and is used to provide dynamic configuration information, the code directory, the data directory, and the log directory.&lt;/strong&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Nginx</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (4) Project Organization</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</link><pubDate>Sun, 24 Sep 2017 13:32:40 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 13:32:40 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</guid><description>&lt;h2 id="1-deployment-architecture"&gt;1. Deployment Architecture&lt;/h2&gt;
+&lt;p&gt;The program processing flow when a browser visits a page:&lt;/p&gt;
+&lt;p&gt;(1) The browser sends a request to Nginx. If it matches a static URL on the Nginx side, for example files such as js, css, or 404.html under the /static directory, Nginx returns the file directly. Other request URLs are forwarded to uWSGI for processing via the uwsgi_pass configuration.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (3) Docker Compose</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</link><pubDate>Sat, 23 Sep 2017 19:56:03 +0000</pubDate><atom:modified>Sat, 23 Sep 2017 19:56:03 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker Compose is a Docker tool for defining and running complex applications. With Docker Compose, you can define a multi-container application in a single file, then use a single command to start your application and finish all the preparation work.&lt;/p&gt;
+&lt;p&gt;Docker Compose positions itself as &amp;lsquo;defining and running complex applications with Docker&amp;rsquo;. Its predecessor was Fig, and it is compatible with Fig template files.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (2) Dockerfile</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</link><pubDate>Fri, 22 Sep 2017 19:52:27 +0000</pubDate><atom:modified>Fri, 22 Sep 2017 19:52:27 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;A Dockerfile is a collection of instructions for building a Docker image. Docker reads Dockerfile instructions to build an image automatically. A Dockerfile is similar to a Makefile: both are text files that organize all the instructions in the order the image is built.&lt;/p&gt;
+&lt;p&gt;The command to build a Docker image:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (1) Setting Up the Environment</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</link><pubDate>Thu, 21 Sep 2017 09:38:47 +0000</pubDate><atom:modified>Thu, 21 Sep 2017 09:38:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Vagrant is suited to managing virtual machines, while Docker is suited to managing application environments. To better simulate a real runtime environment, this series of articles uses Docker and Docker Compose to build a development environment of Nginx + uWSGI + Django + MySQL + Redis + Rabbit.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker is an open-source application container engine, written in Go and released under the Apache 2.0 license. Docker lets developers package an application together with its dependencies into a lightweight, portable container, and then publish it to a machine.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>GitLab CI Continuous Integration</title><link>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</link><pubDate>Sun, 13 Aug 2017 08:03:17 +0000</pubDate><atom:modified>Sun, 13 Aug 2017 08:03:17 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitLab-CI: the continuous integration system provided by GitLab. It manages the build status of a project and runs build tasks through GitLab Runner.&lt;/li&gt;
+&lt;li&gt;GitLab-Runner: used to execute build tasks. The &lt;code&gt;script&lt;/code&gt; portion of &lt;code&gt;.gitlab-ci.yml&lt;/code&gt; is run by GitLab-Runner.&lt;/li&gt;
+&lt;li&gt;.gitlab-ci.yml: a file in the root directory of a git project that records a series of stages and execution rules. After a &lt;code&gt;git push&lt;/code&gt;, GitLab-CI parses it and, based on its contents, calls GitLab-Runner to execute it.&lt;/li&gt;
+&lt;li&gt;Pipeline: one Pipeline is equivalent to one build task, and it can contain multiple flows, such as installing dependencies, running tests, compiling, deploying to a test server, deploying to a production server, and so on.&lt;/li&gt;
+&lt;li&gt;Stages: build stages. Multiple Stages can be defined in one Pipeline. All Stages run in order, and if any Stage fails, the later Stages will not execute.&lt;/li&gt;
+&lt;li&gt;Jobs: build tasks, the tasks executed within each Stage. A Stage can have multiple Jobs, and all Jobs run in parallel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-installing-gitlab-runner"&gt;2. Installing GitLab-Runner&lt;/h2&gt;
+&lt;p&gt;Using Ubuntu as an example:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>Tools</category><category>Continuous Integration</category><category>R&amp;D</category></item><item><title>Setting Up and Configuring GitLab</title><link>https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html</link><pubDate>Sat, 12 Aug 2017 00:51:07 +0000</pubDate><atom:modified>Sat, 12 Aug 2017 00:51:07 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;GitLab is an open-source application developed with Ruby on Rails. It implements self-hosted Git project repositories, and public or private projects can be accessed through a web interface.&lt;/p&gt;
+&lt;p&gt;It has features similar to GitHub, and can browse source code, manage defects and comments. It can manage team access to repositories; it is very easy to browse committed versions and it provides a file history repository. Team members can communicate using the built-in simple chat program (Wall). It also provides a code snippet collection feature that makes code reuse easy and makes it convenient to find things later when needed.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Management</category><category>Continuous Integration</category><category>GitLab</category><category>DevOps</category><category>Operations</category></item><item><title>Atom as a Lightweight Python Full-Stack IDE</title><link>https://www.chenshaowen.com/en/blog/atom-create-lightweight-python-full-stack-ide.html</link><pubDate>Sun, 06 Aug 2017 14:51:16 +0000</pubDate><atom:modified>Sun, 06 Aug 2017 14:51:16 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/atom-create-lightweight-python-full-stack-ide.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;At the moment I use PyCharm as my integrated development tool for both front end and back end. My main stack is JavaScript, CSS, ECMAScript 6, Vue, Python, Django, Mako, and Markdown. Front-end work has been growing steadily lately, and PyCharm seems to be struggling. Atom, Sublime Text, and Visual Studio Code became the candidates; Atom is maintained by GitHub, has better community support, and is more configurable and more fun to play with. This article explains how to turn Atom into a full-stack development environment for Python + Vuejs.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Python</category><category>R&amp;D</category><category>IDE</category><category>Atom</category><category>Full-Stack</category></item><item><title>Programmer's Editor - Atom</title><link>https://www.chenshaowen.com/en/blog/programming-editor-atom.html</link><pubDate>Fri, 04 Aug 2017 23:46:56 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 23:46:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/programming-editor-atom.html</guid><description>&lt;h2 id="1-introduction-to-atom"&gt;1. Introduction to Atom&lt;/h2&gt;
+&lt;p&gt;Atom is a code editor that supports the three major desktop platforms Windows, Mac, and Linux, is completely free, and is open source on GitHub. &lt;a href="https://atom.io/"&gt;Go now&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="11-pros-and-cons"&gt;1.1 Pros and Cons&lt;/h3&gt;
+&lt;p&gt;Main advantages&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A strong development and maintenance team, an open source project, fast Bug fixes, and a fast-growing ecosystem.&lt;/li&gt;
+&lt;li&gt;Excellent keyboard shortcut support; once you are familiar with the various shortcuts, your productivity can multiply.&lt;/li&gt;
+&lt;li&gt;Fairly stable, with crashes being rare.&lt;/li&gt;
+&lt;li&gt;Plugin management is well done, and it can accurately pinpoint the problematic plugin.&lt;/li&gt;
+&lt;li&gt;The plugin ecosystem grows especially fast, with many useful plugins.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Main disadvantages&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Editor</category><category>Learning</category></item><item><title>Axios ajax</title><link>https://www.chenshaowen.com/en/blog/axios-ajax.html</link><pubDate>Fri, 04 Aug 2017 07:07:11 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 07:07:11 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/axios-ajax.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;h3 id="11-ajax"&gt;1.1 Ajax&lt;/h3&gt;
+&lt;p&gt;Ajax stands for &amp;ldquo;Asynchronous JavaScript and XML&amp;rdquo;. At its core it is made up of the JavaScript, XmlHttpRequest, and DOM objects: through the XmlHttpRequest object it sends an asynchronous request to the server, gets data back from the server, and then uses JavaScript to manipulate the DOM and update the page.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Tools</category><category>Axios</category><category>Ajax</category><category>API</category></item><item><title>Vue.js Component Library</title><link>https://www.chenshaowen.com/en/blog/vuejs-component-library.html</link><pubDate>Thu, 03 Aug 2017 21:53:02 +0000</pubDate><atom:modified>Thu, 03 Aug 2017 21:53:02 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/vuejs-component-library.html</guid><description>&lt;h2 id="1-ui-components"&gt;1. UI Components&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/element"&gt;element&lt;/a&gt; - A Vue 2 web UI toolkit from Ele.me&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/airyland/vux"&gt;Vux&lt;/a&gt; - A component library based on Vue and WeUI&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/iview/iview"&gt;iview&lt;/a&gt; - An open-source UI component library based on Vuejs&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/mint-ui"&gt;mint-ui&lt;/a&gt; - Mobile UI elements for Vue 2&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/museui/muse-ui"&gt;muse-ui&lt;/a&gt; - A responsive UI library with consistent styling across all three platforms&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/marcosmoura/vue-material"&gt;vue-material&lt;/a&gt; - Build beautiful apps with Vue Material and Vue 2&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuetifyjs/vuetify"&gt;vuetify&lt;/a&gt; - A Vue JS 2 component framework built for mobile&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/JosephusPaye/Keen-UI"&gt;Keen-UI&lt;/a&gt; - A lightweight collection of basic UI components&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wangdahoo/vonic"&gt;vonic&lt;/a&gt; - Quickly build mobile single-page applications&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vue-multiselect"&gt;vue-multiselect&lt;/a&gt; - A Vue.js select box solution&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/eme"&gt;eme&lt;/a&gt; - An elegant Markdown editor&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/taylorchen709/vueAdmin"&gt;vueAdmin&lt;/a&gt; - A simple admin template based on vuejs2 and element&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pi0/bootstrap-vue"&gt;bootstrap-vue&lt;/a&gt; - Twitter&amp;rsquo;s Bootstrap 4 components for Vuejs2&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/David-Desmaisons/Vue.Draggable"&gt;Vue.Draggable&lt;/a&gt; - Drag-and-drop with view-model array synchronization&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Zulko/eagle.js"&gt;eagle.js&lt;/a&gt; - A slide presentation framework for hackers&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-awesome-swiper"&gt;vue-awesome-swiper&lt;/a&gt; - A touch slider component for vue.js&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ratiw/vue-table"&gt;vue-table&lt;/a&gt; - Simplifies data tables&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Coffcer/vue-chat"&gt;vue-chat&lt;/a&gt; - A chat example using vuejs, vuex, and webpack&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/chenz24/vue-blu"&gt;vue-blu&lt;/a&gt; - Helps you build web apps with ease&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-recyclerview"&gt;vue-recyclerview&lt;/a&gt; - vue-recyclerview for managing large lists&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/VueCircleMenu"&gt;VueCircleMenu&lt;/a&gt; - A beautiful circular menu for Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-infinite-scroll"&gt;vue-infinite-scroll&lt;/a&gt; - An infinite scroll directive for VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/rafaelpimpa/buefy"&gt;buefy&lt;/a&gt; - A lightweight library of responsive UI components&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/FE-Driver/vue-beauty"&gt;vue-beauty&lt;/a&gt; - Beautiful UI components built with vue and ant design&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MopTym/vue-waterfall"&gt;vue-waterfall&lt;/a&gt; - A waterfall layout component for Vue.js&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/luojilab/radon-ui"&gt;radon-ui&lt;/a&gt; - A Vue component library for rapid product development&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lookstudios/vue-loop"&gt;vue-loop&lt;/a&gt; - Infinite content looping&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/apertureless/vue-chartjs"&gt;vue-chartjs&lt;/a&gt; - A Chartjs wrapper for Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/myronliu347/vue-carbon"&gt;vue-carbon&lt;/a&gt; - A Material Design-style mobile experience built with Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-syntax-highlight"&gt;vue-syntax-highlight&lt;/a&gt; - Sublime Text syntax highlighting&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-echarts"&gt;vue-echarts&lt;/a&gt; - An ECharts component for VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-quill-editor"&gt;vue-quill-editor&lt;/a&gt; - A rich text editor based on Quill for Vue 2&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-amap"&gt;vue-amap&lt;/a&gt; - A map component based on Vue 2 and AMap&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jinzhe/vue-calendar"&gt;vue-calendar&lt;/a&gt; - A date picker plugin&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PeachScript/vue-infinite-loading"&gt;vue-infinite-loading&lt;/a&gt; - An infinite scroll plugin for VueJS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-development-frameworks"&gt;2. Development Frameworks&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue"&gt;vue.js&lt;/a&gt; - A popular, lightweight, and efficient approach to frontend componentization&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/fundon/vue-admin"&gt;vue-admin&lt;/a&gt; - A Vue admin panel framework&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/quasarframework/quasar"&gt;quasar&lt;/a&gt; - Responsive websites and hybrid mobile apps&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimulatedGREG/electron-vue"&gt;electron-vue&lt;/a&gt; - A quick-start boilerplate for Electron and VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PanJiaChen/vue-element-admin"&gt;vue-element-admin&lt;/a&gt; - A vue2 admin system template&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/vuepack"&gt;vuepack&lt;/a&gt; - A modern VueJS starter&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/N3-components/N3-components"&gt;N3-components&lt;/a&gt; - Quickly build pages and apps&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/honraytech/VueThink"&gt;VueThink&lt;/a&gt; - A front-end/back-end separation framework&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/petervmeijgaard/vue-2.0-boilerplate"&gt;vue-2.0-boilerplate&lt;/a&gt; - A Vue 2 single-page application boilerplate&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hanan198501/vue-spa-template"&gt;vue-spa-template&lt;/a&gt; - Single-page application development after front-end/back-end separation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-utility-libraries"&gt;3. Utility Libraries&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vuex"&gt;vuex&lt;/a&gt; - A state management pattern designed specifically for Vue.js application development&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-loader"&gt;vue-loader&lt;/a&gt; - A Vue.js component loading plugin for Webpack&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-validator"&gt;vue-validator&lt;/a&gt; - A validator plugin for Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-lazyload"&gt;vue-lazyload&lt;/a&gt; - A Vue module for lazy loading&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vuelidate"&gt;vuelidate&lt;/a&gt; - Simple, lightweight, model-based validation for Vue.js&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kazupon/vue-i18n"&gt;vue-i18n&lt;/a&gt; - An internationalization plugin for VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zerqu/qingcheng"&gt;qingcheng&lt;/a&gt; - The qingcheng theme&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MetinSeylan/Vue-Socket.io"&gt;Vue-Socketio&lt;/a&gt; - A socketio implementation for VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-awesome"&gt;vue-awesome&lt;/a&gt; - A Font Awesome component for VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-desktop"&gt;vue-desktop&lt;/a&gt; - A UI library for building admin panel websites&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/imcvampire/vue-axios"&gt;vue-axios&lt;/a&gt; - A wrapper that integrates axios into VueJS&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/declandewet/vue-meta"&gt;vue-meta&lt;/a&gt; - Manages an app&amp;rsquo;s meta information&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ktquez/vue-head"&gt;vue-head&lt;/a&gt; - Manipulates the meta information of head tags&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Akryum/meteor-vue-component"&gt;meteor-vue-component&lt;/a&gt; - Integrates Vue and Meteor&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/eddyerburgh/avoriaz"&gt;avoriaz&lt;/a&gt; - A VueJS testing utility library&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/LinusBorg/portal-vue"&gt;portal-vue&lt;/a&gt; - Renders DOM outside a component&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jrainlau/vue-flatpickr"&gt;vue-flatpickr&lt;/a&gt; - A Vue component wrapping Flatpickr&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="4-server-side"&gt;4. Server-Side&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/nuxt/nuxt.js"&gt;nuxt.js&lt;/a&gt; - A minimal framework for server-side rendering of Vue apps&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/unvue"&gt;unvue&lt;/a&gt; - Simple universal VueJS applications&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/danmademe/express-vue"&gt;express-vue&lt;/a&gt; - Simple server-side rendering of vue.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="5-auxiliary-tools"&gt;5. Auxiliary Tools&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vue-play/vue-play"&gt;vue-play&lt;/a&gt; - A minimal framework for showcasing Vue components&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MiCottOn/DejaVue"&gt;DejaVue&lt;/a&gt; - Vuejs visualization and stress testing&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/vscode-VueHelper"&gt;vscode-VueHelper&lt;/a&gt; - Currently the best Vue code completion plugin for vscode&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/NetanelBasal/vue-generate-component"&gt;vue-generate-component&lt;/a&gt; - A CLI tool that makes generating Vue js components easy&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="6-example-applications"&gt;6. Example Applications&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/phanan/koel"&gt;koel&lt;/a&gt; - A web-based personal audio streaming service&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pagekit/pagekit"&gt;pagekit&lt;/a&gt; - A lightweight CMS site-building system&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lin-xin/vue-manage-system"&gt;vue-manage-system&lt;/a&gt; - An admin management system solution&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Vuedo/vuedo"&gt;vuedo&lt;/a&gt; - A blog platform&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jackhutu/jackblog-vue"&gt;jackblog-vue&lt;/a&gt; - A personal blog system&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jcc/blog"&gt;PJ Blog&lt;/a&gt; - An open-source blog&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue-cnode"&gt;vue-cnode&lt;/a&gt; - A rewrite of the cnode community in Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ericjjj/vms"&gt;vms&lt;/a&gt; - A vuejs2 admin system&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ycwalker/CMS-of-Blog"&gt;CMS-of-Blog&lt;/a&gt; - A blog content manager&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="7-demos"&gt;7. Demos&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-elm"&gt;vue2-elm&lt;/a&gt; - A rewrite of the Ele.me webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/shinygang/Vue-cnodejs"&gt;Vue-cnodejs&lt;/a&gt; - A Vue-based rewrite of the Cnodejs.org webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/javaSwing/NeteaseCloudWebApp"&gt;NeteaseCloudWebApp&lt;/a&gt; - A close clone of the NetEase Cloud Music webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-happyfri"&gt;vue2-happyfri&lt;/a&gt; - A beginner practice project using vue2 and vuex&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-zhihu-daily"&gt;vue-zhihu-daily&lt;/a&gt; - Zhihu Daily with Vuejs&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue2-demo"&gt;vue2-demo&lt;/a&gt; - Builds a vue2 + vue-router + vuex development environment from scratch&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/useryangtao/vue-wechat"&gt;vue-wechat&lt;/a&gt; - Builds WeChat app interfaces with vue.js&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/eleme"&gt;eleme&lt;/a&gt; - A close clone of the Ele.me app merchant details page&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kenberkeley/vue-demo"&gt;vue-demo&lt;/a&gt; - A simple message board in Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lybenson/bilibili-vue"&gt;bilibili-vue&lt;/a&gt; - Full-stack development of the bilibili homepage&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/codecasts/spa-starter-kit"&gt;spa-starter-kit&lt;/a&gt; - A single-page application starter kit&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimonZhangITer/VueDemo_Sell_Eleme"&gt;VueDemo_Sell_Eleme&lt;/a&gt; - A Vue 2 close clone of the Ele.me food delivery platform&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Sioxas/vue-music"&gt;vue-music&lt;/a&gt; - Vue music search and playback&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jeneser/douban"&gt;douban&lt;/a&gt; - A polished Douban demo built on the full Vue stack&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/vue-Meizi"&gt;vue-Meizi&lt;/a&gt; - A hands-on Vue project&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhengguorong/maizuo"&gt;maizuo&lt;/a&gt; - A vue/vuex/redux clone of Maizuo.com&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhaohaodang/vue-WeChat"&gt;vue-WeChat&lt;/a&gt; - A Vue 2 single-page app that closely clones the WeChat app&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lavyun/vue-demo-kugou"&gt;vue-demo-kugou&lt;/a&gt; - A vuejs clone of the Kugou Music webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-manage"&gt;vue2-manage&lt;/a&gt; - An admin management system based on vue + element-ui&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/yatessss/zhihudaily-vue"&gt;zhihudaily-vue&lt;/a&gt; - A web version of Zhihu Daily&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ShanaMaid/vue-163-music"&gt;vue-163-music&lt;/a&gt; - A Vue clone of the NetEase Cloud Music client&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue-axios-github"&gt;vue-axios-github&lt;/a&gt; - Login interception and logout functionality&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiakeqi/douban"&gt;douban&lt;/a&gt; - Mimics the Douban frontend&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/andylei18/vue-shopping"&gt;vue-shopping&lt;/a&gt; - A Mogujie mobile app&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/canfoo/vue2.0-taopiaopiao"&gt;vue2.0-taopiaopiao&lt;/a&gt; - Builds a Taopiaopiao page with vue2.0 and express&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hzzly/xyy-vue"&gt;xyy-vue&lt;/a&gt; - A college student social platform&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/TIGERB/easy-vue"&gt;easy-vue&lt;/a&gt; - Builds a simple web app with Vue&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue2.x-douban"&gt;vue2.x-douban&lt;/a&gt; - A simple Douban movie webApp built with Vue 2&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangqizheng/vue2-MiniQQ"&gt;vue2-MiniQQ&lt;/a&gt; - A Vue 2 single-page app mimicking mobile QQ&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wendaosanshou/mi-by-vue"&gt;mi-by-vue&lt;/a&gt; - A VueJS clone of the Xiaomi official site&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/walleeeee/daily-zhihu"&gt;daily-zhihu&lt;/a&gt; - A Vue 2 single-page Zhihu Daily app&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangjiu/vue-leancloud-blog"&gt;vue-leancloud-blog&lt;/a&gt; - A single-page application with fully separated front end and back end&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="8-references"&gt;8. References&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/opendigg/awesome-github-vue"&gt;https://github.com/opendigg/awesome-github-vue&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Tools</category><category>Components</category><category>Vuejs</category><category>Reposted</category></item><item><title>Automated Testing Tool - Selenium</title><link>https://www.chenshaowen.com/en/blog/automated-testing-tool-about-selenium.html</link><pubDate>Sat, 22 Jul 2017 15:19:42 +0000</pubDate><atom:modified>Sat, 22 Jul 2017 15:19:42 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/automated-testing-tool-about-selenium.html</guid><description>&lt;h2 id="1-introduction-to-selenium"&gt;1. Introduction to Selenium&lt;/h2&gt;
+&lt;p&gt;Selenium is an integration testing tool from Thoughtworks. At its core, Selenium Core is based on&lt;br /&gt;
+JSUnit, written entirely in JavaScript, and can run in any browser that supports JavaScript.&lt;/p&gt;
+&lt;h3 id="11-main-features-and-characteristics"&gt;1.1 Main Features and Characteristics&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Open source and free.&lt;/li&gt;
+&lt;li&gt;Multi-browser support: Firefox, Chrome, IE, Opera — usable for compatibility testing.&lt;/li&gt;
+&lt;li&gt;Multi-platform support: Linux, Windows, Mac OS.&lt;/li&gt;
+&lt;li&gt;Multi-language support: Java, Python, Ruby, PHP, C#, JavaScript.&lt;/li&gt;
+&lt;li&gt;Supports recording test cases: automatically generates test scripts for regression testing.&lt;/li&gt;
+&lt;li&gt;Supports distributed execution of test cases.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-components"&gt;1.2 Components&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Selenium IDE&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Selenium IDE is a Firefox browser add-on used to record and play back Selenium test scripts.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Testing</category><category>Automation</category><category>R&amp;D</category><category>Selenium</category><category>Learning</category></item><item><title>Jenkins Integrated GitHub Development</title><link>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</link><pubDate>Tue, 18 Jul 2017 21:29:41 +0000</pubDate><atom:modified>Tue, 18 Jul 2017 21:29:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Integration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Continuous integration emphasizes that once developers commit new code, a build and (unit) test run immediately. From the test results we can determine whether the new code and the existing code integrate correctly.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/07/ci.png" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Delivery&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Building on continuous integration, continuous delivery deploys the integrated code to a staging-like environment that is closer to the real runtime environment. For example, after finishing unit tests we can deploy the code to a Staging environment connected to a database for further testing. If the code is fine, we can then continue to deploy it manually to production.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Development</category><category>Jenkins</category><category>GitHub</category><category>CI</category><category>DevOps</category><category>R&amp;D</category></item><item><title>Graphviz Toolkit: Drawing with DOT</title><link>https://www.chenshaowen.com/en/blog/drawing-toolkit-of-dot-using-graphviz.html</link><pubDate>Fri, 14 Jul 2017 12:32:44 +0000</pubDate><atom:modified>Fri, 14 Jul 2017 12:32:44 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/drawing-toolkit-of-dot-using-graphviz.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;Graphviz is an open-source drawing toolkit developed at Bell Labs. It uses a specific DSL (domain-specific language), DOT, as its scripting language. It uses layout engines to parse DOT scripts and complete automatic layout. It supports a rich set of export formats, such as PNG, JPG, PostScript, SVG, PDF, and more.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Diagram</category><category>Tools</category><category>Graphviz</category><category>Drawing</category><category>R&amp;D</category></item><item><title>Vue + Webpack Development</title><link>https://www.chenshaowen.com/en/blog/101-of-vue-and-webpack-project.html</link><pubDate>Wed, 12 Jul 2017 17:26:29 +0000</pubDate><atom:modified>Wed, 12 Jul 2017 17:26:29 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/101-of-vue-and-webpack-project.html</guid><description>&lt;h2 id="1-initializing-the-project"&gt;1, Initializing the Project&lt;/h2&gt;
+&lt;p&gt;vue-cli is the official project scaffold released by Vue; using vue-cli, you can quickly create a Vue + Webpack project.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-Bash" data-lang="Bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g vue-cli
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Install vue-cli globally&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vue init webpack myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Create a vue project; when it runs, it prompts for information about the project&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Enter the project&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Install the dependency packages; a new node_modules folder is created and the packages are installed there&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm run dev
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# Run locally, by default at http://localhost:8080, starting the service&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-directory-structure"&gt;2, Directory Structure&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--build //folder for webpack-related code
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--build.js //build code for the production environment
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--check-version.js //checks node, npm and other versions
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-client.js //hot-reload related code
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-server.js //local server
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--utils.js //build utilities
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--vue-loader.conf.js //vue loader
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.base.conf.js //basic webpack configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.dev.conf.js //webpack development environment configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.test.conf.js //webpack test environment configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.prod.conf.js //webpack production environment configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--config //project development environment configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--index.js //basic project configuration
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev.env.js //development environment variables
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--test.env.js //test environment variables
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--prod.env.js //production environment variables
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--src //project source code directory
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--assets //assets directory
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--components //components directory
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--router //router directory
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--APP.vue //page entry file
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--main.js //program entry file, loads the various common components
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--static //static file directory, e.g. css, images and other static files
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--index.html //entry file
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--test //unit test file directory
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--package.json //basic project information
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--README.md //project description
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-adding-a-page"&gt;3, Adding a Page&lt;/h2&gt;
+&lt;p&gt;The development workflow is illustrated below with an example of adding a page.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Tools</category><category>Vue</category><category>Webpack</category><category>R&amp;D</category></item><item><title>Arachni Security Scanner Source Code Analysis (Part 1)</title><link>https://www.chenshaowen.com/en/blog/source-code-analysis-of-arachni-1.html</link><pubDate>Fri, 16 Jun 2017 21:02:22 +0000</pubDate><atom:modified>Fri, 16 Jun 2017 21:02:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/source-code-analysis-of-arachni-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Arachni is a web security vulnerability scanner built on the Ruby on Rails framework.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-ruby-on-rails"&gt;1. Ruby on Rails&lt;/h2&gt;
+&lt;p&gt;Ruby on Rails, abbreviated ROR, is a web framework that consists of two parts: the Ruby language and the Rails framework. Ruby had always been popular in Japan, until 2004, when a 26-year-old Dane, David Heinemeier Hansson, proposed the web framework Rails. Only then did people around the world begin to appreciate the flexibility and efficiency of Ruby and Rails.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Security</category><category>Source Code</category><category>R&amp;D</category><category>Ruby</category></item><item><title>The manage Command in Django</title><link>https://www.chenshaowen.com/en/blog/manage-command-in-django.html</link><pubDate>Mon, 15 May 2017 21:14:48 +0000</pubDate><atom:modified>Mon, 15 May 2017 21:14:48 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/manage-command-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Every Django project automatically generates a manage.py file. manage.py is a simple wrapper around django-admin; its job is to put the Django Project into the sys.path directory and set the &lt;code&gt;DJANGO_SETTINGS_MODULE&lt;/code&gt; environment variable to the current Project&amp;rsquo;s settings.py file. In other words, the difference between django-admin and manage is that manage sets the project&amp;rsquo;s environment variables.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Tools</category><category>Command</category><category>R&amp;D</category></item><item><title>A Successful Git Branching Model</title><link>https://www.chenshaowen.com/en/blog/a-successful-git-branching-model.html</link><pubDate>Sun, 04 Dec 2016 20:34:03 +0000</pubDate><atom:modified>Sun, 04 Dec 2016 20:34:03 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-successful-git-branching-model.html</guid><description>&lt;img src="https://www.chenshaowen.com/blog/images/2017/02/git-model.png" style="max-width:800px;max-height:600px"/&gt;
+&lt;p&gt;This article is built around Git, the tool that controls all of our source code.&lt;/p&gt;
+&lt;h2 id="1-why-git"&gt;1. Why Git?&lt;/h2&gt;
+&lt;p&gt;For an in-depth discussion of the pros and cons of git versus centralized source control systems, see &lt;a href="https://git.wiki.kernel.org/index.php/GitSvnComparsion"&gt;here&lt;/a&gt;. There has been far too much heated argument on this subject. As a developer, I currently prefer Git over other tools. Git really did change the way developers think about merging and branching. In the world of those classic CVS/Subversion management tools, merging/branching was considered somewhat scary (&amp;ldquo;watch out for merge conflicts, they&amp;rsquo;ll bite you!&amp;rdquo;), and occasionally you had to do some work to resolve problems.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Translation</category><category>Tools</category><category>Git</category><category>R&amp;D</category><category>Branching Model</category></item><item><title>Frontend Automated Build Tool gulpjs</title><link>https://www.chenshaowen.com/en/blog/front-auto-build-tools-gulp.html</link><pubDate>Tue, 28 Jun 2016 21:59:04 +0000</pubDate><atom:modified>Tue, 28 Jun 2016 21:59:04 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/front-auto-build-tools-gulp.html</guid><description>&lt;h2 id="1-frontend-automated-build-tools"&gt;1. Frontend Automated Build Tools&lt;/h2&gt;
+&lt;p&gt;When dealing with frontend scenarios, you write CSS with Less, HTML with Jade, modularize with Browserify, and add MD5 hashes to resources for non-overwriting deployments. If all this work were done purely by hand, the efficiency would be extremely low. A frontend automated build tool can configure this repetitive work once and then execute it over and over, greatly improving development efficiency.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>gulp</category><category>Tools</category><category>R&amp;D</category><category>Build</category><category>Learning</category><category>Automation</category></item></channel></rss>

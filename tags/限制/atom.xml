@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>限制 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E9%99%90%E5%88%B6/</link><description>Recent content in 限制 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 12 Feb 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E9%99%90%E5%88%B6/atom.xml" rel="self" type="application/rss+xml"/><item><title>使用 Calico 限制 Pod 的带宽</title><link>https://www.chenshaowen.com/blog/using-calico-to-limit-pod-bandwidth.html</link><pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate><atom:modified>Wed, 12 Feb 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-calico-to-limit-pod-bandwidth.html</guid><description>&lt;h2 id="1-测试全部带宽"&gt;1. 测试全部带宽&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;在目标主机上启动 iperf3 服务端&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iperf3 -s
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;-----------------------------------------------------------
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server listening on &lt;span class="m"&gt;5201&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;-----------------------------------------------------------
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;在客户端主机上测试&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iperf3 -c x.x.x.x -p &lt;span class="m"&gt;5201&lt;/span&gt; -t &lt;span class="m"&gt;10&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Connecting to host x.x.x.x, port &lt;span class="m"&gt;5201&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; ID&lt;span class="o"&gt;]&lt;/span&gt; Interval Transfer Bitrate Retr Cwnd
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-1.00 sec &lt;span class="m"&gt;151&lt;/span&gt; MBytes 1.27 Gbits/sec &lt;span class="m"&gt;3562&lt;/span&gt; &lt;span class="m"&gt;164&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 1.00-2.00 sec &lt;span class="m"&gt;134&lt;/span&gt; MBytes 1.12 Gbits/sec &lt;span class="m"&gt;230&lt;/span&gt; &lt;span class="m"&gt;164&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 2.00-3.00 sec &lt;span class="m"&gt;124&lt;/span&gt; MBytes 1.04 Gbits/sec &lt;span class="m"&gt;250&lt;/span&gt; &lt;span class="m"&gt;213&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 3.00-4.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;229&lt;/span&gt; &lt;span class="m"&gt;195&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 4.00-5.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;342&lt;/span&gt; &lt;span class="m"&gt;198&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 5.00-6.00 sec &lt;span class="m"&gt;125&lt;/span&gt; MBytes 1.05 Gbits/sec &lt;span class="m"&gt;351&lt;/span&gt; &lt;span class="m"&gt;212&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 6.00-7.00 sec &lt;span class="m"&gt;124&lt;/span&gt; MBytes 1.04 Gbits/sec &lt;span class="m"&gt;319&lt;/span&gt; &lt;span class="m"&gt;220&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 7.00-8.00 sec &lt;span class="m"&gt;121&lt;/span&gt; MBytes 1.02 Gbits/sec &lt;span class="m"&gt;286&lt;/span&gt; &lt;span class="m"&gt;220&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 8.00-9.00 sec &lt;span class="m"&gt;125&lt;/span&gt; MBytes 1.05 Gbits/sec &lt;span class="m"&gt;233&lt;/span&gt; &lt;span class="m"&gt;191&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 9.00-10.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;377&lt;/span&gt; &lt;span class="m"&gt;192&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;- - - - - - - - - - - - - - - - - - - - - - - - -
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; ID&lt;span class="o"&gt;]&lt;/span&gt; Interval Transfer Bitrate Retr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-10.00 sec 1.24 GBytes 1.07 Gbits/sec &lt;span class="m"&gt;6179&lt;/span&gt; sender
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-10.00 sec 1.24 GBytes 1.06 Gbits/sec receiver
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;这说明两台主机之间的带宽是 1 Gbps 。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Calico</category><category>Pod</category><category>带宽</category><category>限制</category><category>Kubernetes</category><category>网络</category><category>运维</category><category>学习</category><category>CNI</category><category>流量控制</category></item><item><title>如何设置端口仅对指定 IP 开放访问</title><link>https://www.chenshaowen.com/blog/set-port-to-be-accessible-only-to-a-specified-ip.html</link><pubDate>Sat, 20 Aug 2022 08:00:00 +0000</pubDate><atom:modified>Sat, 20 Aug 2022 08:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/set-port-to-be-accessible-only-to-a-specified-ip.html</guid><description>&lt;h2 id="1-主机服务端口"&gt;1. 主机服务端口&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iptables -I INPUT -p tcp --dport &lt;span class="m"&gt;80&lt;/span&gt; -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iptables -I INPUT -p tcp -s 1.2.3.4 --dport &lt;span class="m"&gt;80&lt;/span&gt; -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;这里仅允许 &lt;code&gt;1.2.3.4&lt;/code&gt; 访问本地主机的 80 端口。&lt;/p&gt;
+&lt;h2 id="2-docker-服务端口"&gt;2. Docker 服务端口&lt;/h2&gt;
+&lt;p&gt;对于类似 &lt;code&gt;docker run -d -p 80:80 shaowenchen/demo:whoami&lt;/code&gt; 运行的服务，上面的方法无效，需要在 DOCKER-USER 链中添加规则。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>Linux</category><category>安全</category><category>限制</category><category>运维</category><category>学习</category><category>iptables</category><category>防火墙</category><category>网络</category></item></channel></rss>

@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Git on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/git/</link><description>Recent content in Git on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 22 Jun 2020 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/git/atom.xml" rel="self" type="application/rss+xml"/><item><title>Jenkins 中 Lightweight 拉取代码问题分析</title><link>https://www.chenshaowen.com/blog/the-question-of-lightweight-checkout-in-jenkins.html</link><pubDate>Mon, 22 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Mon, 22 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-question-of-lightweight-checkout-in-jenkins.html</guid><description>&lt;h2 id="1-遇到了什么问题"&gt;1. 遇到了什么问题&lt;/h2&gt;
+&lt;p&gt;Jenkins 执行日志报错：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Started by user admin
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Lightweight checkout support not available, falling back to full checkout.
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Checking out git https://github.com/shaowenchen/pipeline-test.git into /var/jenkins_home/workspace/abc@script to &lt;span class="nb"&gt;read&lt;/span&gt; Jenkinsfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Unable to access &lt;span class="s1"&gt;&amp;#39;.git/index.lock&amp;#39;&lt;/span&gt;: File exists.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;原因分析：&lt;/p&gt;
+&lt;p&gt;简单介绍一下 Jenkins 的部署情况，Jenkins 使用 Helm Chart 部署在 Kubernetes，使用 Kubernetes 动态 Pod 进行构建。Jenkins 的 &lt;code&gt;/var/jenkins_home&lt;/code&gt; 挂载到 PV 进行持久化。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Jenkins</category><category>Git</category><category>DevOps</category><category>问题</category></item><item><title>一个完整的 Git 提交流程</title><link>https://www.chenshaowen.com/blog/a-complete-git-submission-process.html</link><pubDate>Tue, 19 May 2020 00:00:00 +0000</pubDate><atom:modified>Tue, 19 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/a-complete-git-submission-process.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这也是一个给开源项目提交 PR 的完整 Git 流程。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-本地配置"&gt;1. 本地配置&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;提交用户信息&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git config --global user.name &lt;span class="s2"&gt;&amp;#34;username&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git config --global user.email &lt;span class="s2"&gt;&amp;#34;user@email.com&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;GPG 配置&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;参考：&lt;a href="https://www.chenshaowen.com/blog/git-skills-you-do-not-notice.html#4-GPG-%E9%AA%8C%E8%AF%81%E6%8F%90%E4%BA%A4"&gt;GPG 验证提交&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="2-克隆代码"&gt;2. 克隆代码&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;首先 fork 原仓库&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;克隆 fork 的仓库代码&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>研发</category><category>开源</category><category>学习</category></item><item><title>GitHub 三种合并代码方式的差别</title><link>https://www.chenshaowen.com/blog/the-difference-of-tree-ways-of-merging-code-in-github.html</link><pubDate>Mon, 18 May 2020 00:00:00 +0000</pubDate><atom:modified>Mon, 18 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-difference-of-tree-ways-of-merging-code-in-github.html</guid><description>&lt;h2 id="1-create-a-merge-commit"&gt;1. Create a merge commit&lt;/h2&gt;
+&lt;p&gt;PR Commit 记录：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;commit c1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;commit c2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;集成分支 Commit 记录：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;commit PR #NUM
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;commit c2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;commit c1
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;Create a merge commit&lt;/code&gt; 会将 PR 中的全部 Commit 记录完整带到集成分支中，同时增加一条 PR Commit 信息。&lt;/p&gt;
+&lt;h2 id="2-squash-and-merge"&gt;2. Squash and merge&lt;/h2&gt;
+&lt;p&gt;PR Commit 记录：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>研发</category><category>GitHub</category><category>Git</category><category>DevOps</category><category>CICD</category></item><item><title>Jenkins 中 Git 操作 not a tree 分析</title><link>https://www.chenshaowen.com/blog/git-reference-not-a-tree-in-jenkins.html</link><pubDate>Sun, 17 May 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 17 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/git-reference-not-a-tree-in-jenkins.html</guid><description>&lt;h2 id="1-问题描述"&gt;1. 问题描述&lt;/h2&gt;
+&lt;p&gt;配置 Webhook 自动触发执行 Jenkins 流水线时，报错：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hudson.plugins.git.GitException: Command &lt;span class="s2"&gt;&amp;#34;git checkout -f 23b446ea&amp;#34;&lt;/span&gt; returned status code 128:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;stdout:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;stderr: fatal: reference is not a tree: 23b446ea
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-git-如何管理版本"&gt;2. Git 如何管理版本&lt;/h2&gt;
+&lt;p&gt;Git 是一个内容寻址文件系统。Git 维护着一棵 sha tree ，通过 sha 值可以回溯到任何一个历史节点。先看看提交记录：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>问题</category><category>Jenkins</category><category>DevOps</category><category>Git</category></item><item><title>如何清空 Git 仓库全部历史记录</title><link>https://www.chenshaowen.com/blog/how-to-clear-commit-history-of-git.html</link><pubDate>Thu, 20 Feb 2020 00:00:00 +0000</pubDate><atom:modified>Thu, 20 Feb 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-clear-commit-history-of-git.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这里以清空 main 历史提交记录为例。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;切换到 main 分支&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git checkout main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="2"&gt;
+&lt;li&gt;创建一个干净的分支&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git checkout --orphan new_main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="3"&gt;
+&lt;li&gt;提交全部文件&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git add -A
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git commit -m &lt;span class="s2"&gt;&amp;#34;msg&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="4"&gt;
+&lt;li&gt;删除 main 分支&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git branch -D main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="5"&gt;
+&lt;li&gt;将新分支重命名为 main&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git branch -m main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="6"&gt;
+&lt;li&gt;强制推动到远程仓库&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git push -f origin main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>Tips</category><category>运维</category><category>研发</category></item><item><title>你不知道的 Git 使用技巧</title><link>https://www.chenshaowen.com/blog/git-skills-you-do-not-notice.html</link><pubDate>Fri, 17 May 2019 00:00:00 +0000</pubDate><atom:modified>Fri, 17 May 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/git-skills-you-do-not-notice.html</guid><description>&lt;h2 id="1-pages-功能"&gt;1. Pages 功能&lt;/h2&gt;
+&lt;p&gt;GitHub、GitLab、Bitbucket 等，都提供了免费的静态页面托管服务，称之为 Pages 。利用 Pages 服务，可以发布文档、博客等。&lt;/p&gt;
+&lt;p&gt;以 GitHub 为例，通常只需要简单几个步骤，就可以使用 Pages：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>技巧</category><category>Git</category><category>流程</category><category>开发</category><category>研发</category></item><item><title>Git 与开发环境配置</title><link>https://www.chenshaowen.com/blog/git-and-development-environment-setup.html</link><pubDate>Fri, 19 Oct 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 19 Oct 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/git-and-development-environment-setup.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;整理自「开发 Tips」系列，汇总 Git 协作与开发环境配置相关实践。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-warning-lf-will-be-replaced-by-crlf"&gt;1. warning: LF will be replaced by CRLF&lt;/h2&gt;
+&lt;p&gt;Windows、Linux 和 Mac 在处理文件换行时，标示符是不一致的。Windows 使用 CRLF 作为结束符，而 Linux 和 Mac 使用 LF 作为结束符。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>Python</category><category>Windows</category><category>研发</category><category>环境</category></item><item><title>如何同步备份 Git 仓库</title><link>https://www.chenshaowen.com/blog/how-to-synchronize-the-backup-of-git-repository.html</link><pubDate>Thu, 19 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 19 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-synchronize-the-backup-of-git-repository.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;由于目前使用的 Git 仓库即将无法使用，需要将仓库代码迁移到新的 Git 仓库。具体操作方法如下：&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;登录新的仓库，然后创建仓库。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;创建后，新仓库地址： &lt;a href="http://gitlab.your-new-domain.com/project.git"&gt;http://gitlab.your-new-domain.com/project.git&lt;/a&gt;&lt;/p&gt;
+&lt;ol start="2"&gt;
+&lt;li&gt;克隆旧仓库镜像到本地：&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --mirror http://gitlab.your-old-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 如果仅需要克隆 Branch 和 Tag，可以使用 --bare 参数替换 --mirror。&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; project.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="3"&gt;
+&lt;li&gt;推送镜像到新仓库&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git remote set-url --push origin http://gitlab.your-new-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git push --mirror
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Tips：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>备份</category><category>迁移</category><category>研发</category><category>运维</category></item><item><title>如何使用 Docker 开发个人项目</title><link>https://www.chenshaowen.com/blog/how-to-use-docker-to-help-individual-projects.html</link><pubDate>Mon, 16 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Mon, 16 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-use-docker-to-help-individual-projects.html</guid><description>&lt;h2 id="1-关于个人项目"&gt;1. 关于个人项目&lt;/h2&gt;
+&lt;p&gt;为什么强调是个人项目？商业项目对代码托管、开发、运维部署等环节有着冗长的流程。而对于个人开发者，这样的流程成本过高，不利于快速项目迭代。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>Git</category><category>研发</category><category>运维</category><category>学习</category><category>最佳实践</category><category>个人项目</category></item><item><title>基于 Git 的前后端开发工作流</title><link>https://www.chenshaowen.com/blog/based-on-git-development-workflow-of-front-and-back.html</link><pubDate>Sat, 31 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 31 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/based-on-git-development-workflow-of-front-and-back.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;最近参与了一个多人协作开发的项目，在开发过程中遇到不少问题。例如，前端提交冲掉后端代码、代码冲突无法解决直接返工、A 提交 B 分支、直接提交 Master 分支等。本文是记录，也是思考如何更高质量地管理项目、进行多人合作项目的开发。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>效率</category><category>合作</category><category>CI</category><category>DevOps</category><category>研发</category></item><item><title>常用 Git 命令</title><link>https://www.chenshaowen.com/blog/common-git-commands.html</link><pubDate>Mon, 18 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Mon, 18 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/common-git-commands.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/git-useful-skills.jpg" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Workspace：工作区，工程文件&lt;/li&gt;
+&lt;li&gt;Index：暂存区，也叫待提交更新区，在提交进入 repo 之前，把所有的更新放在暂存区&lt;/li&gt;
+&lt;li&gt;Local Repository：本地仓库，存放在本地的版本库，HEAD 指向当前的开发分支&lt;/li&gt;
+&lt;li&gt;Remote Repository：远程仓库，远程服务器的版本库&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;基本的 Git 工作流程如下：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>工具</category><category>版本控制</category><category>命令行</category><category>研发</category></item><item><title>一个成功的 Git 分支模型</title><link>https://www.chenshaowen.com/blog/a-successful-git-branching-model.html</link><pubDate>Sun, 04 Dec 2016 20:34:03 +0000</pubDate><atom:modified>Sun, 04 Dec 2016 20:34:03 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/a-successful-git-branching-model.html</guid><description>&lt;img src="https://www.chenshaowen.com/blog/images/2017/02/git-model.png" style="max-width:800px;max-height:600px"/&gt;
+&lt;p&gt;这篇围绕全部源代码的控制工具Git展开。&lt;/p&gt;
+&lt;h2 id="1-为什么是git"&gt;1. 为什么是Git?&lt;/h2&gt;
+&lt;p&gt;为了深入探讨git和集中式源码版本控制系统的利弊，参见&lt;a href="https://git.wiki.kernel.org/index.php/GitSvnComparsion"&gt;这里&lt;/a&gt;。这方面有太多的激烈争论。作为一个开发者，相比其他工具，当前我更喜欢Git。Git的确改变了开发者关于合并与分支的思考方式。在那些经典的CVS/Subversion管理工具的世界中，合并/分支被认为是有些吓人的(“当心合并冲突，它们咬你!”)，而且偶尔你得做些操作解决一些问题。&lt;/p&gt;
+&lt;p&gt;但是使用Git，这些操作都变得极度简单，这些操作被认为是你日常工作流程核心部分之一。例如，在CVS/Subversion&lt;a href="http://svnbook.red-bean.com/"&gt;这本书&lt;/a&gt;中，分支与合并在很后的章节中才被第一次讨论(针对高级用户)。但是在每一本&lt;a href="https://git-scm.com/book/en/v2"&gt;Git书籍&lt;/a&gt;中，在第三章就讲到了(基础部分)。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>翻译</category><category>工具</category><category>Git</category><category>研发</category><category>分支模型</category></item></channel></rss>

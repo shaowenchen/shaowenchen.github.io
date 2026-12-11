@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>DNS on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/dns/</link><description>Recent content in DNS on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 24 Feb 2022 01:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/dns/atom.xml" rel="self" type="application/rss+xml"/><item><title>Add an External DNS Service to a Kubernetes Cluster</title><link>https://www.chenshaowen.com/en/blog/add-outer-dns-server-to-kubernetes-cluster.html</link><pubDate>Thu, 24 Feb 2022 01:00:00 +0000</pubDate><atom:modified>Thu, 24 Feb 2022 01:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/add-outer-dns-server-to-kubernetes-cluster.html</guid><description>&lt;h2 id="1-add-dns-to-the-host"&gt;1. Add DNS to the Host&lt;/h2&gt;
+&lt;h3 id="11-centos"&gt;1.1 CentOS&lt;/h3&gt;
+&lt;p&gt;The first method: manage DNS with &lt;code&gt;/etc/resolv.conf&lt;/code&gt;&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Disable &lt;code&gt;NetworkManager&lt;/code&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If you do not disable &lt;code&gt;NetworkManager&lt;/code&gt;, the DNS records you add directly to &lt;code&gt;/etc/resolv.conf&lt;/code&gt; are lost after you restart the &lt;code&gt;NetworkManager&lt;/code&gt; component.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim /etc/NetworkManager/NetworkManager.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt;main&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;dns&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;none
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Add &lt;code&gt;dns=none&lt;/code&gt; to the &lt;code&gt;[main]&lt;/code&gt; section.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>DNS</category><category>Network</category><category>Operations</category></item><item><title>The DNS Service in Kubernetes</title><link>https://www.chenshaowen.com/en/blog/dns-server-in-kubernetes.html</link><pubDate>Fri, 24 Apr 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 24 Apr 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/dns-server-in-kubernetes.html</guid><description>&lt;h2 id="1-about-dns"&gt;1. About DNS&lt;/h2&gt;
+&lt;h3 id="11-what-the-dns-service-is-for"&gt;1.1 What the DNS Service Is For&lt;/h3&gt;
+&lt;p&gt;DNS provides a mapping service from domain names to IPs. For example, you type &lt;a href="https://www.chenshaowen.com"&gt;https://www.chenshaowen.com&lt;/a&gt; into a browser to open a page, but the data link communicates over IP and cannot recognize &lt;a href="https://www.chenshaowen.com"&gt;www.chenshaowen.com&lt;/a&gt;. This is where a DNS lookup comes in: the input is &lt;a href="https://www.chenshaowen.com"&gt;www.chenshaowen.com&lt;/a&gt; and the result is an IP address.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>DNS</category><category>Domain Names</category><category>Network</category><category>Service Discovery</category></item></channel></rss>

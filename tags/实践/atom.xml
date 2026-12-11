@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>实践 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%AE%9E%E8%B7%B5/</link><description>Recent content in 实践 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 05 Feb 2024 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%AE%9E%E8%B7%B5/atom.xml" rel="self" type="application/rss+xml"/><item><title>kind 实用指南</title><link>https://www.chenshaowen.com/blog/practice-guide-to-kind.html</link><pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate><atom:modified>Mon, 05 Feb 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/practice-guide-to-kind.html</guid><description>&lt;h2 id="1-项目简介"&gt;1. 项目简介&lt;/h2&gt;
+&lt;p&gt;kind 是使用容器管理 Kubernetes 集群的工具。项目地址 &lt;a href="https://github.com/kubernetes-sigs/kind"&gt;https://github.com/kubernetes-sigs/kind&lt;/a&gt; 。&lt;/p&gt;
+&lt;p&gt;主要用在:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;本地开发环境&lt;/li&gt;
+&lt;li&gt;学习时的临时环境&lt;/li&gt;
+&lt;li&gt;自动化测试&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-安装-kind"&gt;2. 安装 kind&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;macOS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install kind
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Linux&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -Lo /usr/local/bin/kind https://kind.sigs.k8s.io/dl/v0.21.0/kind-linux-amd64
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chmod +x /usr/local/bin/kind
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-创建-kind-集群"&gt;3. 创建 kind 集群&lt;/h2&gt;
+&lt;p&gt;如果你本地配置有 PROXY，在创建之间建议重新设置一下环境变量：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>kind</category><category>实践</category><category>运维</category></item><item><title>使用 Dragonfly V2 分发集群的镜像</title><link>https://www.chenshaowen.com/blog/distributing-image-with-dragonfly-v2.html</link><pubDate>Sat, 13 Jan 2024 11:22:55 +0000</pubDate><atom:modified>Sat, 13 Jan 2024 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/distributing-image-with-dragonfly-v2.html</guid><description>&lt;h2 id="1-dragonfly-简介"&gt;1. Dragonfly 简介&lt;/h2&gt;
+&lt;p&gt;Dragonfly 的相关文档在社区 &lt;a href="https://d7y.io/zh/docs/"&gt;https://d7y.io/zh/docs/&lt;/a&gt; 已经有详细说明。这里只是简单介绍一下，V2 版本的主要组件：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Manager，提供 UI 界面、用户管理、集群监控、任务管理等功能&lt;/li&gt;
+&lt;li&gt;Scheduler，调度 Peer 之间的流量、提供预热等功能&lt;/li&gt;
+&lt;li&gt;Seed Peer，回源节点，用于从源站（Harbor、Docker.io 等）下载数据，也可以作为 Peer 节点&lt;/li&gt;
+&lt;li&gt;Peer，提供下载数据的终端节点&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;其中 Manager、Scheduler 是单独的容器镜像，Seed Peer 和 Peer 是同一个容器镜像。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>Dragonfly</category><category>Kubernetes</category><category>镜像</category><category>Image</category><category>Nydus</category><category>配置</category><category>实践</category><category>运维</category></item><item><title>Nydus 懒加载镜像配置与实践</title><link>https://www.chenshaowen.com/blog/nydus-configuration-and-practice.html</link><pubDate>Sat, 06 Jan 2024 11:22:55 +0000</pubDate><atom:modified>Sat, 06 Jan 2024 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/nydus-configuration-and-practice.html</guid><description>&lt;p&gt;据统计容器中的大部分文件不会被使用。根据这一特征，Nydus 自定义了 Rafs 格式的文件系统，实现了镜像文件的按需加载，以解决大镜像导致的启动慢和占用存储的问题。而在 AI 场景下，无论是推理还是训练，镜像常常都是几个 G 起步，甚至几十个 G，Nydus 非常适用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>Nydus</category><category>Docker</category><category>镜像</category><category>配置</category><category>实践</category><category>运维</category></item><item><title>微信、公众号接入 GPT 服务</title><link>https://www.chenshaowen.com/blog/how-to-access-gpt-service-on-wechat.html</link><pubDate>Tue, 26 Dec 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 26 Dec 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-access-gpt-service-on-wechat.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;提供有偿接入服务，200 RMB/年；另外，提供技术支持 200 RMB/次，不超过 1 hour；关注公众号，可获得联系方式。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-需要提供的信息"&gt;1. 需要提供的信息&lt;/h2&gt;
+&lt;p&gt;进入 &lt;a href="https://mp.weixin.qq.com/"&gt;https://mp.weixin.qq.com/&lt;/a&gt; 在左侧菜单栏 【设置与开发】-&amp;gt; 【基本设置】，就能找到下面的信息&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>大模型</category><category>GPT</category><category>公众号</category><category>微信</category><category>AI</category><category>研发</category><category>学习</category><category>接入</category><category>OpenAI</category><category>实践</category></item><item><title>混沌工程与落地实践</title><link>https://www.chenshaowen.com/blog/chaos-engineering-and-practice.html</link><pubDate>Sat, 16 Dec 2023 11:15:11 +0000</pubDate><atom:modified>Sat, 16 Dec 2023 11:15:11 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/chaos-engineering-and-practice.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;两个月前，我在业务团队有过一次关于混沌工程实践的分享，这里主要整理下讲稿的内容。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a href="https://www.chenshaowen.com/static/file/chaos-engineering-and-practice.pdf"&gt;点击查看演示文稿&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="1-混沌产生"&gt;1. 混沌产生&lt;/h2&gt;
+&lt;h3 id="11-混沌学科的产生"&gt;1.1 混沌学科的产生&lt;/h3&gt;
+&lt;p&gt;在讲混沌之前，我们可以先思考一下混沌、混沌工程和我们线上服务之间的关联。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Chaos</category><category>实践</category><category>流程</category><category>规范</category><category>混沌工程</category><category>运维</category><category>可靠性</category><category>学习</category><category>故障演练</category></item><item><title>常用的清理 Kubernetes 集群资源命令</title><link>https://www.chenshaowen.com/blog/common-commands-for-cleaning-up-kubernetes-cluster-resources.html</link><pubDate>Wed, 08 Dec 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 08 Dec 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/common-commands-for-cleaning-up-kubernetes-cluster-resources.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/12/k8s-cleaner.png" alt=""&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;长时间运行的集群，常会面临各种资源耗尽的问题，另外磁盘不足时 Kubelet 还会主动清理镜像增加不确定因素，本文提供了一些命令片段用于清理工作。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-kubernetes-基础对象清理"&gt;1. Kubernetes 基础对象清理&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;清理 Evicted 状态的 Pod&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl get pods --all-namespaces -o wide &lt;span class="p"&gt;|&lt;/span&gt; grep Evicted &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $1,$2}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -L1 kubectl delete pod -n
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理 Error 状态的 Pod&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl get pods --all-namespaces -o wide &lt;span class="p"&gt;|&lt;/span&gt; grep Error &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $1,$2}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -L1 kubectl delete pod -n
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理 Completed 状态的 Pod&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl get pods --all-namespaces -o wide &lt;span class="p"&gt;|&lt;/span&gt; grep Completed &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $1,$2}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -L1 kubectl delete pod -n
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理没有被使用的 PV&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl describe -A pvc &lt;span class="p"&gt;|&lt;/span&gt; grep -E &lt;span class="s2"&gt;&amp;#34;^Name:.*&lt;/span&gt;$&lt;span class="s2"&gt;|^Namespace:.*&lt;/span&gt;$&lt;span class="s2"&gt;|^Used By:.*&lt;/span&gt;$&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; grep -B &lt;span class="m"&gt;2&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&amp;lt;none&amp;gt;&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; grep -E &lt;span class="s2"&gt;&amp;#34;^Name:.*&lt;/span&gt;$&lt;span class="s2"&gt;|^Namespace:.*&lt;/span&gt;$&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; cut -f2 -d: &lt;span class="p"&gt;|&lt;/span&gt; paste -d &lt;span class="s2"&gt;&amp;#34; &amp;#34;&lt;/span&gt; - - &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -n2 bash -c &lt;span class="s1"&gt;&amp;#39;kubectl -n ${1} delete pvc ${0}&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理没有被绑定的 PVC&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl get pvc --all-namespaces &lt;span class="p"&gt;|&lt;/span&gt; tail -n +2 &lt;span class="p"&gt;|&lt;/span&gt; grep -v Bound &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $1,$2}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -L1 kubectl delete pvc -n
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理没有被绑定的 PV&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo kubectl get pv &lt;span class="p"&gt;|&lt;/span&gt; tail -n +2 &lt;span class="p"&gt;|&lt;/span&gt; grep -v Bound &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $1}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs -L1 kubectl delete pv
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-linux-清理"&gt;2. Linux 清理&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;查看磁盘全部空间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo df -hl /
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Filesystem Size Used Avail Use% Mounted on
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/dev/sda2 100G 47G 54G 47% /
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看指定目录占用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo du -sh .
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;24G .
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;删除指定前缀的文件夹&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; /nfsdata
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ls &lt;span class="p"&gt;|&lt;/span&gt; grep archived- &lt;span class="p"&gt;|&lt;/span&gt;xargs -L1 rm -r
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理僵尸进程&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo ps -A -ostat,ppid &lt;span class="p"&gt;|&lt;/span&gt; grep -e &lt;span class="s1"&gt;&amp;#39;^[Zz]&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print }&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; xargs &lt;span class="nb"&gt;kill&lt;/span&gt; -HUP &amp;gt; /dev/null 2&amp;gt;&lt;span class="p"&gt;&amp;amp;&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-docker-清理"&gt;3. Docker 清理&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;查看磁盘使用情况&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo docker system df
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;TYPE TOTAL ACTIVE SIZE RECLAIMABLE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Images &lt;span class="m"&gt;361&lt;/span&gt; &lt;span class="m"&gt;23&lt;/span&gt; 178.5GB 173.8GB &lt;span class="o"&gt;(&lt;/span&gt;97%&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Containers &lt;span class="m"&gt;29&lt;/span&gt; &lt;span class="m"&gt;9&lt;/span&gt; 6.682GB 6.212GB &lt;span class="o"&gt;(&lt;/span&gt;92%&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Local Volumes &lt;span class="m"&gt;4&lt;/span&gt; &lt;span class="m"&gt;0&lt;/span&gt; 3.139MB 3.139MB &lt;span class="o"&gt;(&lt;/span&gt;100%&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Build Cache &lt;span class="m"&gt;0&lt;/span&gt; &lt;span class="m"&gt;0&lt;/span&gt; 0B 0B
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理 none 镜像&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo docker images &lt;span class="p"&gt;|&lt;/span&gt; grep none &lt;span class="p"&gt;|&lt;/span&gt; awk &lt;span class="s1"&gt;&amp;#39;{print $3}&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; sudo xargs docker rmi
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;清理不再使用的数据卷&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;sudo docker volume rm &lt;span class="k"&gt;$(&lt;/span&gt;docker volume ls -q&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;或者&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>实践</category><category>清理</category><category>运维</category><category>学习</category><category>kubectl</category><category>故障排查</category><category>资源管理</category></item><item><title>Logstash 配置基础</title><link>https://www.chenshaowen.com/blog/the-basic-configuration-of-logstash.html</link><pubDate>Tue, 07 Dec 2021 00:00:00 +0000</pubDate><atom:modified>Tue, 07 Dec 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-basic-configuration-of-logstash.html</guid><description>&lt;h2 id="1-logstash-的基本原理"&gt;1. Logstash 的基本原理&lt;/h2&gt;
+&lt;p&gt;Logstash 是一个用于数据传输和处理的组件。&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/12/logstash-pipeline.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;通过插件的组合，Logstash 可以满足各种日志采集的场景：&lt;/p&gt;
+&lt;p&gt;logstash-&amp;gt;elasticsearch&lt;br /&gt;
+filebeat-&amp;gt;logstash-&amp;gt;elasticsearch&lt;br /&gt;
+filebeat-&amp;gt;kafka-&amp;gt;logstash-&amp;gt;elasticsearch&lt;br /&gt;
+filebeat-&amp;gt;redis-&amp;gt;logstash-&amp;gt;elasticsearch&lt;/p&gt;
+&lt;h2 id="2-logstash-的基本配置"&gt;2. Logstash 的基本配置&lt;/h2&gt;
+&lt;p&gt;下面是一个 Logstash 的配置格式：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>日志</category><category>配置</category><category>实践</category><category>ELK</category><category>运维</category><category>学习</category></item><item><title>Kubernetes 复杂有状态应用管理框架 -- Operator</title><link>https://www.chenshaowen.com/blog/complex-application-management-framework-operator-for-kubernetes.html</link><pubDate>Thu, 25 Jul 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 25 Jul 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/complex-application-management-framework-operator-for-kubernetes.html</guid><description>&lt;h2 id="1-缘起"&gt;1. 缘起&lt;/h2&gt;
+&lt;p&gt;最初，有两名 CoreOS 的员工，为了更方便部署 etcd 集群，在 etcdCluster 对象的增、删、改事件上绑定了相应的逻辑操作，借助 Kubernetes 来自动化管理 etcd 集群。&lt;/p&gt;
+&lt;p&gt;在几个月之后的 KubeCon 大会上，他们分享了这种称之为 Operator 的方案，得到社区的强烈回响。随后，大量项目宣布支持以 Operator 的方式进行运行和管理。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Helm</category><category>实践</category><category>Operator</category><category>运维</category><category>有状态应用</category><category>学习</category></item><item><title>Kubernetes 的包管理器 -- Helm</title><link>https://www.chenshaowen.com/blog/package-manager-helm-of-kubernetes.html</link><pubDate>Wed, 24 Jul 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 24 Jul 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/package-manager-helm-of-kubernetes.html</guid><description>&lt;h2 id="1-为什么需要-helm"&gt;1. 为什么需要 Helm&lt;/h2&gt;
+&lt;p&gt;Kubernetes 中一个重要的设计理念就是，声明式的操作。用户通过设置系统的预期状态来改变系统。例如，现在的副本数量是 2 ，需要调整为 3。声明式的处理方式是，修改配置文件中副本数量为 3 ；命令式的处理方式是，发送增加一个副本的命令，+1。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Helm</category><category>实践</category><category>运维</category><category>包管理</category><category>学习</category><category>Chart</category><category>部署</category></item><item><title>kubectl 实用指南</title><link>https://www.chenshaowen.com/blog/practice-guide-to-kubectl.html</link><pubDate>Fri, 19 Jul 2019 01:00:00 +0000</pubDate><atom:modified>Fri, 19 Jul 2019 01:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/practice-guide-to-kubectl.html</guid><description>&lt;h2 id="1-什么是-kubectl"&gt;1. 什么是 kubectl&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2019/07/kubernetes-arch.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;kubectl 是 Kubernetes 的命令行工具，通过 API server 与集群进行交互。&lt;/p&gt;
+&lt;h2 id="2-配置-kubectl"&gt;2. 配置 kubectl&lt;/h2&gt;
+&lt;p&gt;kubectl 可以通过 &lt;code&gt;~/.kube/config&lt;/code&gt; 配置连接到一个或多个集群。&lt;/p&gt;
+&lt;p&gt;具体如何配置可以参考: &lt;a href="https://kubernetes.io/zh/docs/tasks/access-application-cluster/configure-access-multiple-clusters/"&gt;配置对多集群的访问&lt;/a&gt; 。如果需要配置远程集群，可以参考: &lt;a href="https://www.chenshaowen.com/blog/building-a-remote-kubernetes-development-environment.html"&gt;搭建远程 Kubernetes 开发环境&lt;/a&gt;。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>kubectl</category><category>实践</category><category>学习</category><category>运维</category></item><item><title>搭建远程 Kubernetes 开发环境</title><link>https://www.chenshaowen.com/blog/building-a-remote-kubernetes-development-environment.html</link><pubDate>Thu, 18 Jul 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 18 Jul 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/building-a-remote-kubernetes-development-environment.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Minikube 是 Kubernetes 的单机发行版本，适用于产品体验和日常开发。这里使用 Minikube 搭建开发环境，将 Kubernetes 搭建在 CentOS 云服务器，本地使用 OS X 进行远程开发。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-云服务器安装-minikube"&gt;1. 云服务器安装 Minikube&lt;/h2&gt;
+&lt;p&gt;在 Minikube 的 &lt;a href="https://github.com/kubernetes/minikube/releases"&gt;GitHub&lt;/a&gt; 版本页面，找到合适的版本，进行安装。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>研发</category><category>环境</category><category>实践</category><category>Minikube</category><category>学习</category><category>运维</category><category>开发环境</category></item></channel></rss>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/检索 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%A3%80%E7%B4%A2/</link><description>Recent content in Tags/检索 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 21 Jul 2017 13:00:03 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%A3%80%E7%B4%A2/atom.xml" rel="self" type="application/rss+xml"/><item><title>Haystack 全文检索</title><link>https://www.chenshaowen.com/blog/haystack-full-text-search.html</link><pubDate>Fri, 21 Jul 2017 13:00:03 +0000</pubDate><atom:modified>Fri, 21 Jul 2017 13:00:03 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/haystack-full-text-search.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;简单介绍一下项目需求: 项目组需要对外发布文档，文档撰写使用的是Markdown，对外需要使用HTML。起初，使用的是&lt;a href="https://www.chenshaowen.com/blog/how-to-develop-document-system-using-jekyll.html"&gt;Nginx+Jekyll&lt;/a&gt;的解决方案。随着文档的增加，文档系统对搜索功能有了强烈的需求。笔者在另外&lt;a href="https://www.chenshaowen.com/blog/jekyll-search-option.html"&gt;一篇文章&lt;/a&gt;中有所讨论，但是这几种方案，有的搜索效果不理想，有的需要依赖其他服务，显得有些重。于是，便有了本文的实施方案。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-工具介绍"&gt;1. 工具介绍&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Whoosh是一个纯Python实现的全文搜索组件。Whoosh不但功能完善，而且速度很快。&lt;/li&gt;
+&lt;li&gt;Haystack是一个第三方的Django app，提供全文检索功能。可以对Model里面的内容进行索引、搜索。同时，Django-haystack支持Whoosh、Solr、Xapian、Elasticsearc四种全文检索引擎后端，实质上是一种全文检索的框架，使用时可以自由选择搭配。&lt;/li&gt;
+&lt;li&gt;Jieba是一个Python中文分词组件，其包含多种功能，本文使用了其中的ChineseAnalyzer中文分词功能。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-设计方案"&gt;2. 设计方案&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/07/django-haystack.png" alt=""&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>数据</category><category>方案</category><category>检索</category><category>研发</category></item></channel></rss>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Memory on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/memory/</link><description>Recent content in Memory on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 19 Feb 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/memory/atom.xml" rel="self" type="application/rss+xml"/><item><title>MinIO Infrastructure Selection and Optimization</title><link>https://www.chenshaowen.com/en/blog/minio-infrastructure-selection-and-optimization.html</link><pubDate>Thu, 19 Feb 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 19 Feb 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/minio-infrastructure-selection-and-optimization.html</guid><description>&lt;h2 id="1-hardware"&gt;1. Hardware&lt;/h2&gt;
+&lt;h3 id="11-cpu"&gt;1.1 CPU&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Support for AVX/AVX-512, used for erasure coding computation and SIMD operations&lt;/li&gt;
+&lt;li&gt;Support for AES-NI, used for object encryption&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Total storage per node&lt;/th&gt;
+&lt;th&gt;Recommended vCPU count&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Up to 1 TB&lt;/td&gt;
+&lt;td&gt;8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Up to 10 TB&lt;/td&gt;
+&lt;td&gt;16&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Up to 100 TB&lt;/td&gt;
+&lt;td&gt;32&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Up to 1 PB&lt;/td&gt;
+&lt;td&gt;64&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;More than 1 PB&lt;/td&gt;
+&lt;td&gt;128&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="12-memory"&gt;1.2 Memory&lt;/h3&gt;
+&lt;p&gt;More is better where possible, since it raises concurrency and increases the Page Cache hit rate.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>MinIO</category><category>Storage</category><category>Disk</category><category>CPU</category><category>Memory</category><category>Network</category><category>Tuning</category></item><item><title>Why top node, free, and Grafana Numbers Don't Line Up</title><link>https://www.chenshaowen.com/en/blog/why-top-node-free-grafana-data-not-match.html</link><pubDate>Fri, 26 Jul 2024 01:00:00 +0000</pubDate><atom:modified>Fri, 26 Jul 2024 01:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/why-top-node-free-grafana-data-not-match.html</guid><description>&lt;h2 id="1-top-shows-node-resource-usage-above-100"&gt;1. top Shows Node Resource Usage Above 100%&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl top node
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME CPU&lt;span class="o"&gt;(&lt;/span&gt;cores&lt;span class="o"&gt;)&lt;/span&gt; CPU% MEMORY&lt;span class="o"&gt;(&lt;/span&gt;bytes&lt;span class="o"&gt;)&lt;/span&gt; MEMORY%
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;master-1 995m 16% 13760Mi 118%
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;master-2 827m 13% 10672Mi 92%
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;master-3 889m 14% 10244Mi 88%
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;This is because usage is computed against allocatable resources by default, which excludes the portion reserved by Kubelet. In the kubectl source you can see:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Monitoring</category><category>Memory</category><category>Kubernetes</category><category>Grafana</category><category>Operations</category><category>Troubleshooting</category></item><item><title>Some Ideas for a MemoryFS Storage System</title><link>https://www.chenshaowen.com/en/blog/something-about-memoryfs-storage-system.html</link><pubDate>Wed, 12 Jun 2024 00:00:00 +0000</pubDate><atom:modified>Wed, 12 Jun 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/something-about-memoryfs-storage-system.html</guid><description>&lt;h2 id="1-using-memory-as-a-storage-medium"&gt;1. Using Memory as a Storage Medium&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2024/06/storage-price.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;The image above is the storage pyramid, showing the relationship between the price of a storage medium and its speed.&lt;/p&gt;
+&lt;p&gt;Today, enterprises widely adopt tape and disks as storage media mainly because of their price advantage. Market prices are driven by supply and demand: even for an expensive storage medium, if the production cost is low, the market is large enough, and the yield rate in the production process is high, its market price will come down.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Storage</category><category>Memory</category><category>MemoryFS</category><category>AI</category><category>Thoughts</category><category>Architecture</category><category>High Performance</category><category>Learning</category></item></channel></rss>

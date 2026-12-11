@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>CNI on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/cni/</link><description>Recent content in CNI on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 12 Feb 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/cni/atom.xml" rel="self" type="application/rss+xml"/><item><title>Using Calico to Limit Pod Bandwidth</title><link>https://www.chenshaowen.com/en/blog/using-calico-to-limit-pod-bandwidth.html</link><pubDate>Wed, 12 Feb 2025 00:00:00 +0000</pubDate><atom:modified>Wed, 12 Feb 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-calico-to-limit-pod-bandwidth.html</guid><description>&lt;h2 id="1-testing-the-full-bandwidth"&gt;1. Testing the Full Bandwidth&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Start the iperf3 server on the target host&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iperf3 -s
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;-----------------------------------------------------------
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server listening on &lt;span class="m"&gt;5201&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;-----------------------------------------------------------
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Test from the client host&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iperf3 -c x.x.x.x -p &lt;span class="m"&gt;5201&lt;/span&gt; -t &lt;span class="m"&gt;10&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Connecting to host x.x.x.x, port &lt;span class="m"&gt;5201&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; ID&lt;span class="o"&gt;]&lt;/span&gt; Interval Transfer Bitrate Retr Cwnd
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-1.00 sec &lt;span class="m"&gt;151&lt;/span&gt; MBytes 1.27 Gbits/sec &lt;span class="m"&gt;3562&lt;/span&gt; &lt;span class="m"&gt;164&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 1.00-2.00 sec &lt;span class="m"&gt;134&lt;/span&gt; MBytes 1.12 Gbits/sec &lt;span class="m"&gt;230&lt;/span&gt; &lt;span class="m"&gt;164&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 2.00-3.00 sec &lt;span class="m"&gt;124&lt;/span&gt; MBytes 1.04 Gbits/sec &lt;span class="m"&gt;250&lt;/span&gt; &lt;span class="m"&gt;213&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 3.00-4.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;229&lt;/span&gt; &lt;span class="m"&gt;195&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 4.00-5.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;342&lt;/span&gt; &lt;span class="m"&gt;198&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 5.00-6.00 sec &lt;span class="m"&gt;125&lt;/span&gt; MBytes 1.05 Gbits/sec &lt;span class="m"&gt;351&lt;/span&gt; &lt;span class="m"&gt;212&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 6.00-7.00 sec &lt;span class="m"&gt;124&lt;/span&gt; MBytes 1.04 Gbits/sec &lt;span class="m"&gt;319&lt;/span&gt; &lt;span class="m"&gt;220&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 7.00-8.00 sec &lt;span class="m"&gt;121&lt;/span&gt; MBytes 1.02 Gbits/sec &lt;span class="m"&gt;286&lt;/span&gt; &lt;span class="m"&gt;220&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 8.00-9.00 sec &lt;span class="m"&gt;125&lt;/span&gt; MBytes 1.05 Gbits/sec &lt;span class="m"&gt;233&lt;/span&gt; &lt;span class="m"&gt;191&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 9.00-10.00 sec &lt;span class="m"&gt;122&lt;/span&gt; MBytes 1.03 Gbits/sec &lt;span class="m"&gt;377&lt;/span&gt; &lt;span class="m"&gt;192&lt;/span&gt; KBytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;- - - - - - - - - - - - - - - - - - - - - - - - -
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; ID&lt;span class="o"&gt;]&lt;/span&gt; Interval Transfer Bitrate Retr
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-10.00 sec 1.24 GBytes 1.07 Gbits/sec &lt;span class="m"&gt;6179&lt;/span&gt; sender
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; 5&lt;span class="o"&gt;]&lt;/span&gt; 0.00-10.00 sec 1.24 GBytes 1.06 Gbits/sec receiver
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;This shows that the bandwidth between the two hosts is 1 Gbps.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Calico</category><category>Pod</category><category>Bandwidth</category><category>Limiting</category><category>Kubernetes</category><category>Network</category><category>Operations</category><category>Learning</category><category>CNI</category><category>Traffic Control</category></item><item><title>A Deep Dive into Kubernetes Network Packet Forwarding</title><link>https://www.chenshaowen.com/en/blog/kubernetes-network-packets.html</link><pubDate>Sat, 17 Sep 2022 00:00:00 +0000</pubDate><atom:modified>Sat, 17 Sep 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/kubernetes-network-packets.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article is translated from &lt;a href="https://learnk8s.io/kubernetes-network-packets"&gt;https://learnk8s.io/kubernetes-network-packets&lt;/a&gt;, not word for word, with some of my own understanding worked in.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2022/09/k8s-network-1.svg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;By reading this article, you can learn how packets are forwarded inside and outside Kubernetes, starting from the original web request all the way to the container hosting the application.&lt;/p&gt;
+&lt;h2 id="kubernetes-network-requirements"&gt;Kubernetes Network Requirements&lt;/h2&gt;
+&lt;p&gt;Before diving into the details of how packets flow through a Kubernetes cluster, let&amp;rsquo;s first clarify Kubernetes&amp;rsquo; requirements for networking.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Translation</category><category>Kubernetes</category><category>Network</category><category>Operations</category><category>Learning</category><category>iptables</category><category>CNI</category></item><item><title>Summary of Kubernetes 1.6.0 Installation Problems</title><link>https://www.chenshaowen.com/en/blog/summary-of-installation-problems-for-kubernetes-1.6.0.html</link><pubDate>Fri, 20 Sep 2019 00:00:00 +0000</pubDate><atom:modified>Fri, 20 Sep 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/summary-of-installation-problems-for-kubernetes-1.6.0.html</guid><description>&lt;h2 id="1-cni-problems"&gt;1. CNI Problems&lt;/h2&gt;
+&lt;p&gt;Error log&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;journalctl -u kubelet
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...Unable to update cni config: No networks found in /etc/cni/net.d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Because no CNI is installed, you need to remove &lt;code&gt;--network-plugin=cni&lt;/code&gt; from the parameters in &lt;code&gt;/var/lib/kubelet/kubeadm-flags.env&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat /var/lib/kubelet/kubeadm-flags.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;KUBELET_KUBEADM_ARGS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;--cgroup-driver=systemd --pod-infra-container-image=k8s.gcr.io/pause:3.1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-node-notready"&gt;2. Node NotReady&lt;/h2&gt;
+&lt;p&gt;There can be many reasons for a node being NotReady. It is usually caused by a network or container configuration error, and each possibility needs to be checked one by one.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Installation</category><category>Troubleshooting</category><category>Operations</category><category>CNI</category><category>Learning</category><category>kubeadm</category></item><item><title>Kubernetes Networking</title><link>https://www.chenshaowen.com/en/blog/networks-of-kubernetes.html</link><pubDate>Sun, 28 Jul 2019 00:00:00 +0000</pubDate><atom:modified>Sun, 28 Jul 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/networks-of-kubernetes.html</guid><description>&lt;h2 id="1-dockers-network-model"&gt;1. Docker&amp;rsquo;s Network Model&lt;/h2&gt;
+&lt;h3 id="11-bridge-mode"&gt;1.1 bridge Mode&lt;/h3&gt;
+&lt;p&gt;bridge mode is used by default, and you can also specify it with &lt;code&gt;--net=bridge&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;In bridge mode, containers connect to the same virtual bridge, docker0. docker0 usually occupies the 172.17.0.1/16 subnet. Containers on the same bridge can communicate directly over IP.&lt;/p&gt;
+&lt;h3 id="12-host-mode"&gt;1.2 host Mode&lt;/h3&gt;
+&lt;p&gt;Use &lt;code&gt;--net=host&lt;/code&gt; to specify host mode.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Network</category><category>Learning</category><category>Operations</category><category>Docker</category><category>CNI</category><category>Architecture</category></item></channel></rss>

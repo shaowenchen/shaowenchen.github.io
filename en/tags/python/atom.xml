@@ -1,0 +1,1267 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Python on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/python/</link><description>Recent content in Python on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 28 Mar 2024 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/python/atom.xml" rel="self" type="application/rss+xml"/><item><title>Conda Installation and Use</title><link>https://www.chenshaowen.com/en/blog/conda-install-and-use.html</link><pubDate>Thu, 28 Mar 2024 00:00:00 +0000</pubDate><atom:modified>Thu, 28 Mar 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/conda-install-and-use.html</guid><description>&lt;h2 id="1-installing-conda"&gt;1. Installing conda&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash Miniconda3-latest-Linux-x86_64.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rm -rf Miniconda3-latest-Linux-x86_64.sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;However, Miniconda cannot be used for free at large-scale commercial deployments, so you can use Miniforge as a drop-in alternative.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget &lt;span class="s2"&gt;&amp;#34;https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;uname&lt;span class="k"&gt;)&lt;/span&gt;&lt;span class="s2"&gt;-&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;uname -m&lt;span class="k"&gt;)&lt;/span&gt;&lt;span class="s2"&gt;.sh&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;bash Miniforge3-&lt;span class="k"&gt;$(&lt;/span&gt;uname&lt;span class="k"&gt;)&lt;/span&gt;-&lt;span class="k"&gt;$(&lt;/span&gt;uname -m&lt;span class="k"&gt;)&lt;/span&gt;.sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-changing-the-default-configuration"&gt;2. Changing the default configuration&lt;/h2&gt;
+&lt;h3 id="21-initializing-the-shell"&gt;2.1 Initializing the Shell&lt;/h3&gt;
+&lt;p&gt;Without initialization, activating an environment reports &lt;code&gt;CondaError: Run 'conda init' before 'conda activate'&lt;/code&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Conda</category><category>Python</category><category>AI</category><category>Environment</category><category>Operations</category></item><item><title>Usage of the transformers Library</title><link>https://www.chenshaowen.com/en/blog/usage-of-transformers-lib.html</link><pubDate>Tue, 22 Aug 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 22 Aug 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/usage-of-transformers-lib.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;transformers is a Python library developed by Hugging Face for using and training pretrained Transformer models in natural language processing (NLP) tasks. It provides many powerful tools and features that make working with text data and building NLP models much easier. The library is widely used across a variety of NLP tasks, such as text classification, named entity recognition, question answering, text generation, and more.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Transformer</category><category>AI</category><category>LLM</category><category>NLP</category><category>Python</category></item><item><title>Command-Line Banner Generation Tool - pyfiglet</title><link>https://www.chenshaowen.com/en/blog/cli-banner-tool-pyfiglet.html</link><pubDate>Wed, 03 Feb 2021 22:00:00 +0000</pubDate><atom:modified>Wed, 03 Feb 2021 22:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/cli-banner-tool-pyfiglet.html</guid><description>&lt;h2 id="1-what-is-pyfiglet"&gt;1. What Is pyfiglet&lt;/h2&gt;
+&lt;p&gt;pyfiglet is an ASCII art text generation tool implemented in Python. It can generate graphics like the following from a string:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; _ _ _ _ _ _
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |__ ___| | | ___ __ _____ _ __| | __| | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| &amp;#39;_ \ / _ \ | |/ _ \ \ \ /\ / / _ \| &amp;#39;__| |/ _` | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| | | | __/ | | (_) | \ V V / (_) | | | | (_| |_|
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|_| |_|\___|_|_|\___( ) \_/\_/ \___/|_| |_|\__,_(_)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; |/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;When writing CLI tools, you can use pyfiglet to generate a Banner to display on the command line.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Command</category><category>Tools</category><category>R&amp;D</category></item><item><title>What Is Functional Programming</title><link>https://www.chenshaowen.com/en/blog/what-is-functional-programming.html</link><pubDate>Wed, 02 Sep 2020 00:00:00 +0000</pubDate><atom:modified>Wed, 02 Sep 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/what-is-functional-programming.html</guid><description>&lt;h2 id="1-what-a-programming-paradigm-is"&gt;1. What a Programming Paradigm Is&lt;/h2&gt;
+&lt;p&gt;A programming paradigm is a class of typical programming conventions. On one hand, it provides engineers with a way to model entities, linking the physical world to code; on the other hand, it provides engineers with a way of thinking about code and programs.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Functional Programming</category><category>Go</category><category>Programming Paradigm</category><category>Python</category><category>What Is</category></item><item><title>Currying and Partial Functions</title><link>https://www.chenshaowen.com/en/blog/curry-and-partial-function.html</link><pubDate>Sat, 29 Aug 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 29 Aug 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/curry-and-partial-function.html</guid><description>&lt;h2 id="1-what-currying-is"&gt;1. What Currying Is&lt;/h2&gt;
+&lt;p&gt;According to the Wikipedia entry, in computer science currying is the technique of converting a function that takes multiple arguments into a function that takes a single argument (the first argument of the original function), and returns a new function that accepts the remaining arguments and returns a result.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Python</category><category>Currying</category><category>Functional Programming</category><category>Partial Functions</category><category>R&amp;D</category></item><item><title>Using PyGithub to Create Labels Automatically</title><link>https://www.chenshaowen.com/en/blog/how-to-create-labels-by-pygithub.html</link><pubDate>Fri, 01 May 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 01 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-create-labels-by-pygithub.html</guid><description>&lt;h2 id="1-about-labels"&gt;1. About Labels&lt;/h2&gt;
+&lt;p&gt;In an earlier document, &lt;a href="https://www.chenshaowen.com/en/blog/how-to-create-gitlab-label-using-python-gitlab.html"&gt;How to Create GitLab Labels Automatically with python-gitlab&lt;/a&gt;, I already explained that Labels can be used for simple project management.&lt;/p&gt;
+&lt;p&gt;A team usually has more than one code repository. To reduce the cost of communication and learning, besides using a consistent toolchain, it should also reach a certain basic consensus. This basic consensus pushes everyone toward the best practices. One such item is that under the same large project, all sub-projects use the same set of Labels.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitHub</category><category>Process</category><category>R&amp;D</category><category>Python</category><category>Automation</category><category>Project Management</category><category>Learning</category></item><item><title>django-xss-cleaner</title><link>https://www.chenshaowen.com/en/blog/django-xss-cleaner.html</link><pubDate>Mon, 03 Jun 2019 00:00:00 +0000</pubDate><atom:modified>Mon, 03 Jun 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-xss-cleaner.html</guid><description>&lt;p&gt;django-xss-cleaner is a bleach-based Django XSSFilter toolkit that implements whitelist XSS filtering for GET and POST request parameters. The package ships with a set of built-in whitelisted HTML tags and attribute settings, and also supports custom extensions. Project address, &lt;a href="https://github.com/shaowenchen/django-xss-cleaner"&gt;https://github.com/shaowenchen/django-xss-cleaner&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="1-installing-and-configuring-settingspy"&gt;1. Installing and Configuring settings.py&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Add the middleware &lt;code&gt;xss_cleaner.middlewares.CleanXssMiddleware&lt;/code&gt; to settings&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;MIDDLEWARE_CLASSES&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s1"&gt;&amp;#39;xss_cleaner.middlewares.CleanXssMiddleware&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="o"&gt;...&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;It is recommended to place CleanXssMiddleware as early as possible, preferably first. This ensures that all data the backend receives has passed through the XSS filter, so that no XSS vector can be injected.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>XSS</category><category>Django</category><category>Python</category><category>Security</category><category>R&amp;D</category></item><item><title>Django Performance: Database Query Optimization</title><link>https://www.chenshaowen.com/en/blog/database-query-optimization-of-django-performance.html</link><pubDate>Wed, 20 Mar 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 20 Mar 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/database-query-optimization-of-django-performance.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article mainly offers optimization advice on Django fields and queries, and also introduces a performance analysis tool called Django-silk. I hope it helps you develop high-performance Django projects.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-dbas-advice"&gt;1. DBA&amp;rsquo;s Advice&lt;/h2&gt;
+&lt;h3 id="11-table-field-design"&gt;1.1 Table Field Design&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Avoid null values; null values are hard to optimize queries around and take up extra index space&lt;/li&gt;
+&lt;li&gt;Prefer INT over BIGINT, and describe fields as accurately as possible&lt;/li&gt;
+&lt;li&gt;Use enums or integers instead of string types&lt;/li&gt;
+&lt;li&gt;Use TIMESTAMP instead of DATETIME&lt;/li&gt;
+&lt;li&gt;Do not put more than 20 fields in a single table&lt;/li&gt;
+&lt;li&gt;Store IPs as integers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-indexes"&gt;1.2 Indexes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Create indexes on Where and Order By operations&lt;/li&gt;
+&lt;li&gt;Fields with sparse value distribution are not suitable for indexing&lt;/li&gt;
+&lt;li&gt;Strings are best not used as primary keys&lt;/li&gt;
+&lt;li&gt;Enforce UNIQUE at the application layer&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="13-sql-queries"&gt;1.3 SQL Queries&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Do not perform column arithmetic, which may cause a table scan&lt;/li&gt;
+&lt;li&gt;Avoid %xxx-style queries&lt;/li&gt;
+&lt;li&gt;Reduce JOIN operations&lt;/li&gt;
+&lt;li&gt;Use LIMIT to fetch paged data rather than fetching everything&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-django-model-advice"&gt;2. Django Model Advice&lt;/h2&gt;
+&lt;p&gt;The correspondence between ORM and DB:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Database</category><category>Optimization</category><category>Performance</category><category>Django</category><category>Python</category><category>R&amp;D</category></item><item><title>Advanced Pytest: Mock</title><link>https://www.chenshaowen.com/en/blog/mock-of-pytest.html</link><pubDate>Sun, 27 Jan 2019 00:00:00 +0000</pubDate><atom:modified>Sun, 27 Jan 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/mock-of-pytest.html</guid><description>&lt;h2 id="1-why-we-need-mock"&gt;1. Why We Need Mock&lt;/h2&gt;
+&lt;p&gt;When writing unit tests, the function under test is sometimes not a self-contained executable unit. It depends on external resources, such as the return value of another function or a value in a row of a database.&lt;/p&gt;
+&lt;p&gt;To shield the test from interference from external dependencies, we use Mock techniques. By simulating the test resources, we satisfy the dependency conditions.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Testing</category><category>Python</category><category>Pytest</category><category>Learning</category></item><item><title>Getting Started with Pytest</title><link>https://www.chenshaowen.com/en/blog/101-of-pytest.html</link><pubDate>Sat, 29 Dec 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 29 Dec 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/101-of-pytest.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The Pytest framework is simple to use, rich in plugins, and powerful, and it is widely used for Python automated testing. This article introduces some basic concepts and usage of Pytest.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-how-it-runs"&gt;1. How It Runs&lt;/h2&gt;
+&lt;p&gt;Step one, Pytest reads its configuration from the command line or a file.&lt;/p&gt;
+&lt;p&gt;Step two, it looks for and imports conftest.py files in the specified directory.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Testing</category><category>Python</category><category>Pytest</category><category>R&amp;D</category><category>Learning</category><category>Automated Testing</category><category>Unit Testing</category><category>Best Practices</category></item><item><title>API of Serializer and ViewSet in restframework</title><link>https://www.chenshaowen.com/en/blog/api-of-viewset-and-serializer-in-rest-framework.html</link><pubDate>Tue, 20 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 20 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/api-of-viewset-and-serializer-in-rest-framework.html</guid><description>&lt;h2 id="1-serializer"&gt;1. Serializer&lt;/h2&gt;
+&lt;h3 id="11-data-validation"&gt;1.1 Data Validation&lt;/h3&gt;
+&lt;p&gt;When deserializing data, the validity of the data needs to be checked. At this point you can call is_valid() for validation, and if a validation error occurs, you can get the error message from the .errors attribute. For example:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;serializer&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;is_valid&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# False&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;serializer&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;errors&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# {&amp;#39;created&amp;#39;: [u&amp;#39;This field is required.&amp;#39;]}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The .is_valid() method takes an optional raise_exception flag; if a validation error exists, it throws a serializers.ValidationError exception.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>API</category><category>Interface</category><category>R&amp;D</category></item><item><title>ViewSet and Serializer in restframework</title><link>https://www.chenshaowen.com/en/blog/viewset-and-serializer-in-rest-framework.html</link><pubDate>Sun, 18 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 18 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/viewset-and-serializer-in-rest-framework.html</guid><description>&lt;h2 id="1-view-class-in-django"&gt;1. View Class in Django&lt;/h2&gt;
+&lt;p&gt;First, recall how Django handles a request. After receiving a request, Django creates a handler of type WSGIHandler, and the handler controls the entire processing flow.&lt;/p&gt;
+&lt;p&gt;So how are the request URL and the View associated with each other?&lt;/p&gt;
+&lt;p&gt;Django first loads the URLconf according to the &lt;code&gt;ROOT_URLCONF&lt;/code&gt; setting, then matches the URLpatterns in the URLconf one by one in order, stopping as soon as a match is found. It then calls the view function of the URLpattern with the HttpRequest object as an argument.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>API</category><category>Framework</category><category>Interface</category><category>R&amp;D</category></item><item><title>Django Full-Stack Optimization Guide</title><link>https://www.chenshaowen.com/en/blog/django-full-stack-optimization-guide.html</link><pubDate>Thu, 15 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 15 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-full-stack-optimization-guide.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;As the data volume exploded, the system responded very slowly. We carried out a series of optimizations on the application, and the system&amp;rsquo;s response time improved by an order of magnitude. Overall, optimizations in file compression and faster network access gave a noticeable boost to frontend performance, while optimizations in stored procedures, caching, and logic code gave a noticeable boost to backend performance. This article collects the optimization ideas and methods.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Optimization</category><category>Frontend</category><category>Backend</category><category>Guide</category><category>R&amp;D</category></item><item><title>Troubleshooting and Resolving Celery Failures on Large Files</title><link>https://www.chenshaowen.com/en/blog/solving-the-problem-of-celery-processe-large-file-failure.html</link><pubDate>Wed, 24 Oct 2018 00:00:00 +0000</pubDate><atom:modified>Wed, 24 Oct 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/solving-the-problem-of-celery-processe-large-file-failure.html</guid><description>&lt;h2 id="1-a-small-requirement"&gt;1. A Small Requirement&lt;/h2&gt;
+&lt;p&gt;We run into small requirements all the time, but they are not always simple to implement. Here is a simple file upload requirement, broken into the following steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The user uploads a large file on the page&lt;/li&gt;
+&lt;li&gt;The large file is temporarily stored in the internal Ceph&lt;/li&gt;
+&lt;li&gt;A background task downloads the large file from Ceph into Docker&lt;/li&gt;
+&lt;li&gt;A background task uploads the large file from Docker to the external COS&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The backend uses Django and is deployed as multiple Docker instances. Multiple instances make scaling out easier and improve the service&amp;rsquo;s concurrency, but they require the instances to be stateless — the stateful parts must be stored in third-party services, and Ceph is one of them.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Celery</category><category>Python</category><category>Django</category><category>Failure</category><category>Troubleshooting</category><category>Large Files</category><category>R&amp;D</category></item><item><title>Writing Python2 and Python3 Compatible Code</title><link>https://www.chenshaowen.com/en/blog/writing-python2-python3-compatible-code.html</link><pubDate>Sat, 20 Oct 2018 14:51:47 +0000</pubDate><atom:modified>Sat, 20 Oct 2018 14:51:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/writing-python2-python3-compatible-code.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Python2 to Python3 is a major version update. Today, a large number of projects in production still run on Python2. But that does not mean those projects will stay on Python2 forever — developers also need to consider the project&amp;rsquo;s compatibility with Python3, both to make migration easier and as a way to learn new knowledge. Below is a collection of what I learned.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Compatibility</category><category>R&amp;D</category><category>Learning</category><category>Migration</category></item><item><title>Git and Development Environment Setup</title><link>https://www.chenshaowen.com/en/blog/git-and-development-environment-setup.html</link><pubDate>Fri, 19 Oct 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 19 Oct 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/git-and-development-environment-setup.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Compiled from the &amp;ldquo;Development Tips&amp;rdquo; series, gathering practices around Git collaboration and development environment setup.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-warning-lf-will-be-replaced-by-crlf"&gt;1. warning: LF will be replaced by CRLF&lt;/h2&gt;
+&lt;p&gt;Windows, Linux, and Mac are inconsistent in how they mark line endings in files. Windows uses CRLF as the terminator, while Linux and Mac use LF.&lt;/p&gt;
+&lt;p&gt;Git has two modes for handling line endings. Check the Git configuration.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Git</category><category>Python</category><category>Windows</category><category>R&amp;D</category><category>Environment</category></item><item><title>Python and Django Development Practices</title><link>https://www.chenshaowen.com/en/blog/python-and-django-development-practices.html</link><pubDate>Fri, 19 Oct 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 19 Oct 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python-and-django-development-practices.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Compiled from the &amp;ldquo;Development Tips&amp;rdquo; series, collecting common problems and solutions in Python and Django development.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-sorting-python-iterables"&gt;1. Sorting Python Iterables&lt;/h2&gt;
+&lt;p&gt;Iterable objects fall into 3 main categories:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;All sequence types, such as list, str, and tuple&lt;/li&gt;
+&lt;li&gt;Some non-sequence types, such as dict and file&lt;/li&gt;
+&lt;li&gt;Objects that contain an &lt;code&gt;__iter__()&lt;/code&gt; or &lt;code&gt;__getitem__()&lt;/code&gt; method&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;sort is a method of the list object, while sorted can sort any iterable object. The difference is that sort rearranges the list in place, whereas sorted() produces a new list. Basic concepts related to sorting:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Django</category><category>R&amp;D</category><category>Learning</category><category>Backend</category></item><item><title>How to Decouple Modules with Django Signal</title><link>https://www.chenshaowen.com/en/blog/how-to-use-django-signal-decoupling-module.html</link><pubDate>Fri, 12 Oct 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 12 Oct 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-use-django-signal-decoupling-module.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Recently I was responsible for developing a backend-heavy application. The data flow in this application is complex, and the processing logic has piled up in a redundant mess. The project&amp;rsquo;s tech stack is Django + Vuejs. The frontend is bundled with Webpack, managed in modules, and mainly displays data. The backend involves many modules, many processing rules, and many data tables, so every time I had to modify an earlier feature I spent a lot of time reviewing the code. This made me realize that decoupling modules is extremely important in a complex application. Below are some reflections and practices.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Design</category><category>Decoupling</category><category>R&amp;D</category></item><item><title>Flask Learning (1) - Introduction</title><link>https://www.chenshaowen.com/en/blog/learning-flask-1.html</link><pubDate>Thu, 20 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 20 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/learning-flask-1.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;Flask was born in 2010 and is a lightweight Web application framework written in Python.&lt;/p&gt;
+&lt;p&gt;Flask depends on two libraries.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Jinja2, a template engine similar to mako&lt;/li&gt;
+&lt;li&gt;Werkzeug, a Python library that follows the WSGI protocol and implements much of what sits underneath a Web framework, such as the request and response objects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-comparison-of-web-frameworks"&gt;2. Comparison of Web Frameworks&lt;/h2&gt;
+&lt;p&gt;Features of Flask, Tornado, and Django:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Flask</category><category>Web</category><category>Python</category><category>Backend</category><category>Learning</category></item><item><title>How to Package a Robot Framework Docker Image</title><link>https://www.chenshaowen.com/en/blog/how-to-package-a-docker-image-of-robot-framework.html</link><pubDate>Tue, 18 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 18 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-a-docker-image-of-robot-framework.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;To make it easier for CI to integrate UI automation tests, the Robot Framework runtime needs to be packaged as a Docker image. This post covers the configuration and scripts involved in the packaging process.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-packaging-directory-structure"&gt;1. Packaging Directory Structure&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tree
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;.
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── google-chrome.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── requirements_base.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="11-dockerfile"&gt;1.1 Dockerfile&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;span class="lnt"&gt;28
+&lt;/span&gt;&lt;span class="lnt"&gt;29
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;FROM centos:7
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ADD ./google-chrome.repo /etc/yum.repos.d/google-chrome.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN yum -y install epel-release
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN yum -y install wget unzip python-pip google-chrome-stable
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN google-chrome -version
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN wget https://chromedriver.storage.googleapis.com/2.41/chromedriver_linux64.zip
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN unzip chromedriver_linux64.zip
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN mv chromedriver /usr/bin/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN mkdir /data
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ADD ./requirements_base.txt /data/requirements_base.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN &lt;span class="nb"&gt;cd&lt;/span&gt; /data
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN chmod &lt;span class="m"&gt;777&lt;/span&gt; /data
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN pip install -r /data/requirements_base.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;RUN yum -y install cjkuni-ukai-fonts cjkuni-uming-fonts wqy-zenhei-fonts
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;WORKDIR /data
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-google-chromerepo"&gt;1.2 google-chrome.repo&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt;google-chrome&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;google-chrome
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;baseurl&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;http://dl.google.com/linux/chrome/rpm/stable/&lt;span class="nv"&gt;$basearch&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;enabled&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;gpgcheck&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;gpgkey&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://dl-ssl.google.com/linux/linux_signing_key.pub
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="13-requirements_basetxt"&gt;1.3 requirements_base.txt&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;span class="lnt"&gt;8
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;robotframework&lt;/span&gt;&lt;span class="o"&gt;==&lt;/span&gt;3.0.4
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-archivelibrary&lt;span class="o"&gt;==&lt;/span&gt;0.4.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-ftplibrary&lt;span class="o"&gt;==&lt;/span&gt;1.6
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-ride&lt;span class="o"&gt;==&lt;/span&gt;1.5.2.1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-selenium2library&lt;span class="o"&gt;==&lt;/span&gt;3.0.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-seleniumlibrary&lt;span class="o"&gt;==&lt;/span&gt;3.1.1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-sshlibrary&lt;span class="o"&gt;==&lt;/span&gt;3.1.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;robotframework-excellibrary&lt;span class="o"&gt;==&lt;/span&gt;0.0.2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="14-docker-composeyml"&gt;1.4 docker-compose.yml&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;version: &lt;span class="s1"&gt;&amp;#39;2&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;services:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; robot-framework:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; build: ./
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; image: robot-framework:1.2.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; volumes:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; - ./framework:/data
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; command: /bin/bash -c &lt;span class="s1"&gt;&amp;#39;/data/start.sh&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-building-and-exporting-the-image"&gt;2. Building and Exporting the Image&lt;/h2&gt;
+&lt;p&gt;To make building the image and testing it easier, docker-compose is used here. docker-compose provides the ability to orchestrate Docker images.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>RobotFramework</category><category>Python</category><category>Testing</category><category>CICD</category><category>Operations</category></item><item><title>Robot Framework Advanced (2)</title><link>https://www.chenshaowen.com/en/blog/senior-of-robot-framework-2.html</link><pubDate>Thu, 16 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 16 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/senior-of-robot-framework-2.html</guid><description>&lt;h2 id="settings-table"&gt;Settings Table&lt;/h2&gt;
+&lt;p&gt;The settings table in Robot Framework mainly serves two purposes. For a detailed explanation, see &lt;a href="http://robotframework-userguide-cn.readthedocs.io/zh_CN/latest/Appendices/AvailableSettings.html#setting-table"&gt;here&lt;/a&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Import test, resource, and variable files.&lt;/li&gt;
+&lt;li&gt;Define metadata.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;In the Setting table:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Library 引入库
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Resource 引入资源文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Variables 引入变量文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Test Setup 指定缺省的 &lt;span class="nb"&gt;test&lt;/span&gt; setup
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Test Teardown 指定缺省的 &lt;span class="nb"&gt;test&lt;/span&gt; teardown
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;In a test case:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RobotFramework</category><category>Python</category><category>Testing</category><category>Automation</category><category>DevOps</category></item><item><title>Robot Framework Advanced (1)</title><link>https://www.chenshaowen.com/en/blog/senior-of-robot-framework-1.html</link><pubDate>Wed, 15 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Wed, 15 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/senior-of-robot-framework-1.html</guid><description>&lt;h2 id="pybot-command"&gt;pybot Command&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Run all test cases&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pybot .
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Run a certain test suite&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pybot testsuite.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Run a test case in a certain test suite&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pybot --test case_name testsuit.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Output the test results to a fixed path&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pybot --ouputdir your_ouput_dir testsuit.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Run test cases that contain a certain tag&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pybot --include tag_name testsuit.txt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="about-logging"&gt;About Logging&lt;/h2&gt;
+&lt;p&gt;By default, log messages below the INFO level in Robot Framework are not written to the log. This threshold can be changed with the command-line option &lt;code&gt;--loglevel&lt;/code&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RobotFramework</category><category>Python</category><category>Testing</category><category>Automation</category><category>DevOps</category></item><item><title>How to Create GitLab Labels Automatically with python-gitlab</title><link>https://www.chenshaowen.com/en/blog/how-to-create-gitlab-label-using-python-gitlab.html</link><pubDate>Sun, 05 Aug 2018 10:00:00 +0000</pubDate><atom:modified>Sun, 05 Aug 2018 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-create-gitlab-label-using-python-gitlab.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Using GitLab issues for project management is a very Dev-friendly thing. Entering issues, opening Merge Requests, creating milestones — these all advance dynamically during development. But creating a pile of Labels for every new project is a headache. This article is mainly about solving that problem.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-gitlab-label"&gt;1. GitLab Label&lt;/h2&gt;
+&lt;p&gt;Before creating GitLab Labels, we first need to standardize the Label format.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitLab</category><category>Python</category><category>Project Management</category><category>DevOps</category><category>R&amp;D</category></item><item><title>Robot Framework Basics</title><link>https://www.chenshaowen.com/en/blog/basic-of-robot-framework.html</link><pubDate>Tue, 24 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 24 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/basic-of-robot-framework.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This post mainly introduces some basic concepts of Robot Framework and how to write a test case.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-elements"&gt;1. Basic Elements&lt;/h2&gt;
+&lt;h3 id="11-keywords"&gt;1.1 Keywords&lt;/h3&gt;
+&lt;p&gt;Robot Framework keywords are similar to functions. They are divided into system keywords and user-defined keywords.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;System keywords, imported by loading a Library&lt;/li&gt;
+&lt;li&gt;User keywords, imported by loading a Resource&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-library"&gt;1.2 Library&lt;/h3&gt;
+&lt;p&gt;Libraries encapsulate and reuse keywords. Robot Framework libraries include system libraries and user-defined libraries.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Testing</category><category>RobotFramework</category><category>DevOps</category><category>Learning</category><category>Automated Testing</category><category>R&amp;D</category><category>CICD</category></item><item><title>Installing Robot Framework IDE (RIDE)</title><link>https://www.chenshaowen.com/en/blog/how-to-install-robot-framework-ide-on-windows.html</link><pubDate>Sat, 21 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 21 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-install-robot-framework-ide-on-windows.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;h3 id="11-robot-framework"&gt;1.1 Robot Framework&lt;/h3&gt;
+&lt;p&gt;Robot Framework is an automated functional testing framework written in Python.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It is highly extensible and supports keyword-driven testing&lt;/li&gt;
+&lt;li&gt;It can test several types of clients or interfaces at the same time&lt;/li&gt;
+&lt;li&gt;It can run distributed tests&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;It is mainly used for acceptance testing with many rounds and for test-driven development.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RobotFramework</category><category>Testing</category><category>Python</category><category>RIDE</category><category>Automation</category><category>R&amp;D</category></item><item><title>How to Safely Access request from Anywhere in Django</title><link>https://www.chenshaowen.com/en/blog/how-to-secure-get-request-in-django.html</link><pubDate>Tue, 26 Jun 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 26 Jun 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-secure-get-request-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In Django, request holds all the information for a single request. Backend processing logic frequently needs information from request. For example, the DRF framework may want to be able to obtain request at any time, or pass some parameters globally. There are third-party Django apps with tools that can satisfy this requirement, but they are not safe and reliable. This means that if Django is started with multiple threads or coroutines, an error may occur when obtaining request. That is clearly unacceptable. Below is a safe and reliable implementation that lets you get the request object from anywhere.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>R&amp;D</category><category>Tips</category><category>Learning</category><category>DRF</category><category>Thread Safety</category></item><item><title>How to Ensure Concurrent Data Consistency in Django</title><link>https://www.chenshaowen.com/en/blog/how-to-ensure-concurrence-of-data-in-django.html</link><pubDate>Mon, 25 Jun 2018 12:00:00 +0000</pubDate><atom:modified>Mon, 25 Jun 2018 12:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-ensure-concurrence-of-data-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The first part mainly covers optimistic and pessimistic locking. Locking guarantees data consistency under concurrency at the database level. Understanding locks helps you understand concurrency solutions. The second part mainly covers how to guarantee data consistency in concurrent scenarios within Django.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-about-locks"&gt;1. About Locks&lt;/h2&gt;
+&lt;h3 id="11-optimistic-locking"&gt;1.1 Optimistic Locking&lt;/h3&gt;
+&lt;p&gt;The starting point of optimistic locking is that the same row of data rarely conflicts from concurrent modification; it suits read-heavy, write-light scenarios and is used to improve throughput.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Concurrency</category><category>Database</category><category>R&amp;D</category></item><item><title>Using utf8mb4 in Django to Support Emoji</title><link>https://www.chenshaowen.com/en/blog/using-utf8mb4-in-django-to-support-emoji-expression.html</link><pubDate>Mon, 25 Jun 2018 00:00:00 +0000</pubDate><atom:modified>Mon, 25 Jun 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-utf8mb4-in-django-to-support-emoji-expression.html</guid><description>&lt;h2 id="1-what-is-utf8"&gt;1. What Is utf8&lt;/h2&gt;
+&lt;p&gt;In theory, utf8 uses 1-6 characters,&lt;/p&gt;
+&lt;p&gt;In practice, the latest utf8 specification uses only one to four bytes, and can encode at most 21 bits, which is exactly enough to represent all 17 Unicode planes.&lt;/p&gt;
+&lt;h2 id="2-what-is-utf8mb4"&gt;2. What Is utf8mb4&lt;/h2&gt;
+&lt;p&gt;utf8mb4 is a superset of utf8. In theory, if you were using utf8 before and then change the charset to utf8mb4, it will not cause any problem when reading the existing utf8-encoded data.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Database</category><category>Charset</category><category>Encoding</category><category>R&amp;D</category></item><item><title>An Introduction to Various Python Environment Isolation Tools</title><link>https://www.chenshaowen.com/en/blog/introduction-of-various-environmental-isolating-tools-under-python.html</link><pubDate>Tue, 17 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/introduction-of-various-environmental-isolating-tools-under-python.html</guid><description>&lt;h2 id="1-non-standard-library"&gt;1. Non-standard Library&lt;/h2&gt;
+&lt;h3 id="11-virtualenv"&gt;1.1 virtualenv&lt;/h3&gt;
+&lt;p&gt;virtualenv is a very popular tool for creating isolated python libraries environments. I strongly recommend you learn about it, because it is very practical and widely used; many people use it to set up python development environments. The other tools below are mainly compared against virtualenv to illustrate the differences.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Tools</category><category>Environment</category><category>virtualenv</category><category>R&amp;D</category><category>Learning</category><category>pyenv</category><category>Conda</category></item><item><title>Common Commands in Django Development</title><link>https://www.chenshaowen.com/en/blog/common-commands-in-django-development.html</link><pubDate>Thu, 22 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 22 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/common-commands-in-django-development.html</guid><description>&lt;h2 id="creating-a-django-project"&gt;Creating a Django Project&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;django-admin startproject your_project_name
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="creating-an-app"&gt;Creating an App&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;django-admin.py startapp your_app_name
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 或者&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;python manage.py startapp your_app_name
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;code&gt;python manage.py&lt;/code&gt; and &lt;code&gt;django-admin&lt;/code&gt; do essentially the same thing. The difference is that &lt;code&gt;python manage.py&lt;/code&gt; also sets the &lt;code&gt;DJANGO_SETTINGS_MODULE&lt;/code&gt; environment variable and adds the project&amp;rsquo;s path to &lt;code&gt;sys.path&lt;/code&gt;. The recommendation is to use &lt;code&gt;django-admin&lt;/code&gt; only when creating a project, and &lt;code&gt;python manage.py&lt;/code&gt; in all other cases.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Django</category><category>Commands</category><category>R&amp;D</category></item><item><title>Python2 Source Code Study: Dictionary and List Implementation</title><link>https://www.chenshaowen.com/en/blog/dictionary-and-list-structure-in-python2.html</link><pubDate>Mon, 12 Mar 2018 11:22:55 +0000</pubDate><atom:modified>Mon, 12 Mar 2018 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/dictionary-and-list-structure-in-python2.html</guid><description>&lt;h2 id="1-why-dictionary-lookups-are-faster-than-list-lookups"&gt;1. Why Dictionary Lookups Are Faster Than List Lookups&lt;/h2&gt;
+&lt;p&gt;First, take a look at the following piece of code.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;time&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;t&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;data&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nb"&gt;chr&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;97&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;123&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# data = dict.fromkeys(data,True)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;9999999&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;find&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;aa&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;b&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;cc&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;d&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;ee&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;find&lt;/span&gt; &lt;span class="ow"&gt;not&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;append&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;find&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Run it as is:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Learning</category><category>R&amp;D</category></item><item><title>Python2 VS Python3</title><link>https://www.chenshaowen.com/en/blog/python2-vs-python3.html</link><pubDate>Fri, 09 Mar 2018 17:22:45 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python2-vs-python3.html</guid><description>&lt;h2 id="1-differences-between-python-2-and-3"&gt;1. Differences Between Python 2 and 3&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Feature \ Version&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Python 2&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Python 3&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;print as a function&lt;/td&gt;
+&lt;td style="text-align: center"&gt;print&amp;quot;abc&amp;quot;&lt;/td&gt;
+&lt;td style="text-align: right"&gt;print(&amp;ldquo;abc&amp;rdquo;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Unified class&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Old-style and new-style classes&lt;/td&gt;
+&lt;td style="text-align: right"&gt;New-style classes only&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Floating-point division&lt;/td&gt;
+&lt;td style="text-align: center"&gt;1/2=0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1/2=0.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;String formatting&lt;/td&gt;
+&lt;td style="text-align: center"&gt;%, Format&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Format,%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;xrange replaces range&lt;/td&gt;
+&lt;td style="text-align: center"&gt;xrange&lt;/td&gt;
+&lt;td style="text-align: right"&gt;range&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;long renamed to int&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Long,int&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Int&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Package imports&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Relative imports&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Absolute imports&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Source file encoding&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Ascii&lt;/td&gt;
+&lt;td style="text-align: right"&gt;utf8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The official Python recommendation is strongly in favor of learning Python 3 directly, since Python 2 is only maintained through 2020. But at this stage (2018), a large amount of production is still Python 2, so learning Python 2 first is advisable. At the same time, the differences between Python 2.7 and Python 3 are no more than 10%, and the &lt;code&gt;__future__&lt;/code&gt; library in Python 2 contains a large number of Python 3 features.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Comparison</category><category>R&amp;D</category><category>Learning</category><category>Migration</category></item><item><title>Python 2 Source Code Study: Windows Compilation</title><link>https://www.chenshaowen.com/en/blog/compiling-python2-source-code-under-windows.html</link><pubDate>Fri, 09 Mar 2018 11:22:55 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/compiling-python2-source-code-under-windows.html</guid><description>&lt;h2 id="1-compiler-preparation"&gt;1. Compiler Preparation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Prepare the Python source code&lt;br /&gt;
+From the official Python website, download the source code for the Python version you need to compile. The one chosen here is the latest Python 2 release, &lt;code&gt;Python-2.7.14.tar.xz&lt;/code&gt;, &lt;a href="https://www.python.org/downloads/source/"&gt;click here to go there&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Prepare a compiler&lt;br /&gt;
+On Windows, the project files built into the Python 2.7 source code can be opened with Visual Studio 2008 or 2010. VS 2013 can of course compile it as well — when importing the project, just choose to upgrade the VC++ compiler and libraries. The one used here is &lt;code&gt;VS2013_RTM_PRO_CHS&lt;/code&gt;, &lt;a href="http://download.microsoft.com/download/7/A/C/7AC27F37-FDFE-4991-B18A-962E26E31BD1/VS2013_RTM_PRO_CHS.iso"&gt;click to download&lt;/a&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Windows</category><category>Learning</category><category>Compilation</category><category>R&amp;D</category></item><item><title>Python2 Source Code Study: pyc</title><link>https://www.chenshaowen.com/en/blog/python2-source-of-pyc.html</link><pubDate>Fri, 09 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python2-source-of-pyc.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article uses the Python 2.7.8 source code as an example.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-common-file-formats-in-python"&gt;1. Common File Formats in Python&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;py file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A Python source code file, which can be modified with a text editor.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;pyc file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The bytecode file generated after Python source code is compiled.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;pyw file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;When a pyc file is executed, a console window appears; when a pyw file is executed, it does not. A pyw file is mainly used to run pure GUI (graphical user interface) programs, and running it requires the Pythonw interpreter.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Compilation</category><category>Learning</category><category>R&amp;D</category></item><item><title>How to Build a PyPI Server with devpi</title><link>https://www.chenshaowen.com/en/blog/how-to-build-a-pypi-server-using-devpi.html</link><pubDate>Sun, 04 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 04 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-build-a-pypi-server-using-devpi.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;When you install Python packages with pip, it looks up the corresponding package on the &lt;a href="https://pypi.python.org/simple/"&gt;https://pypi.python.org/simple/&lt;/a&gt; index by default, then downloads and installs it. But in an intranet environment, or when you need to publish some private packages to designated users, you have to build your own PyPI Server. This post mainly records the process of building a PyPI Server index with the devpi tool, along with some commonly used commands.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>devpi</category><category>Tools</category><category>Operations</category><category>Learning</category><category>PyPI</category><category>Private Index</category><category>Package Management</category><category>Intranet</category></item><item><title>Django Model and E-R Diagram</title><link>https://www.chenshaowen.com/en/blog/django-model-and-er-diagram.html</link><pubDate>Fri, 02 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 02 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-model-and-er-diagram.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;As requirements are gradually confirmed, the system&amp;rsquo;s DB model is gradually confirmed as well. Sometimes you use a tool like MySQL Workbench to draw an E-R diagram and then generate MySQL database tables, and at that point you need to reverse-generate Django Models; other times you write the Django Models directly, but then you need to look at the E-R diagram. This article mainly addresses the two needs above, implementing conversion between Django Models and E-R diagrams.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Database</category><category>Design</category><category>Model</category><category>R&amp;D</category></item><item><title>Django Development Conventions (Part 1)</title><link>https://www.chenshaowen.com/en/blog/development-specification-1-of-django.html</link><pubDate>Sat, 27 Jan 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 27 Jan 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/development-specification-1-of-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article mainly lays out a few things to watch out for during Django development. A consistent coding style and sound design principles help a project&amp;rsquo;s development and maintenance, and are worth developers studying and discussing continuously.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-encoding-declaration"&gt;1. Encoding Declaration&lt;/h2&gt;
+&lt;p&gt;When the Python interpreter executes code, it needs to be told the encoding of the code. Python code is in fact text data; if the encoding of the code does not match the encoding the interpreter uses to read it, the code will fail to execute because of an encoding error. When the Python 2 interpreter reads code, the default encoding is ASCII, so if a non-ASCII character appears in the code, it raises an error. At that point you need to declare the encoding of the Python code.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Conventions</category><category>R&amp;D</category><category>Learning</category><category>Best Practices</category><category>Code Style</category><category>Architecture</category></item><item><title>Processes, Threads, and Coroutines in Python</title><link>https://www.chenshaowen.com/en/blog/process-and-thread-in-python.html</link><pubDate>Sat, 06 Jan 2018 11:22:55 +0000</pubDate><atom:modified>Sat, 06 Jan 2018 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/process-and-thread-in-python.html</guid><description>&lt;h2 id="1-processes"&gt;1. Processes&lt;/h2&gt;
+&lt;p&gt;A process is an instance of a running program, and it is the most basic unit by which the kernel allocates resources. A process has its own independent heap and stack, its own address space, and its own resource handles. Processes are scheduled by the OS, the scheduling overhead is relatively large, and the efficiency of switching during concurrency is low.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Concurrency</category><category>Processes</category><category>Threads</category><category>Coroutines</category><category>R&amp;D</category><category>Learning</category></item><item><title>Python's Class Function Methods</title><link>https://www.chenshaowen.com/en/blog/class-function-method-of-python.html</link><pubDate>Fri, 29 Dec 2017 00:00:00 +0000</pubDate><atom:modified>Fri, 29 Dec 2017 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/class-function-method-of-python.html</guid><description>&lt;h2 id="1-function-methods"&gt;1. Function Methods&lt;/h2&gt;
+&lt;p&gt;A function is an organized, reusable snippet of code used to implement a single or related piece of functionality. Functions improve an application&amp;rsquo;s modularity and the reuse rate of code. Python provides many built-in functions, such as print() and str(). At the same time, Python also allows users to create functions, and these are called custom functions.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Conventions</category><category>Functions</category><category>R&amp;D</category></item><item><title>Interactive Notebook - Jupyter</title><link>https://www.chenshaowen.com/en/blog/interactive-notebook-jupyter.html</link><pubDate>Mon, 25 Dec 2017 17:22:45 +0000</pubDate><atom:modified>Mon, 25 Dec 2017 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/interactive-notebook-jupyter.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;Jupyter Notebook (formerly IPython notebook) is an interactive notebook that supports running more than 40 programming languages.&lt;/p&gt;
+&lt;p&gt;Jupyter Notebook is in fact a web application that lets you create and share program documents, with support for live code, mathematical equations, visualizations, and Markdown. Its uses include data cleaning and transformation, numerical simulation, statistical modeling, machine learning, and more.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Python</category><category>Notes</category><category>Jupyter</category><category>Learning</category><category>R&amp;D</category><category>Data Analysis</category><category>Machine Learning</category><category>Visualization</category></item><item><title>RabbitMQ Message Queue</title><link>https://www.chenshaowen.com/en/blog/message-queue-about-rabbitmq.html</link><pubDate>Sat, 23 Dec 2017 20:51:22 +0000</pubDate><atom:modified>Sat, 23 Dec 2017 20:51:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/message-queue-about-rabbitmq.html</guid><description>&lt;h2 id="1-where-a-message-queue-fits"&gt;1. Where a Message Queue Fits&lt;/h2&gt;
+&lt;h3 id="11-asynchronous-processing"&gt;1.1 Asynchronous Processing&lt;/h3&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/mq-1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Use case: after a user registers, a registration email and a registration SMS must be sent. With the synchronous approach, system performance (concurrency, throughput, response time) hits a bottleneck.&lt;/p&gt;
+&lt;h3 id="12-application-decoupling"&gt;1.2 Application Decoupling&lt;/h3&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/mq-2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Use case: after a user places an order, the order system needs to notify the inventory system. The traditional approach is for the order system to call the inventory system&amp;rsquo;s API, which creates a strong dependency between the applications. With a message queue, the order system writes to the queue after placing an order and no longer cares about the follow-up operations, decoupling the order system from the inventory system.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RabbitMQ</category><category>Middleware</category><category>Celery</category><category>Python</category><category>Message</category><category>Queue</category></item><item><title>Error Code Design and Unified Exception Handling in Django</title><link>https://www.chenshaowen.com/en/blog/error-code-design-and-unified-processing-in-django.html</link><pubDate>Mon, 30 Oct 2017 21:50:33 +0000</pubDate><atom:modified>Mon, 30 Oct 2017 21:50:33 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/error-code-design-and-unified-processing-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;I currently use Django for SaaS development, and I develop and maintain several SaaS applications at the same time. Many SaaS applications have agreed-upon error codes, some used to handle login state, others to mark business logic status. For a feature that is so strongly shared across projects, it is well worth spending time to study and research it. This post mainly discusses the purpose of error codes, how to design error codes, and how to use Django middleware to implement exception handling and the return of error codes.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Error Codes</category><category>Middleware</category><category>R&amp;D</category><category>Learning</category><category>API</category><category>Best Practices</category></item><item><title>How to Learn a New Programming Language: Taking Python as an Example</title><link>https://www.chenshaowen.com/en/blog/how-to-learn-a-new-programming-language-taking-python-as-an-example.html</link><pubDate>Fri, 13 Oct 2017 23:00:06 +0000</pubDate><atom:modified>Fri, 13 Oct 2017 23:00:06 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-learn-a-new-programming-language-taking-python-as-an-example.html</guid><description>&lt;h2 id="1-understand-the-background-of-the-new-language"&gt;1. Understand the Background of the New Language&lt;/h2&gt;
+&lt;p&gt;ABC was a teaching language designed specifically for non-professional programmers, but because it was closed, it did not succeed. During Christmas 1989, Guido van Rossum developed a new script interpreter and named it Python, as a kind of successor to the ABC language. The new script interpreter was open, and perfectly combined the usage habits of Unix Shell and C.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Learning</category><category>Programming</category><category>R&amp;D</category></item><item><title>How to Package a Python Package and Upload It to PyPI</title><link>https://www.chenshaowen.com/en/blog/how-to-pack-a-python-package-and-upload-it-to-pypi.html</link><pubDate>Fri, 06 Oct 2017 20:50:41 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 20:50:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-pack-a-python-package-and-upload-it-to-pypi.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Recently I have been thinking about how to improve development efficiency. From web crawlers to data processing, and then to artificial intelligence, Python&amp;rsquo;s strength lies in having a large set of out-of-the-box toolkits, so you do not have to reinvent the wheel, which greatly improves development efficiency. So why not modularize the functional pieces of a project and package them as reusable Python packages? This article is mainly about how to package a piece of functionality as a Python package and upload it to PyPI.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Django</category><category>Deployment</category><category>PyPI</category><category>R&amp;D</category><category>Open Source</category><category>Learning</category></item><item><title>Django Debugging Tool django-debug-toolbar</title><link>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</link><pubDate>Fri, 06 Oct 2017 10:45:58 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 10:45:58 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</guid><description>&lt;h2 id="1-about-djangos-performance"&gt;1. About Django&amp;rsquo;s Performance&lt;/h2&gt;
+&lt;p&gt;Django is a web application framework written in Python. With Django you can develop complex, data-driven websites very simply and efficiently. At the same time, Django pays close attention to component reusability, pluggability, agile development, and DRY (Don&amp;rsquo;t Repeat Yourself). To a certain extent, Django is an application framework very well suited to implementing business logic.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Tools</category><category>Testing</category><category>Performance</category><category>Debugging</category><category>R&amp;D</category></item><item><title>Django Static File Handling</title><link>https://www.chenshaowen.com/en/blog/django-static-file-processing.html</link><pubDate>Thu, 05 Oct 2017 15:42:27 +0000</pubDate><atom:modified>Thu, 05 Oct 2017 15:42:27 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-static-file-processing.html</guid><description>&lt;h2 id="1-categories-of-django-static-files"&gt;1. Categories of Django Static Files&lt;/h2&gt;
+&lt;p&gt;Django static files fall into two categories: static and media.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;static: files referenced by pages, such as JS, CSS, and images&lt;/li&gt;
+&lt;li&gt;media: files uploaded by users&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-production-environment-configuration"&gt;2. Production Environment Configuration&lt;/h2&gt;
+&lt;p&gt;In production, you usually configure Nginx to forward static file requests while Django handles dynamic requests.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Frontend</category><category>Files</category><category>Python</category><category>R&amp;D</category></item><item><title>Large File Transfer in Django</title><link>https://www.chenshaowen.com/en/blog/django-big-file-transfer.html</link><pubDate>Tue, 26 Sep 2017 18:28:56 +0000</pubDate><atom:modified>Tue, 26 Sep 2017 18:28:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-big-file-transfer.html</guid><description>&lt;h2 id="1-returning-the-file-directly"&gt;1. Returning the File Directly&lt;/h2&gt;
+&lt;p&gt;If the static file is at media/test.zip in the project root, you first have to read the file into memory and then transfer it. The code looks like this:&lt;/p&gt;
+&lt;p&gt;settings.py configuration&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;PROJECT_ROOT&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;path&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;dirname&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;path&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;abspath&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="vm"&gt;__file__&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;MEDIA_ROOT&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;os&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;path&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;join&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;PROJECT_ROOT&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;media/&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;yourapp/views.py&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.conf&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;settings&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.http&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;HttpResponse&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.core.files.storage&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;FileSystemStorage&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;download_file_direct_from_file&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;request&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;file_system&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;FileSystemStorage&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;settings&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;MEDIA_ROOT&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;file_name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;test.zip&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;with&lt;/span&gt; &lt;span class="n"&gt;file_system&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;open&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;file_name&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;as&lt;/span&gt; &lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;response&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;HttpResponse&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;f&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;response&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;Content-Type&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;application/&lt;/span&gt;&lt;span class="si"&gt;%s&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt; &lt;span class="o"&gt;%&lt;/span&gt; &lt;span class="n"&gt;file_name&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;split&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;.&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)[&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;response&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;Content-Disposition&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;attachment; filename=&amp;#34;&lt;/span&gt;&lt;span class="si"&gt;%s&lt;/span&gt;&lt;span class="s1"&gt;&amp;#34;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;%&lt;/span&gt; &lt;span class="n"&gt;file_name&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;response&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;If the file comes from an API call fetched by a third party, you only need to assign the variable &lt;code&gt;f&lt;/code&gt; in &lt;code&gt;with file_system.open(file_name) as f &lt;/code&gt; to the response body you retrieved, for example: f = requests.get(url).content. The code examples below will not be explained one by one; they use downloading a local file as the example.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Django</category><category>Large Files</category><category>Network</category><category>R&amp;D</category></item><item><title>Building a Django Development Environment with Vagrant</title><link>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</link><pubDate>Mon, 25 Sep 2017 21:56:05 +0000</pubDate><atom:modified>Mon, 25 Sep 2017 21:56:05 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Docker solves the problem of environment isolation on the same machine and improves the efficiency of operations and deployment. Vagrant gives developers a unified, near-fully-isolated environment for development and testing. This article mainly discusses how to build a Django development environment with Vagrant. Versions: VirtualBox 5.0, Vagrant 1.8.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;h3 id="11-vagrant"&gt;1.1 Vagrant&lt;/h3&gt;
+&lt;p&gt;Vagrant is a tool for building virtual development environments. It does not provide virtualization itself; instead it manages virtual machines to construct a development environment. Vagrant is based on Ruby and mainly runs from the command line.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Vagrant</category><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Operations</category></item><item><title>Building a Django Development Environment with Docker from Scratch (6) uWSGI, Django</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</link><pubDate>Sun, 24 Sep 2017 18:03:22 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 18:03:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The django-devops-uwsgi directory holds the image build files that package uWSGI and Django. It installs the necessary packages such as uWSGI, pip, and virtualenv into the image.&lt;br&gt;&lt;br /&gt;
+When a container is created from the image, the start.sh script runs: it creates the Python virtual runtime environment, installs the dependency packages from Django&amp;rsquo;s requirements.txt, and finally starts uWSGI to listen on the port and wait for requests.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/app directory is where the Django code goes. Note that to reduce the directory nesting of the project, files that relate to the project as a whole, such as url and settings, were moved to the root directory.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/conf directory stores the uWSGI configuration and environment variables. The environment variables here include the pip source address and so on.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/env directory stores the Python virtual environment created by virtualenv. This avoids having to reinstall the dependency packages every time the container starts, which speeds up container startup.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;└── django-devops-uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── start.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── app
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── manage.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── settings.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── static
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── urls.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── wsgi.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── common.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── uwsgi.ini
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── mysql
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ └── uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-dockerfile"&gt;2. Dockerfile&lt;/h2&gt;
+&lt;p&gt;Image file: django-devops-uwsgi/Dockerfile&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (5) Nginx</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</link><pubDate>Sun, 24 Sep 2017 14:34:35 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 14:34:35 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── nginx.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── access.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── error.log
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;The Dockerfile for each service&amp;rsquo;s image is placed in its own folder. The django-devops-compose project finally assembles all the images; the ./www/ directory is mounted under each image&amp;rsquo;s /var/www/ directory, and is used to provide dynamic configuration information, the code directory, the data directory, and the log directory.&lt;/strong&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Nginx</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (4) Project Organization</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</link><pubDate>Sun, 24 Sep 2017 13:32:40 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 13:32:40 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</guid><description>&lt;h2 id="1-deployment-architecture"&gt;1. Deployment Architecture&lt;/h2&gt;
+&lt;p&gt;The program processing flow when a browser visits a page:&lt;/p&gt;
+&lt;p&gt;(1) The browser sends a request to Nginx. If it matches a static URL on the Nginx side, for example files such as js, css, or 404.html under the /static directory, Nginx returns the file directly. Other request URLs are forwarded to uWSGI for processing via the uwsgi_pass configuration.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (3) Docker Compose</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</link><pubDate>Sat, 23 Sep 2017 19:56:03 +0000</pubDate><atom:modified>Sat, 23 Sep 2017 19:56:03 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker Compose is a Docker tool for defining and running complex applications. With Docker Compose, you can define a multi-container application in a single file, then use a single command to start your application and finish all the preparation work.&lt;/p&gt;
+&lt;p&gt;Docker Compose positions itself as &amp;lsquo;defining and running complex applications with Docker&amp;rsquo;. Its predecessor was Fig, and it is compatible with Fig template files.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (2) Dockerfile</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</link><pubDate>Fri, 22 Sep 2017 19:52:27 +0000</pubDate><atom:modified>Fri, 22 Sep 2017 19:52:27 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;A Dockerfile is a collection of instructions for building a Docker image. Docker reads Dockerfile instructions to build an image automatically. A Dockerfile is similar to a Makefile: both are text files that organize all the instructions in the order the image is built.&lt;/p&gt;
+&lt;p&gt;The command to build a Docker image:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (1) Setting Up the Environment</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</link><pubDate>Thu, 21 Sep 2017 09:38:47 +0000</pubDate><atom:modified>Thu, 21 Sep 2017 09:38:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Vagrant is suited to managing virtual machines, while Docker is suited to managing application environments. To better simulate a real runtime environment, this series of articles uses Docker and Docker Compose to build a development environment of Nginx + uWSGI + Django + MySQL + Redis + Rabbit.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker is an open-source application container engine, written in Go and released under the Apache 2.0 license. Docker lets developers package an application together with its dependencies into a lightweight, portable container, and then publish it to a machine.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Django Initial Data with Fixtures</title><link>https://www.chenshaowen.com/en/blog/django-initializes-fixture-of-data.html</link><pubDate>Mon, 07 Aug 2017 21:57:43 +0000</pubDate><atom:modified>Mon, 07 Aug 2017 21:57:43 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-initializes-fixture-of-data.html</guid><description>&lt;h2 id="1-characteristics-of-fixtures"&gt;1. Characteristics of Fixtures&lt;/h2&gt;
+&lt;p&gt;Fixtures are a new way to provide initial data, and they are used by Django&amp;rsquo;s test framework to handle test data for unit tests. Unlike SQL files, a fixture can provide a serialized file that Django&amp;rsquo;s serialization system understands; it is read, automatically converted into the corresponding model, and then saved into the database.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Data</category><category>Initialization</category><category>R&amp;D</category></item><item><title>Atom as a Lightweight Python Full-Stack IDE</title><link>https://www.chenshaowen.com/en/blog/atom-create-lightweight-python-full-stack-ide.html</link><pubDate>Sun, 06 Aug 2017 14:51:16 +0000</pubDate><atom:modified>Sun, 06 Aug 2017 14:51:16 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/atom-create-lightweight-python-full-stack-ide.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;At the moment I use PyCharm as my integrated development tool for both front end and back end. My main stack is JavaScript, CSS, ECMAScript 6, Vue, Python, Django, Mako, and Markdown. Front-end work has been growing steadily lately, and PyCharm seems to be struggling. Atom, Sublime Text, and Visual Studio Code became the candidates; Atom is maintained by GitHub, has better community support, and is more configurable and more fun to play with. This article explains how to turn Atom into a full-stack development environment for Python + Vuejs.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Python</category><category>R&amp;D</category><category>IDE</category><category>Atom</category><category>Full-Stack</category></item><item><title>Django Forms Functionality</title><link>https://www.chenshaowen.com/en/blog/django-forms-function.html</link><pubDate>Fri, 21 Jul 2017 21:29:40 +0000</pubDate><atom:modified>Fri, 21 Jul 2017 21:29:40 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-forms-function.html</guid><description>&lt;h2 id="1-automatically-generating-html-form-elements"&gt;1. Automatically Generating HTML Form Elements&lt;/h2&gt;
+&lt;p&gt;A Widget is the tool used to render an HTML element.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Specifying a widget&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;CommentForm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Form&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;url&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;URLField&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;comment&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;widget&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Textarea&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Output of &lt;code&gt;CommentForm().as_table()&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-html" data-lang="html"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt; &lt;span class="na"&gt;for&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_name&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;Name:&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;input&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_name&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;name&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;type&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;text&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;/&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;\n
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt; &lt;span class="na"&gt;for&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_url&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;Url:&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;input&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_url&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;url&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;type&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;url&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;/&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;\n
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt; &lt;span class="na"&gt;for&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_comment&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;Comment:&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;label&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;th&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;textarea&lt;/span&gt; &lt;span class="na"&gt;cols&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;40&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;id_comment&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;comment&amp;#34;&lt;/span&gt; &lt;span class="na"&gt;rows&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;10&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;\r\n&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;textarea&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;td&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;tr&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The form field is specified to use the Textarea widget rather than the default TextInput widget.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Security</category><category>R&amp;D</category></item><item><title>Django ORM and SQL</title><link>https://www.chenshaowen.com/en/blog/sql-code-about-django-orm.html</link><pubDate>Fri, 21 Jul 2017 13:21:08 +0000</pubDate><atom:modified>Fri, 21 Jul 2017 13:21:08 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/sql-code-about-django-orm.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;ORM: Object Relational Mapping. Its job is to map between a relational database and objects. No complex SQL statements are needed — operating on data is as simple as operating on objects.&lt;/li&gt;
+&lt;li&gt;QuerySet: the list of objects for a given model. A QuerySet lets you read data from the database and filter, sort, and otherwise manipulate it.&lt;/li&gt;
+&lt;li&gt;Manager: django.db.models.manager.Manager, Django&amp;rsquo;s class for table-level operations. Every model has a default Manager instance called objects.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-queryset"&gt;2. QuerySet&lt;/h2&gt;
+&lt;p&gt;Django ORM uses three classes: Model, Manager, and QuerySet. Model is the data model. Manager defines table-level methods; when you need customization, you take models.Manager as the parent class, define your own Manager class, and add table-level methods. The queryset discussed mainly here is the QuerySet instance that some of the Manager class&amp;rsquo;s methods return. A QuerySet is an iterable structure containing one or more elements, each of which is a Model instance, and its methods are also table-level methods.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Data</category><category>SQL</category><category>R&amp;D</category></item><item><title>Haystack Full-Text Search</title><link>https://www.chenshaowen.com/en/blog/haystack-full-text-search.html</link><pubDate>Fri, 21 Jul 2017 13:00:03 +0000</pubDate><atom:modified>Fri, 21 Jul 2017 13:00:03 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/haystack-full-text-search.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;A quick word on the project requirements: the team needed to publish documentation externally. The documents are written in Markdown and need to be published as HTML. At first we used an &lt;a href="https://www.chenshaowen.com/en/blog/how-to-develop-document-system-using-jekyll.html"&gt;Nginx + Jekyll&lt;/a&gt; solution. As the documentation grew, the document system developed a strong need for search. I discussed this in &lt;a href="https://www.chenshaowen.com/en/blog/jekyll-search-option.html"&gt;another article&lt;/a&gt;, but among those approaches some produced unsatisfactory search results and others depended on additional services, which felt rather heavy. Hence the implementation described in this article.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Data</category><category>Design</category><category>Search</category><category>R&amp;D</category></item><item><title>Django Signals</title><link>https://www.chenshaowen.com/en/blog/signal-of-django.html</link><pubDate>Thu, 13 Jul 2017 13:06:10 +0000</pubDate><atom:modified>Thu, 13 Jul 2017 13:06:10 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/signal-of-django.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Django ships with a signal dispatcher built in. Signals help decouple program modules. When an event occurs elsewhere in the application, a designated function is notified. Signals let certain senders notify a group of receivers that some action has taken place.&lt;/p&gt;
+&lt;h2 id="2-using-signals"&gt;2. Using Signals&lt;/h2&gt;
+&lt;h3 id="21-declaring-a-signal"&gt;2.1 Declaring a Signal&lt;/h3&gt;
+&lt;p&gt;Before using a signal, you first have to create a signal instance and declare the list of arguments the signal receives. django.dispatch.Signal is the signal class Django provides; its constructor takes one argument, providing_args, which specifies the arguments the signal contains.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Backend</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Decoupling</category><category>Events</category></item><item><title>Django Class-Based Views</title><link>https://www.chenshaowen.com/en/blog/class-based-view-of-django.html</link><pubDate>Tue, 11 Jul 2017 16:36:56 +0000</pubDate><atom:modified>Tue, 11 Jul 2017 16:36:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/class-based-view-of-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Django has two kinds of views: function-based views and class-based views. The role of a view is mainly to fill in logic and return a response body. Function-based views are hard to extend and have a low rate of code reuse. Class-based views, on the other hand, can use inheritance and mixins to reuse and extend functionality quickly. This article mainly discusses how Django processes class-based views and how class-based view decorators are implemented.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Backend</category><category>Python</category><category>Class-Based Views</category><category>R&amp;D</category></item><item><title>Permission Management in Django REST Framework</title><link>https://www.chenshaowen.com/en/blog/permissions-of-django-rest-framework.html</link><pubDate>Fri, 07 Jul 2017 06:47:19 +0000</pubDate><atom:modified>Fri, 07 Jul 2017 06:47:19 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/permissions-of-django-rest-framework.html</guid><description>&lt;h2 id="1-permission-management-in-drf"&gt;1. Permission Management in DRF&lt;/h2&gt;
+&lt;p&gt;Permission management in Django REST Framework consists of two parts.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;One is Authentication. It specifies how the user is authenticated, obtaining request.user.&lt;/li&gt;
+&lt;li&gt;The other is Permissions. It performs permission control over Django resources and user categories.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="11-authentication-methods"&gt;1.1 Authentication Methods&lt;/h3&gt;
+&lt;p&gt;The relevant source is in the rest_framework/authentication.py file. There are three authentication methods in total:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Backend</category><category>Security</category><category>API</category><category>Permissions</category><category>R&amp;D</category></item><item><title>Django Third-Party Component List</title><link>https://www.chenshaowen.com/en/blog/third-party-component-list-of-django.html</link><pubDate>Thu, 06 Jul 2017 09:27:50 +0000</pubDate><atom:modified>Thu, 06 Jul 2017 09:27:50 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/third-party-component-list-of-django.html</guid><description>&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/rosarior/awesome-django"&gt;Awesome-Django&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A collection of Django apps, projects, and resources.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://djangopackages.org/"&gt;Django-Packages&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A large number of Django third-party components.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/django-mptt"&gt;Django-Mptt&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Store hierarchical data structures in the database.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://www.django-rest-framework.org/"&gt;Django-Rest-Framework&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Automatically generate RESTful APIs.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/GetBlimp/django-rest-framework-jwt/"&gt;Django-Rest-Framework-Jwt&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Provides token authentication for Django-Rest-Framework.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/django-tastypie/django-tastypie"&gt;Django-Tastypie&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Automatically generate RESTful APIs.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/ottoyiu/django-cors-headers"&gt;Django-Cors-Headers&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Solves the problem of cross-origin access.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/django-ckeditor"&gt;Django-Ckeditor&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Rich text support for Django.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Backend</category><category>Components</category><category>R&amp;D</category></item><item><title>Django Template Inheritance</title><link>https://www.chenshaowen.com/en/blog/django-template-inherit.html</link><pubDate>Mon, 03 Jul 2017 19:17:11 +0000</pubDate><atom:modified>Mon, 03 Jul 2017 19:17:11 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-template-inherit.html</guid><description>&lt;h2 id="1-the-scenario"&gt;1. The Scenario&lt;/h2&gt;
+&lt;p&gt;In a project, elements such as the header and footer are often reused. To avoid rewriting these elements on every page, and so that a change does not require editing each page individually, the common parts need to be extracted — that is Django template inheritance.&lt;/p&gt;
+&lt;h2 id="2-djangos-reusable-template-tags"&gt;2. Django&amp;rsquo;s Reusable Template Tags&lt;/h2&gt;
+&lt;p&gt;Django&amp;rsquo;s built-in reusable template tags are mainly block, extends, and include.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Templates</category><category>R&amp;D</category></item><item><title>Django Decorators</title><link>https://www.chenshaowen.com/en/blog/django-decorator.html</link><pubDate>Thu, 22 Jun 2017 23:55:59 +0000</pubDate><atom:modified>Thu, 22 Jun 2017 23:55:59 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-decorator.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;When developing with a separated front end and back end, some of the API endpoints provided to the front end use GET requests and some use POST requests. To keep the back end from throwing an error while reading values from &lt;code&gt;request&lt;/code&gt; in views.py, you had to check the request method at the start of every view function. So I extracted a shared function into utils.py for the view functions to call. It was still tedious to use, and in the end I found the &lt;code&gt;require_http_methods&lt;/code&gt; decorator in the Django docs, which solves the problem easily. This article mainly introduces the basic concepts of decorators and how Django implements them.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Demo</category><category>Decorators</category><category>Python</category></item><item><title>Django Snippets</title><link>https://www.chenshaowen.com/en/blog/snippets-of-django.html</link><pubDate>Thu, 22 Jun 2017 23:52:06 +0000</pubDate><atom:modified>Thu, 22 Jun 2017 23:52:06 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/snippets-of-django.html</guid><description>&lt;h2 id="1-auto-register-all-models-in-admin"&gt;1. Auto-Register All Models in Admin&lt;/h2&gt;
+&lt;p&gt;admin.py&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# -*- coding: utf-8 -*-&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;inspect&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.contrib&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;admin&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;.&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;models&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;obj&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;inspect&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;getmembers&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;inspect&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;isclass&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;obj&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;admin&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;site&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;register&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;getattr&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;except&lt;/span&gt; &lt;span class="ne"&gt;Exception&lt;/span&gt; &lt;span class="k"&gt;as&lt;/span&gt; &lt;span class="n"&gt;e&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;pass&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-get-all-view-names"&gt;2. Get All View Names&lt;/h2&gt;
+&lt;p&gt;Get all view names of the project&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Tips</category></item><item><title>Getting Started with Django REST Framework</title><link>https://www.chenshaowen.com/en/blog/101-of-django-rest-framework.html</link><pubDate>Thu, 22 Jun 2017 23:50:15 +0000</pubDate><atom:modified>Thu, 22 Jun 2017 23:50:15 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/101-of-django-rest-framework.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In the SaaS development I work on, there is a fairly high demand for development efficiency. From project initiation, prototype design and evaluation, requirements confirmation, frontend design, and backend development through to final acceptance, we complete one iteration in just a few weeks. Guided by agile development, we began rolling out a frontend-backend separation model. The frontend focuses on pages and interaction, and the backend focuses on API interfaces. The backend provides APIs, which involve a whole series of concerns such as authentication, parameter validation, exception handling, and pagination. At the same time, these features share commonality across projects, so finding a suitable API scaffold became urgent. I previously looked into &lt;a href="https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html"&gt;Django Restful APIs with Tastypie&lt;/a&gt;. Compared with Tastypie&amp;rsquo;s simplicity and quick onboarding, Django REST Framework (DRF) requires more configuration but is more powerful and can be used for rapid API development.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Data</category><category>Backend</category><category>Interface</category><category>Django</category><category>Python</category><category>API</category><category>R&amp;D</category></item><item><title>Django Restful APIs with Tastypie</title><link>https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html</link><pubDate>Tue, 13 Jun 2017 21:31:13 +0000</pubDate><atom:modified>Tue, 13 Jun 2017 21:31:13 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html</guid><description>&lt;h2 id="1-restful"&gt;1. Restful&lt;/h2&gt;
+&lt;p&gt;REST is short for Representational State Transfer, meaning &amp;ldquo;representation state transfer&amp;rdquo;. Restful is a development philosophy and a software architecture style for the World Wide Web.&lt;/p&gt;
+&lt;h3 id="11-features-of-restful"&gt;1.1 Features of Restful&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Abstract resources&lt;br /&gt;
+Images, text, songs, and videos are all resource entities; on the network they are abstracted as resources. In Restful, JSON is often used as the carrier for these resources, uniformly exposing data to the outside world.&lt;/li&gt;
+&lt;li&gt;Uniform interface&lt;br /&gt;
+Create, read, update, and delete operations on data map to different HTTP methods.&lt;/li&gt;
+&lt;li&gt;GET (SELECT): Retrieve a resource (one or many) from the server.&lt;/li&gt;
+&lt;li&gt;POST (CREATE): Create a new resource on the server.&lt;/li&gt;
+&lt;li&gt;PUT (UPDATE): Update a resource on the server (the client provides the complete resource data).&lt;/li&gt;
+&lt;li&gt;PATCH (UPDATE): Update a resource on the server (the client provides only the resource data that needs to change).&lt;/li&gt;
+&lt;li&gt;DELETE (DELETE): Delete a resource from the server.&lt;/li&gt;
+&lt;li&gt;HEAD: Retrieve metadata about a resource.&lt;/li&gt;
+&lt;li&gt;OPTIONS: Retrieve information about which attributes of a resource the client can change.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-restful-rules"&gt;1.2 Restful Rules&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;API URL prefix. To keep the API extensible, it is recommended to set the API URL prefix to &lt;a href="http://example.com/api/v1/"&gt;http://example.com/api/v1/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;URLs may contain only nouns. For example resource names and parameters, &lt;a href="http://example.com/api/v1/user/?id=1"&gt;http://example.com/api/v1/user/?id=1&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Operations are set via HTTP headers. There are five common HTTP methods — GET, POST, PUT, PATCH, DELETE — plus two less common verbs, HEAD and OPTIONS. Usage:
+&lt;ul&gt;
+&lt;li&gt;GET /zoos/: List all zoos&lt;/li&gt;
+&lt;li&gt;POST /zoos/: Create a zoo&lt;/li&gt;
+&lt;li&gt;GET /zoos/ID/: Get information about a specific zoo&lt;/li&gt;
+&lt;li&gt;PUT /zoos/ID/: Update information about a specific zoo (providing the zoo&amp;rsquo;s complete information)&lt;/li&gt;
+&lt;li&gt;PATCH /zoos/ID/: Update information about a specific zoo (providing partial information about the zoo)&lt;/li&gt;
+&lt;li&gt;DELETE /zoos/ID/: Delete a zoo&lt;/li&gt;
+&lt;li&gt;GET /zoos/ID/animals: List all animals of a specific zoo&lt;/li&gt;
+&lt;li&gt;DELETE /zoos/ID/animals/ID/: Delete a specific animal of a specific zoo&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Filtering rules&lt;/li&gt;
+&lt;li&gt;?limit=10: Specify the number of records to return&lt;/li&gt;
+&lt;li&gt;?offset=10: Specify the starting position of the returned records.&lt;/li&gt;
+&lt;li&gt;?page=2&amp;amp;per_page=100: Specify which page, and the number of records per page&lt;/li&gt;
+&lt;li&gt;?sortby=name&amp;amp;order=asc: Specify which attribute the results are sorted by, and the sort order&lt;/li&gt;
+&lt;li&gt;?animal_type_id=1: Specify filter conditions&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-tastypie"&gt;2. Tastypie&lt;/h2&gt;
+&lt;h3 id="21-introduction"&gt;2.1 Introduction&lt;/h3&gt;
+&lt;p&gt;Tastypie is a Restful API development framework based on Django. With simple configuration, it can expose Restful-style interfaces to the outside world.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Interface</category><category>API</category><category>Tastypie</category><category>R&amp;D</category></item><item><title>The manage Command in Django</title><link>https://www.chenshaowen.com/en/blog/manage-command-in-django.html</link><pubDate>Mon, 15 May 2017 21:14:48 +0000</pubDate><atom:modified>Mon, 15 May 2017 21:14:48 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/manage-command-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Every Django project automatically generates a manage.py file. manage.py is a simple wrapper around django-admin; its job is to put the Django Project into the sys.path directory and set the &lt;code&gt;DJANGO_SETTINGS_MODULE&lt;/code&gt; environment variable to the current Project&amp;rsquo;s settings.py file. In other words, the difference between django-admin and manage is that manage sets the project&amp;rsquo;s environment variables.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Tools</category><category>Command</category><category>R&amp;D</category></item><item><title>Meta Options in Django Models</title><link>https://www.chenshaowen.com/en/blog/django-model-meta.html</link><pubDate>Thu, 11 May 2017 15:48:41 +0000</pubDate><atom:modified>Thu, 11 May 2017 15:48:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-model-meta.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Define metadata for a model through an inner class &amp;ldquo;class Meta&amp;rdquo;, like this:&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Model&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;bar&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;max_length&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;30&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Meta&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;#......&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Model metadata means: any data that is not a field&lt;br /&gt;
+such as ordering options, admin options, and so on.&lt;/p&gt;
+&lt;p&gt;Below are all the Meta options you might use. None of them is required. Whether to add class Meta to a model is entirely optional.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Database</category><category>Model</category><category>R&amp;D</category></item><item><title>Django Middleware</title><link>https://www.chenshaowen.com/en/blog/django-middleware.html</link><pubDate>Wed, 10 May 2017 19:39:12 +0000</pubDate><atom:modified>Wed, 10 May 2017 19:39:12 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-middleware.html</guid><description>&lt;h2 id="1-__init__self"&gt;1. &lt;code&gt;__init__(self)&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;In a middleware class, the &lt;code&gt;__init__()&lt;/code&gt; method is used to perform system-wide initialization settings.&lt;/p&gt;
+&lt;p&gt;For performance reasons, each enabled middleware is initialized only once per server process. That is, &lt;code&gt;__init__()&lt;/code&gt; is called only when the server process starts, and is not executed while handling an individual request.&lt;/p&gt;
+&lt;p&gt;For a middleware, the usual reason to define an &lt;code&gt;__init__()&lt;/code&gt; method is to check whether it is needed at all. If &lt;code&gt;__init__()&lt;/code&gt; raises the exception django.core.exceptions.MiddlewareNotUsed, Django will remove that middleware from the middleware stack. You can use this mechanism to check whether the software the middleware depends on is present, whether the service is running in debug mode, and any other environmental factor.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Middleware</category><category>R&amp;D</category><category>Learning</category><category>Request Handling</category><category>Architecture</category></item><item><title>Introduction to the Django Standard Library</title><link>https://www.chenshaowen.com/en/blog/introduction-of-django-standard-library.html</link><pubDate>Wed, 10 May 2017 19:22:23 +0000</pubDate><atom:modified>Wed, 10 May 2017 19:22:23 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/introduction-of-django-standard-library.html</guid><description>&lt;p&gt;Django&amp;rsquo;s standard library lives in the &lt;code&gt;django.contrib&lt;/code&gt; package. Each subpackage is a standalone add-on feature package. These subpackages are generally independent of one another, though some &lt;code&gt;django.contrib&lt;/code&gt; subpackages depend on other subpackages.&lt;/p&gt;
+&lt;p&gt;There is no hard requirement on the kinds of functions in &lt;code&gt;django.contrib&lt;/code&gt;. Some of these packages ship with models (and therefore require you to install the corresponding database tables), while others consist of standalone middleware and template tags.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Compilation</category><category>Learning</category><category>R&amp;D</category></item><item><title>Building a Reusable Django App</title><link>https://www.chenshaowen.com/en/blog/how-to-build-reusable-django-app.html</link><pubDate>Fri, 05 May 2017 21:43:47 +0000</pubDate><atom:modified>Fri, 05 May 2017 21:43:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-build-reusable-django-app.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The team I work on is responsible for SaaS development and carries almost all of the center&amp;rsquo;s SaaS needs. Among these there are long-term maintenance projects and short-term crunch demo projects, and everyone wears several hats. Of course, the development platform is also open to other people to use, and the whole platform has hundreds if not thousands of SaaS applications. These applications contain a large number of duplicated feature blocks and duplicated development work. As the development platform has been built out, some of this functionality has been distilled into platform components, and I hope another part of it can also be reused. On the one hand this reduces development work, and on the other it helps decouple and maintain functionality. Since the development framework the platform provides is Django, this article mainly discusses the principles and related matters of building a reusable Django APP.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Management</category><category>R&amp;D</category><category>Architecture</category></item><item><title>Reading and Writing Excel with Python</title><link>https://www.chenshaowen.com/en/blog/using-python-read-and-write-excel-data.html</link><pubDate>Sun, 16 Apr 2017 01:35:32 +0000</pubDate><atom:modified>Sun, 16 Apr 2017 01:35:32 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-python-read-and-write-excel-data.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Python and Excel are both commonly used for data processing, so passing data back and forth and handling computations between them is unavoidable. This article mainly introduces the Python-Excel family of libraries, and how to use the xlrd and xlwt libraries.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-common-libraries"&gt;1. Common Libraries&lt;/h2&gt;
+&lt;p&gt;xlwings, openpyxl, pandas, win32com, xlsxwriter, DataNitro, xlutils&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Data</category><category>R&amp;D</category><category>Excel</category><category>Learning</category><category>Data Processing</category><category>pandas</category></item><item><title>Dive Into Python</title><link>https://www.chenshaowen.com/en/blog/book/dive-into-python.html</link><pubDate>Fri, 24 Feb 2017 13:11:11 +0000</pubDate><atom:modified>Fri, 24 Feb 2017 13:11:11 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/dive-into-python.html</guid><description>&lt;p&gt;Author: Mark Pilgrim&lt;/p&gt;
+&lt;p&gt;Publisher: Apress&lt;/p&gt;
+&lt;p&gt;Published: 2004-07-19&lt;/p&gt;
+&lt;p&gt;ISBN: 9781590593561&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/02/dive-in-python.jpg" alt=""&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Python</category><category>Learning</category><category>Programming</category><category>Reading</category></item><item><title>Reflection in Python: getattr</title><link>https://www.chenshaowen.com/en/blog/reflection-of-python.html</link><pubDate>Fri, 17 Feb 2017 20:46:34 +0000</pubDate><atom:modified>Fri, 17 Feb 2017 20:46:34 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/reflection-of-python.html</guid><description>&lt;h2 id="1-application-scenarios"&gt;1. Application Scenarios&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;Control the program&amp;rsquo;s runtime flow through a configuration file. What a configuration file usually holds is a string, not an object.&lt;/li&gt;
+&lt;li&gt;When debugging a program, inspect all the attribute values of an object.&lt;/li&gt;
+&lt;li&gt;Dynamic module import.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;For the first scenario, reflection is the widely adopted approach. Many Java frameworks use the reflection mechanism, and Django, a Web framework implemented in Python, applies it too — URL routing, for example. In the second scenario, manually adding output for an object&amp;rsquo;s attributes is extremely tedious and still incomplete. Here you can use dir(object) to list all attributes and then use reflection to access them. The third scenario can also be achieved through reflection.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Reflection</category><category>R&amp;D</category><category>Learning</category></item><item><title>Common Built-in Functions in Python</title><link>https://www.chenshaowen.com/en/blog/built-in-functions-in-python.html</link><pubDate>Sat, 11 Feb 2017 13:48:34 +0000</pubDate><atom:modified>Sat, 11 Feb 2017 13:48:34 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/built-in-functions-in-python.html</guid><description>&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Function&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;abs(number)&lt;/td&gt;
+&lt;td&gt;Returns the absolute value of a number&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;apply(function[, args[, kwds]])&lt;/td&gt;
+&lt;td&gt;Calls the given function, optionally providing arguments&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;all(iterable)&lt;/td&gt;
+&lt;td&gt;Returns True if all elements of the iterable are true, otherwise False&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;any(iterable)&lt;/td&gt;
+&lt;td&gt;Returns True if any element of the iterable is true, otherwise False&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;basestring()&lt;/td&gt;
+&lt;td&gt;Abstract superclass of str and unicode, used for type checking&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;bool(object)&lt;/td&gt;
+&lt;td&gt;Returns True or False depending on the boolean value of object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;callable(object)&lt;/td&gt;
+&lt;td&gt;Checks whether an object is callable&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;chr(number)&lt;/td&gt;
+&lt;td&gt;Returns the character whose ASCII code is the given number&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;classmethod(func)&lt;/td&gt;
+&lt;td&gt;Creates a class method from an instance method&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;cmp(x, y)&lt;/td&gt;
+&lt;td&gt;Compares x and y — returns a positive number if x&amp;gt;y; returns 0 if x==y&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;complex(real[, imag])&lt;/td&gt;
+&lt;td&gt;Returns the complex number with the given real part (and optional imaginary part)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;delattr(object, name)&lt;/td&gt;
+&lt;td&gt;Deletes the given attribute from the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;dict([mapping-or-sequence])&lt;/td&gt;
+&lt;td&gt;Constructs a dictionary, optionally from a mapping or a list of (key, value) pairs. It can also be called with keyword arguments.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;dir([object])&lt;/td&gt;
+&lt;td&gt;A list of (most) names in the currently visible scope, or optionally lists (most) properties of the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;divmod(a, b)&lt;/td&gt;
+&lt;td&gt;Returns (a//b, a%b) (float has special rules)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;enumerate(iterable)&lt;/td&gt;
+&lt;td&gt;Iterates over all items in the iterable as (index, item) pairs&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;eval(string[, globals[, locals]])&lt;/td&gt;
+&lt;td&gt;Evaluates a string containing an expression. Optionally within the given global or local scope&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;execfile(file[, globals[, locals]])&lt;/td&gt;
+&lt;td&gt;Executes a Python file, optionally within the given global or local scope&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;file(filename[, mode[, bufsize]])&lt;/td&gt;
+&lt;td&gt;Creates the file with the given filename, optionally using the given mode and buffer size&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;filter(function, sequence)&lt;/td&gt;
+&lt;td&gt;Returns a list of the elements of the given sequence for which the function returns true&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;float(object)&lt;/td&gt;
+&lt;td&gt;Converts a string or number to a float&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;frozenset([iterable])&lt;/td&gt;
+&lt;td&gt;Creates an immutable set, meaning it cannot be added to another set&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;getattr(object, name[, default])&lt;/td&gt;
+&lt;td&gt;Returns the value of the specified property on the given object, optionally with a given default&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;globals()&lt;/td&gt;
+&lt;td&gt;Returns a dictionary representing the current scope&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;hasattr(object, name)&lt;/td&gt;
+&lt;td&gt;Checks whether the given object has the specified attribute&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;help([object])&lt;/td&gt;
+&lt;td&gt;Invokes the built-in help system, or prints the help information for the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;id(number)&lt;/td&gt;
+&lt;td&gt;Returns the unique ID of the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;input([prompt])&lt;/td&gt;
+&lt;td&gt;Equivalent to eval(raw_input(prompt))&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;int(object[, radix])&lt;/td&gt;
+&lt;td&gt;Converts a string or number (with an optional base) to an integer&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;isinstance(object, classinfo)&lt;/td&gt;
+&lt;td&gt;Checks whether the given object is an instance of the given classinfo value; classinfo can be a class object, a type object, or a tuple of class objects and type objects&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;issubclass(class1, class2)&lt;/td&gt;
+&lt;td&gt;Checks whether class1 is a subclass of class2 (every class is a subclass of itself)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;iter(object[, sentinel])&lt;/td&gt;
+&lt;td&gt;Returns an iterator object, which can be the object_iter() iterator used to iterate a sequence (if object supports a getitem method), or, if a sentinel is provided, the iterator calls object on each iteration until it returns the sentinel&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;len(object)&lt;/td&gt;
+&lt;td&gt;Returns the length of the given object (the number of items)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;list([sequence])&lt;/td&gt;
+&lt;td&gt;Constructs a list, optionally using the same items as the provided sequence&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;locals()&lt;/td&gt;
+&lt;td&gt;Returns a dictionary representing the current local scope (do not modify this dictionary)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;long(object[, radix])&lt;/td&gt;
+&lt;td&gt;Converts a string (optionally using the given base radix) or number to a long integer&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;map(function, sequence, &amp;hellip;)&lt;/td&gt;
+&lt;td&gt;Creates a list consisting of the values returned when the given function is applied to each item of the provided sequence&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;max(object1, [object2, &amp;hellip;])&lt;/td&gt;
+&lt;td&gt;If object1 is a non-empty sequence, returns the largest element. Otherwise returns the maximum of the provided arguments (object1, object2&amp;hellip;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;min(object1, [object2, &amp;hellip;])&lt;/td&gt;
+&lt;td&gt;If object1 is a non-empty sequence, returns the smallest element. Otherwise returns the minimum of the provided arguments (object1, object2&amp;hellip;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;object()&lt;/td&gt;
+&lt;td&gt;Returns an instance of the base Object of all new-style classes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;oct(number)&lt;/td&gt;
+&lt;td&gt;Converts an integer to a string in octal representation&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;open(filename[, mode[, bufsize]])&lt;/td&gt;
+&lt;td&gt;An alias for file (use open rather than file when opening files&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;ord(char)&lt;/td&gt;
+&lt;td&gt;Returns the ASCII value of the given single character (a string of length 1, or a Unicode string)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;pow(x, y[, z])&lt;/td&gt;
+&lt;td&gt;Returns x to the power of y, optionally modulo z&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;property([fget[, fset[, fdel[, doc]]]])&lt;/td&gt;
+&lt;td&gt;Creates a property from a set of accessors&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;range([start, ]stop[, step])&lt;/td&gt;
+&lt;td&gt;Uses the given start value (inclusive, default 0), end value (exclusive) and step (default 1) to return a range of numbers (as a list)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;raw_input([prompt])&lt;/td&gt;
+&lt;td&gt;Returns data entered by the user as a string, optionally using the given prompt&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;reduce(function, sequence[, initializer])&lt;/td&gt;
+&lt;td&gt;Incrementally applies the given function to all items of the sequence, using the accumulated result as the first argument and the item as the second, optionally with the given initial value (initializer)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;reload(module)&lt;/td&gt;
+&lt;td&gt;Reloads an already-loaded module and returns it&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;repr(object)&lt;/td&gt;
+&lt;td&gt;Returns a string representing the object, generally used as an argument to eval&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;reversed(sequence)&lt;/td&gt;
+&lt;td&gt;Returns a reverse iterator over the sequence&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;round(float[, n])&lt;/td&gt;
+&lt;td&gt;Rounds the given float, keeping n digits after the decimal point (default 0)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;set([iterable)&lt;/td&gt;
+&lt;td&gt;Returns a set of elements generated from the iterable (if given)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;setattr(object, name, value)&lt;/td&gt;
+&lt;td&gt;Sets the specified attribute of the given object to the given value&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;sorted(iterable[, cmp][,key][, reverse])&lt;/td&gt;
+&lt;td&gt;Returns a new sorted list from the items of the iterable. The optional arguments are the same as those of the sort list method&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;staticmethod(func)&lt;/td&gt;
+&lt;td&gt;Creates a static (class) method from an instance method&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;str(object)&lt;/td&gt;
+&lt;td&gt;Returns a well-formatted string representing the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;sum(seq[, start])&lt;/td&gt;
+&lt;td&gt;Returns the sum of a series of numbers added to the optional argument start (default 0)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;super(type[, obj/type)&lt;/td&gt;
+&lt;td&gt;Returns the superclass of the given type (optionally instantiated)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;tuple([sequence])&lt;/td&gt;
+&lt;td&gt;Constructs a tuple, optionally using the same items as the provided sequence&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;type(object)&lt;/td&gt;
+&lt;td&gt;Returns the type of the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;type(name, base, dict)&lt;/td&gt;
+&lt;td&gt;Returns a new type object using the given name, base classes and scope&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;unichr(number)&lt;/td&gt;
+&lt;td&gt;The Unicode version of chr&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;unicode(object[, encoding[, errors]])&lt;/td&gt;
+&lt;td&gt;Returns the Unicode-encoded version of the given object; an encoding and an error handling mode can be given (&amp;lsquo;strict&amp;rsquo;, &amp;lsquo;replace&amp;rsquo; or &amp;lsquo;ignore&amp;rsquo;, with &amp;lsquo;strict&amp;rsquo; being the default)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;vars([object])&lt;/td&gt;
+&lt;td&gt;Returns a dictionary representing the local scope, or a dictionary corresponding to the properties of the given object&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;xrange([start, ]stop[, step])&lt;/td&gt;
+&lt;td&gt;Similar to range, but the returned object uses less memory and is only used for iteration&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;zip(sequence1, &amp;hellip;)&lt;/td&gt;
+&lt;td&gt;Returns a list of tuples, each tuple containing one item from a given sequence. The length of the returned list is the same as the length of the shortest of the provided sequences&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;For details, see: &lt;a href="http://python.usyiyi.cn/python_278/library/functions.html"&gt;http://python.usyiyi.cn&lt;/a&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>API</category><category>Functions</category><category>Learning</category><category>R&amp;D</category></item><item><title>Drawing Fractals with Python: Koch Curves, Julia Sets, and Mandelbrot Sets</title><link>https://www.chenshaowen.com/en/blog/drawing-2d-fractal-graph-using-python.html</link><pubDate>Wed, 25 Jan 2017 23:28:00 +0000</pubDate><atom:modified>Wed, 25 Jan 2017 23:28:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/drawing-2d-fractal-graph-using-python.html</guid><description>&lt;h2 id="1-koch-curve"&gt;1. Koch Curve&lt;/h2&gt;
+&lt;p&gt;The Swedish mathematician Helge von Koch proposed the Koch curve in his 1904 paper &amp;ldquo;On a continuous curve without tangents, constructible from elementary geometry.&amp;rdquo; It is described as follows:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Specify the length of a line segment \(l\) (this can be thought of as iteration 0)&lt;/li&gt;
+&lt;li&gt;Divide this segment into three equal parts, construct an equilateral triangle with the middle segment as its base, then remove the base&lt;/li&gt;
+&lt;li&gt;Repeat step 2 for every edge of the curve generated in step 2 (each operation is called one iteration)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The length of the resulting set figure is: $$L=l*(\frac{4}{3})^{N}$$, where N is the number of iterations.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Math</category><category>R&amp;D</category><category>Fractal</category><category>Learning</category><category>Visualization</category><category>Drawing</category></item><item><title>Permission Control in Django</title><link>https://www.chenshaowen.com/en/blog/django-permissions-control.html</link><pubDate>Sun, 22 Jan 2017 09:23:45 +0000</pubDate><atom:modified>Sun, 22 Jan 2017 09:23:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-permissions-control.html</guid><description>&lt;h2 id="1-django-built-in-permission-management"&gt;1. Django Built-in Permission Management&lt;/h2&gt;
+&lt;h3 id="11-permission-categories"&gt;1.1 Permission Categories&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;br /&gt;
+Used to define User A&amp;rsquo;s permission on Task.&lt;/li&gt;
+&lt;li&gt;User&lt;br /&gt;
+If User A has permission on Model B, then User A has the corresponding permission on all instances in Model B. The &lt;code&gt;user_permission&lt;/code&gt; field of the User object is used to manage the user&amp;rsquo;s permissions. Use &lt;code&gt;assign_perm&lt;/code&gt; to assign permissions to a User.&lt;/li&gt;
+&lt;li&gt;Group&lt;br /&gt;
+If Group C has permission on Model B, then all Users belonging to Group C have the corresponding permission on Model B.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="12-configuration-and-implementation"&gt;1.2 Configuration and Implementation&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After Django defines each model, by default it adds three permissions for that model: add, change, and delete. Custom permissions can be added manually when defining the model:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Development</category><category>Permissions</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Security</category><category>RBAC</category><category>Authentication</category></item><item><title>Several Methods of Django Data Migration (with Code)</title><link>https://www.chenshaowen.com/en/blog/several-methods-of-django-data-migration.html</link><pubDate>Tue, 17 Jan 2017 23:29:15 +0000</pubDate><atom:modified>Tue, 17 Jan 2017 23:29:15 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/several-methods-of-django-data-migration.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;In the course of Web development, migrating data between multiple environments (local, testing, and production) comes up often. This article mainly discusses the possible data migration paths involved in Django development, and seeks feasible methods for them.&lt;/p&gt;
+&lt;h2 id="2-scenarios"&gt;2. Scenarios&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/01/django-data.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;There are four data migration targets in total: the testing environment database, the production environment database, the local development machine database, and data sources that exist in other forms. Data sources in other forms here include: 1. Excel, txt, sql, json, etc., which exist as some form of text; 2. data sources that provide an access interface.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Data</category><category>Migration</category><category>R&amp;D</category></item><item><title>Automation Operations with Python</title><link>https://www.chenshaowen.com/en/blog/automation-operations-with-python-technique-and-best-practices.html</link><pubDate>Mon, 02 Jan 2017 18:12:29 +0000</pubDate><atom:modified>Mon, 02 Jan 2017 18:12:29 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/automation-operations-with-python-technique-and-best-practices.html</guid><description>&lt;p&gt;Subtitle: Technique and Best Practices&lt;/p&gt;
+&lt;p&gt;English title: Automation Operations With Python Technique And Best Practices&lt;/p&gt;
+&lt;p&gt;Author: Liu Tiansi&lt;/p&gt;
+&lt;p&gt;Publisher: China Machine Press&lt;/p&gt;
+&lt;p&gt;Published: 2014-11-1&lt;/p&gt;
+&lt;p&gt;ISBN: 9787111483069&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/05/python-book-logo.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Notes:&lt;/p&gt;
+&lt;p&gt;Drawing on his own operations experience, the author describes in detail the use and configuration of a wide range of Python-based tools. It is a reference book well suited to Python operations personnel.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Python</category><category>Operations</category><category>Automation</category><category>Reading</category><category>Learning</category><category>Best Practices</category></item><item><title>A Look at Django and Directory Structure Practice</title><link>https://www.chenshaowen.com/en/blog/best-file-structure-of-django.html</link><pubDate>Sun, 01 Jan 2017 15:07:01 +0000</pubDate><atom:modified>Sun, 01 Jan 2017 15:07:01 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/best-file-structure-of-django.html</guid><description>&lt;h2 id="1-what-django-is"&gt;1. What Django Is&lt;/h2&gt;
+&lt;p&gt;Django is a web development framework written in Python. It was initially used by its developers to manage news-content-focused websites, was open-sourced under the BSD license in July 2005, and formally established its foundation on June 17, 2008. Other Python web frameworks alongside Django include Tornado and Flask.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Architecture</category><category>R&amp;D</category></item><item><title>Getting Started with Character Encoding in Python</title><link>https://www.chenshaowen.com/en/blog/python-coding.html</link><pubDate>Tue, 08 Nov 2016 20:21:42 +0000</pubDate><atom:modified>Tue, 08 Nov 2016 20:21:42 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python-coding.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Background: I had just finished a Django data-query web project. The data came from internal API queries, and every query had to call several APIs to fetch the data and render it on the front-end page. Since the relevant data does not change often, I designed a cache to improve front-end response speed and to keep queries working even when the API was unavailable. The data returned by the API is in JSON format, while the cached data uses MySQL&amp;rsquo;s Unicode encoding. That gave the data two sources — the API and MySQL — which led to encoding errors.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Encoding</category><category>R&amp;D</category><category>Learning</category></item><item><title>Using Celery in Django</title><link>https://www.chenshaowen.com/en/blog/using-celery-in-django.html</link><pubDate>Tue, 25 Oct 2016 07:57:59 +0000</pubDate><atom:modified>Tue, 25 Oct 2016 07:57:59 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-celery-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Scenario one: the company is preparing to push an email announcement to all employees. Using a wrapped mail library API and looping over every employee to push the emails will leave the main program stuck in the loop and unable to respond, which is not what we want — we want to be able to carry on with other operations normally after clicking execute. Scenario two: the local backtest database of a quantitative program has to be updated every day. Writing a program that runs once a day works, but it is not efficient, and it also introduces uncertainty through human factors. We want to be able to run an operation on a daily schedule, or an hourly schedule, efficiently and reliably. Summed up, these are two kinds of requirements: asynchronous tasks and scheduled tasks.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Celery</category><category>Django</category><category>Python</category><category>Asynchronous</category><category>R&amp;D</category></item><item><title>Core Python Programming (2nd Edition)</title><link>https://www.chenshaowen.com/en/blog/book/core-python-programming-2nd.html</link><pubDate>Tue, 23 Aug 2016 09:55:49 +0000</pubDate><atom:modified>Tue, 23 Aug 2016 09:55:49 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/core-python-programming-2nd.html</guid><description>&lt;p&gt;Chinese Title: Python核心编程（第二版&lt;/p&gt;
+&lt;p&gt;English Title: Core Python Programming, 2nd Edition&lt;/p&gt;
+&lt;p&gt;Author: [US] Wesley J. Chun&lt;/p&gt;
+&lt;p&gt;Publication Year: 2008-06&lt;/p&gt;
+&lt;p&gt;ISBN: 9787115178503&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2016/08/book-core-python-2nd.png" alt=""&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Python</category><category>Learning</category><category>Programming</category><category>Reading</category></item></channel></rss>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Nodes on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/nodes/</link><description>Recent content in Nodes on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 02 Sep 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/nodes/atom.xml" rel="self" type="application/rss+xml"/><item><title>How to Upgrade the cgroup Version of a Kubernetes Node</title><link>https://www.chenshaowen.com/en/blog/how-upgrade-kubernetes-node-cgroup-version.html</link><pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate><atom:modified>Tue, 02 Sep 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-upgrade-kubernetes-node-cgroup-version.html</guid><description>&lt;h2 id="1-interface-path-differences-between-cgroup-v1-and-v2"&gt;1. Interface Path Differences Between cgroup v1 and v2&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;v1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu/cpu.cfs_quota_us
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu/cpuacct.usage
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory/memory.limit_in_bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory/memory.usage_in_bytes
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;v2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu.max
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu.stat
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory.max
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory.current
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;cgroup v2 is the upgraded version of v1, with advantages such as more unified resource hierarchy management and precise resource isolation. But it also means that when writing code, the paths for reading the relevant interface files are different, so compatibility handling is required. Another approach is to unify on a single cgroup version.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Upgrade</category><category>Operations</category><category>cgroup</category><category>Learning</category><category>Nodes</category><category>Resource Isolation</category><category>Troubleshooting</category><category>Kubelet</category></item><item><title>Elastic Scaling of Cluster Nodes</title><link>https://www.chenshaowen.com/en/blog/auto-add-or-remove-nodes-incluster.html</link><pubDate>Mon, 16 Jan 2023 00:00:00 +0000</pubDate><atom:modified>Mon, 16 Jan 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/auto-add-or-remove-nodes-incluster.html</guid><description>&lt;p&gt;Elastic scaling mainly has three dimensions:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;HPA, which automatically scales the number of Pods based on utilization&lt;/li&gt;
+&lt;li&gt;VPA, which automatically sets a Pod&amp;rsquo;s Request and Limit based on historical data&lt;/li&gt;
+&lt;li&gt;CA, which automatically scales the number of Nodes based on usage&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This post focuses on the node scaling part.&lt;/p&gt;
+&lt;h2 id="1-the-autoscaler-autoscaling-component"&gt;1. The autoscaler Autoscaling Component&lt;/h2&gt;
+&lt;p&gt;autoscaler is a project maintained by the Kubernetes community. The autoscaler component already provides scaling for VPA and CA. Mainstream vendors such as EKS, CCE, ACK, and TKE all rely on this component for CA elastic scaling. I could not find official data, but based on feedback from conversations with colleagues, it generally takes about 2-3 minutes to complete a CA scale-out.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Cluster</category><category>Elastic Scaling</category><category>Nodes</category><category>Kubernetes</category><category>Operations</category></item><item><title>Adding a Windows Node to Kubernetes</title><link>https://www.chenshaowen.com/en/blog/add-windows-node-for-k8s.html</link><pubDate>Sat, 13 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 13 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/add-windows-node-for-k8s.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Here a Windows node is used mainly as a Worker, while the Master control plane stays on Linux.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-system-configuration"&gt;1. System Configuration&lt;/h2&gt;
+&lt;h3 id="11-kubernetes-control-plane"&gt;1.1 Kubernetes Control Plane&lt;/h3&gt;
+&lt;p&gt;Since version 1.14, Kubernetes has added production-grade support for Windows nodes. Because Microsoft&amp;rsquo;s official documentation mainly covers installing the flannel network plugin, it is recommended here that Kubernetes also use the flannel plugin.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Windows</category><category>Nodes</category><category>Installation</category><category>Operations</category></item></channel></rss>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>节点 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E8%8A%82%E7%82%B9/</link><description>Recent content in 节点 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 02 Sep 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E8%8A%82%E7%82%B9/atom.xml" rel="self" type="application/rss+xml"/><item><title>如何升级 Kubernetes 节点的 cgroup 版本</title><link>https://www.chenshaowen.com/blog/how-upgrade-kubernetes-node-cgroup-version.html</link><pubDate>Tue, 02 Sep 2025 00:00:00 +0000</pubDate><atom:modified>Tue, 02 Sep 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-upgrade-kubernetes-node-cgroup-version.html</guid><description>&lt;h2 id="1-cgroup-v1-与-v2-接口路径差别"&gt;1. cgroup v1 与 v2 接口路径差别&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;v1&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu/cpu.cfs_quota_us
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu/cpuacct.usage
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory/memory.limit_in_bytes
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory/memory.usage_in_bytes
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;v2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu.max
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/cpu.stat
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory.max
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;/sys/fs/cgroup/memory.current
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;cgroup v2 是 v1 的升级版本，具有更统一的资层级管理、精准的资源隔离等优点。但也导致了，写代码时，读取相关接口文件时路径不一样，需要做兼容处理。另外，一个思路就是，统一到一个 cgroup 版本。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>升级</category><category>运维</category><category>cgroup</category><category>学习</category><category>节点</category><category>资源隔离</category><category>故障排查</category><category>Kubelet</category></item><item><title>集群节点的弹性扩缩</title><link>https://www.chenshaowen.com/blog/auto-add-or-remove-nodes-incluster.html</link><pubDate>Mon, 16 Jan 2023 00:00:00 +0000</pubDate><atom:modified>Mon, 16 Jan 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/auto-add-or-remove-nodes-incluster.html</guid><description>&lt;p&gt;弹性伸缩主要有三个维度：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;HPA，根据利用率，自动伸缩 Pod 数量&lt;/li&gt;
+&lt;li&gt;VPA，根据历史数据，自动设置 Pod 的 Request、Limit&lt;/li&gt;
+&lt;li&gt;CA，根据使用率，自动伸缩 Node 数量&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;本篇主要讨论的是节点扩缩容部分。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>集群</category><category>弹性</category><category>节点</category><category>Kubernetes</category><category>运维</category></item><item><title>Kubernetes 集群规划之规模与节点大小</title><link>https://www.chenshaowen.com/blog/the-scale-and-node-size-of-kubernetes-cluster.html</link><pubDate>Mon, 01 Nov 2021 10:00:00 +0000</pubDate><atom:modified>Mon, 01 Nov 2021 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-scale-and-node-size-of-kubernetes-cluster.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/11/cluster-size.png" alt=""&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;从调研数据来看，大家选择小集群的比较较高。下面是从节点数、节点配置角度提供的一份对比列表。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;下面是选择少量大集群，还是多个小集群的对比列表:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;特征&lt;/th&gt;
+&lt;th&gt;少量大集群&lt;/th&gt;
+&lt;th&gt;多个小集群&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;资源利用率&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;管理节点开销&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;资源伸缩范围&lt;/td&gt;
+&lt;td&gt;大&lt;/td&gt;
+&lt;td&gt;小&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;资源调度范围&lt;/td&gt;
+&lt;td&gt;大&lt;/td&gt;
+&lt;td&gt;小&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;应用间通信效率&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;集群运维难度&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;集群版本多样性&lt;/td&gt;
+&lt;td&gt;低&lt;/td&gt;
+&lt;td&gt;高&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;爆炸半径&lt;/td&gt;
+&lt;td&gt;大&lt;/td&gt;
+&lt;td&gt;小&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;下面是选择少量高配节点，还是多个低配节点的对比列表:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>集群</category><category>规划</category><category>运维</category><category>节点</category></item><item><title>如何修改 Kubelet 的启动参数</title><link>https://www.chenshaowen.com/blog/how-to-change-kubelet-config.html</link><pubDate>Wed, 23 Jun 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 23 Jun 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-change-kubelet-config.html</guid><description>&lt;h2 id="1-编辑-kubelet-配置文件"&gt;1. 编辑 Kubelet 配置文件&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;修改 Kubelet 相关参数&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;ExecStart=/usr/local/bin/kubelet $KUBELET_KUBECONFIG_ARGS $KUBELET_CONFIG_ARGS $KUBELET_KUBEADM_ARGS $KUBELET_EXTRA_ARGS
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;可以通过如下命令查看可选的参数:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubelet --help
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;例如需要修改，&lt;code&gt;KUBELET_KUBECONFIG_ARGS&lt;/code&gt; 的 &lt;code&gt;--sync-frequency&lt;/code&gt; ， 同步容器配置的时钟周期，默认值是 1 min。其含义是，更新了容器挂载的配置文件 1 min 之后，容器才能感知到。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Kubelet</category><category>配置</category><category>运维</category><category>学习</category><category>节点</category><category>systemd</category><category>故障排查</category></item><item><title>Kubernetes 添加 Windows 节点</title><link>https://www.chenshaowen.com/blog/add-windows-node-for-k8s.html</link><pubDate>Sat, 13 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 13 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/add-windows-node-for-k8s.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这里主要使用 Windows 节点作为 Worker，而 Master 控制平面依然在 Linux 。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-系统配置"&gt;1. 系统配置&lt;/h2&gt;
+&lt;h3 id="11-kubernetes-控制平面"&gt;1.1 Kubernetes 控制平面&lt;/h3&gt;
+&lt;p&gt;Kubernetes 自 1.14 版本，增加了对 Windows 节点生产级的支持。由于微软官方文档主要提供的是 flannel 网络插件的安装方式，这里建议 Kubernetes 也采用 flannel 插件。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Windows</category><category>节点</category><category>安装</category><category>运维</category></item></channel></rss>

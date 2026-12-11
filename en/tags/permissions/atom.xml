@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Permissions on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/permissions/</link><description>Recent content in Permissions on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 07 Jul 2017 06:47:19 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/permissions/atom.xml" rel="self" type="application/rss+xml"/><item><title>Permission Management in Django REST Framework</title><link>https://www.chenshaowen.com/en/blog/permissions-of-django-rest-framework.html</link><pubDate>Fri, 07 Jul 2017 06:47:19 +0000</pubDate><atom:modified>Fri, 07 Jul 2017 06:47:19 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/permissions-of-django-rest-framework.html</guid><description>&lt;h2 id="1-permission-management-in-drf"&gt;1. Permission Management in DRF&lt;/h2&gt;
+&lt;p&gt;Permission management in Django REST Framework consists of two parts.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;One is Authentication. It specifies how the user is authenticated, obtaining request.user.&lt;/li&gt;
+&lt;li&gt;The other is Permissions. It performs permission control over Django resources and user categories.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="11-authentication-methods"&gt;1.1 Authentication Methods&lt;/h3&gt;
+&lt;p&gt;The relevant source is in the rest_framework/authentication.py file. There are three authentication methods in total:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Backend</category><category>Security</category><category>API</category><category>Permissions</category><category>R&amp;D</category></item><item><title>Permission Control in Django</title><link>https://www.chenshaowen.com/en/blog/django-permissions-control.html</link><pubDate>Sun, 22 Jan 2017 09:23:45 +0000</pubDate><atom:modified>Sun, 22 Jan 2017 09:23:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-permissions-control.html</guid><description>&lt;h2 id="1-django-built-in-permission-management"&gt;1. Django Built-in Permission Management&lt;/h2&gt;
+&lt;h3 id="11-permission-categories"&gt;1.1 Permission Categories&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;br /&gt;
+Used to define User A&amp;rsquo;s permission on Task.&lt;/li&gt;
+&lt;li&gt;User&lt;br /&gt;
+If User A has permission on Model B, then User A has the corresponding permission on all instances in Model B. The &lt;code&gt;user_permission&lt;/code&gt; field of the User object is used to manage the user&amp;rsquo;s permissions. Use &lt;code&gt;assign_perm&lt;/code&gt; to assign permissions to a User.&lt;/li&gt;
+&lt;li&gt;Group&lt;br /&gt;
+If Group C has permission on Model B, then all Users belonging to Group C have the corresponding permission on Model B.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="12-configuration-and-implementation"&gt;1.2 Configuration and Implementation&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After Django defines each model, by default it adds three permissions for that model: add, change, and delete. Custom permissions can be added manually when defining the model:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Development</category><category>Permissions</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Security</category><category>RBAC</category><category>Authentication</category></item></channel></rss>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>性能 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%80%A7%E8%83%BD/</link><description>Recent content in 性能 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 08 Feb 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%80%A7%E8%83%BD/atom.xml" rel="self" type="application/rss+xml"/><item><title>多机多盘 MinIO 集群在不同纠删码配置下的性能测试</title><link>https://www.chenshaowen.com/blog/multi-node-multi-disk-minio-cluster-performance-test-in-different-erasure-code-configurations.html</link><pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 08 Feb 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/multi-node-multi-disk-minio-cluster-performance-test-in-different-erasure-code-configurations.html</guid><description>&lt;h2 id="1-纠删码配置"&gt;1. 纠删码配置&lt;/h2&gt;
+&lt;p&gt;默认的纠删位配置如下:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Erasure Set Size&lt;/th&gt;
+&lt;th&gt;Default Parity (EC:M)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;EC:0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2-3&lt;/td&gt;
+&lt;td&gt;EC:1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4-5&lt;/td&gt;
+&lt;td&gt;EC:2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6 - 7&lt;/td&gt;
+&lt;td&gt;EC:3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8 - 16&lt;/td&gt;
+&lt;td&gt;EC:4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Parity 最大值是 ERASURE_SET_SIZE/2，也就是校验位不能超过数据位。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>MinIO</category><category>存储</category><category>运维</category><category>性能</category><category>测试</category><category>基准测试</category><category>性能测试</category></item><item><title>为什么 NFS Over RDMA 比 NFS 的 FIO 大块读性能好很多</title><link>https://www.chenshaowen.com/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</link><pubDate>Sun, 30 Mar 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 30 Mar 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</guid><description>&lt;h2 id="1-背景"&gt;1. 背景&lt;/h2&gt;
+&lt;p&gt;在测试 NFS Over RDMA 的性能时，发现 4M 的文件的读取性能竟然能达到 45GB/s。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fio -numjobs&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;128&lt;/span&gt; -fallocate&lt;span class="o"&gt;=&lt;/span&gt;none -iodepth&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt; -ioengine&lt;span class="o"&gt;=&lt;/span&gt;libaio -direct&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; -rw&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;read&lt;/span&gt; -bs&lt;span class="o"&gt;=&lt;/span&gt;4M --group_reporting -size&lt;span class="o"&gt;=&lt;/span&gt;100m -time_based -runtime&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;30&lt;/span&gt; -name&lt;span class="o"&gt;=&lt;/span&gt;fio-test -directory&lt;span class="o"&gt;=&lt;/span&gt;/data1/nfs
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; READ: &lt;span class="nv"&gt;bw&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, 42.3GiB/s-42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s-45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;io&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;1269GiB &lt;span class="o"&gt;(&lt;/span&gt;1363GB&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;run&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;30019-30019msec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;而磁盘的 4M 多线程读取性能只有 6 GB/s&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fio -numjobs&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;128&lt;/span&gt; -fallocate&lt;span class="o"&gt;=&lt;/span&gt;none -iodepth&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt; -ioengine&lt;span class="o"&gt;=&lt;/span&gt;libaio -direct&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; -rw&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;read&lt;/span&gt; -bs&lt;span class="o"&gt;=&lt;/span&gt;4M --group_reporting -size&lt;span class="o"&gt;=&lt;/span&gt;100m -time_based -runtime&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;30&lt;/span&gt; -name&lt;span class="o"&gt;=&lt;/span&gt;fio-test -directory&lt;span class="o"&gt;=&lt;/span&gt;/data1/host
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; READ: &lt;span class="nv"&gt;bw&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;6190MiB/s &lt;span class="o"&gt;(&lt;/span&gt;6491MB/s&lt;span class="o"&gt;)&lt;/span&gt;, 6190MiB/s-6190MiB/s &lt;span class="o"&gt;(&lt;/span&gt;6491MB/s-6491MB/s&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;io&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;182GiB &lt;span class="o"&gt;(&lt;/span&gt;196GB&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;run&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;30152-30152msec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-nfs-over-rdma-vs-nfs"&gt;2. NFS Over RDMA VS NFS&lt;/h2&gt;
+&lt;h2 id="3-数据拷贝路径比较"&gt;3. 数据拷贝路径比较&lt;/h2&gt;
+&lt;h3 id="31-nfs"&gt;3.1 NFS&lt;/h3&gt;
+&lt;p&gt;传输路径:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>NFS</category><category>RDMA</category><category>FIO</category><category>性能</category></item><item><title>什么是 FLOPs</title><link>https://www.chenshaowen.com/blog/what-is-flops.html</link><pubDate>Mon, 09 Sep 2024 10:00:00 +0000</pubDate><atom:modified>Mon, 09 Sep 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-flops.html</guid><description>&lt;h2 id="1-关于-flops"&gt;1. 关于 FLOPs&lt;/h2&gt;
+&lt;p&gt;FLOPs（Floating Point Operations Per Second）指的是每秒执行的浮点数运算次数。&lt;/p&gt;
+&lt;p&gt;具体地说：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一次浮点加法：如 a + b，被计为一次浮点运算。&lt;/li&gt;
+&lt;li&gt;一次浮点乘法：如 a * b，也被计为一次浮点运算。&lt;/li&gt;
+&lt;li&gt;其他基本浮点运算：如除法和平方根，也可以被计为一次浮点运算。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-单双精度"&gt;2. 单、双精度&lt;/h2&gt;
+&lt;p&gt;根据 ANSI/IEEE Std. 754-1985. 定义的格式，如果用于 32 位数字则称为单精度，用于 64 位数字的称为双精度。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>机器学习</category><category>大模型</category><category>FLOPs</category><category>学习</category><category>算力</category><category>性能</category><category>指标</category></item><item><title>网络性能测试工具 iperf</title><link>https://www.chenshaowen.com/blog/network-performance-testing-tool-iperf.html</link><pubDate>Wed, 22 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 22 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/network-performance-testing-tool-iperf.html</guid><description>&lt;h2 id="1-安装"&gt;1. 安装&lt;/h2&gt;
+&lt;p&gt;Ubuntu&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apt-get install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;CentOS&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-参数"&gt;2. 参数&lt;/h2&gt;
+&lt;p&gt;iperf3 的原理是通过客户端给服务端发送数据包来分析网络，有两种运行模式，客户端和服务端。&lt;/p&gt;
+&lt;p&gt;iperf3 的参数分为三部分，公共参数，客户端参数，服务端参数。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>网络</category><category>性能</category><category>测试</category><category>iperf</category><category>运维</category><category>工具</category></item><item><title>Django 性能之数据库查询优化</title><link>https://www.chenshaowen.com/blog/database-query-optimization-of-django-performance.html</link><pubDate>Wed, 20 Mar 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 20 Mar 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/database-query-optimization-of-django-performance.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文主要提供了 Django 字段、查询方面的优化建议，同时还介绍了一个 Django-silk 性能分析工具。希望对你开发高性能的 Django 工程有所帮助。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-dba-的建议"&gt;1. DBA 的建议&lt;/h2&gt;
+&lt;h3 id="11-表字段设计"&gt;1.1 表字段设计&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;避免出现 null 值，null 值难以查询优化且占用额外的索引空间&lt;/li&gt;
+&lt;li&gt;尽量使用 INT 而非 BIGINT，尽可能准确描述字段&lt;/li&gt;
+&lt;li&gt;使用枚举或整数，替代字符串类型&lt;/li&gt;
+&lt;li&gt;使用 TIMESTAMP 替代 DATETIME&lt;/li&gt;
+&lt;li&gt;单表字段不要超过 20&lt;/li&gt;
+&lt;li&gt;使用整型存储 IP&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-索引"&gt;1.2 索引&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;在 Where 和 Order By 操作上建立索引&lt;/li&gt;
+&lt;li&gt;值分布稀少的字段不适合建立索引&lt;/li&gt;
+&lt;li&gt;字符串最好不要作为主键&lt;/li&gt;
+&lt;li&gt;在应用层保证 UNIQUE 特性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="13-sql-查询"&gt;1.3 SQL 查询&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;不要做列运算，可能导致表扫描&lt;/li&gt;
+&lt;li&gt;避免 %xxx 式查询&lt;/li&gt;
+&lt;li&gt;减少 JOIN 操作&lt;/li&gt;
+&lt;li&gt;使用 LIMIT 拿取分页数据，而不要拿全部&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-django-model-建议"&gt;2. Django Model 建议&lt;/h2&gt;
+&lt;p&gt;ORM 与 DB 的对应关系：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>数据库</category><category>优化</category><category>性能</category><category>Django</category><category>Python</category><category>研发</category></item><item><title>Django 性能之分库分表</title><link>https://www.chenshaowen.com/blog/sub-db-and-table-of-django-performance.html</link><pubDate>Tue, 19 Mar 2019 00:00:00 +0000</pubDate><atom:modified>Tue, 19 Mar 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/sub-db-and-table-of-django-performance.html</guid><description>&lt;h2 id="1-碰到的问题"&gt;1. 碰到的问题&lt;/h2&gt;
+&lt;p&gt;前端请求量大，并发高，访问速度慢，瓶颈主要表现在：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;单表大&lt;/li&gt;
+&lt;li&gt;单库大&lt;/li&gt;
+&lt;li&gt;网络 IO 慢&lt;/li&gt;
+&lt;li&gt;磁盘 IO 慢&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;网络、磁盘 IO 优化，主要依靠硬件升级。理论上，数据库对单库、单表的大小没有限制，但是过大的单库、单表会导致更多的请求落到单机上，给 IO 造成压力。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>数据库</category><category>Sharding</category><category>性能</category><category>分库</category><category>分表</category></item><item><title>Django 调试工具 django-debug-toolbar</title><link>https://www.chenshaowen.com/blog/django-debug-toolbar.html</link><pubDate>Fri, 06 Oct 2017 10:45:58 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 10:45:58 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/django-debug-toolbar.html</guid><description>&lt;h2 id="1-关于-django-的性能"&gt;1. 关于 Django 的性能&lt;/h2&gt;
+&lt;p&gt;Django 是一个 Python 写的 Web 应用框架。使用 Django ，可以非常简单、高效地开发复杂的数据驱动的网站。同时，Django 非常注重组件的重用性、可插拔、敏捷开发、DRY（Don&amp;rsquo;t Repeat Yourself）。从一定程度上讲，Django 是一个很适合做业务逻辑实现的应用框架。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>工具</category><category>测试</category><category>性能</category><category>调试</category><category>研发</category></item><item><title>Linux 性能命令工具</title><link>https://www.chenshaowen.com/blog/linux-performance-command-tools.html</link><pubDate>Sun, 28 May 2017 15:47:41 +0000</pubDate><atom:modified>Sun, 28 May 2017 15:47:41 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/linux-performance-command-tools.html</guid><description>&lt;p&gt;Linux 平台上的性能工具有很多，眼花缭乱，长期的摸索和经验发现最好用的，还是那些久经考验的、简单的小工具。下面是，系统性能专家 Brendan D.Gregg ，关于Linux性能方面的talk(Linux Performance Tools)中所整理的命令工具。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Linux</category><category>性能</category><category>运维</category><category>监控</category><category>学习</category><category>故障排查</category><category>调优</category><category>命令</category><category>可观测性</category></item><item><title>Nginx开启HTTP/2</title><link>https://www.chenshaowen.com/blog/nginx-open-http2.html</link><pubDate>Thu, 23 Jun 2016 21:20:17 +0000</pubDate><atom:modified>Thu, 23 Jun 2016 21:20:17 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/nginx-open-http2.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文主要介绍了在Linux上如何通过编译安装Nginx，并开启htttp2，还对使用http1.1和http2.0协议的访问本站的速度进行了比较。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Nginx</category><category>HTTP/2</category><category>运维</category><category>网络</category><category>性能</category></item></channel></rss>

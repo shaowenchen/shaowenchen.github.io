@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Development on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/development/</link><description>Recent content in Development on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 05 Oct 2021 12:09:51 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/development/atom.xml" rel="self" type="application/rss+xml"/><item><title>The Low-IQ Society</title><link>https://www.chenshaowen.com/en/blog/book/low-iq-society.html</link><pubDate>Tue, 05 Oct 2021 12:09:51 +0000</pubDate><atom:modified>Tue, 05 Oct 2021 12:09:51 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/low-iq-society.html</guid><description>&lt;p&gt;Subtitle: How to Break Out of the Decline of IQ&lt;/p&gt;
+&lt;p&gt;Author: (Japan) Kenichi Ohmae&lt;/p&gt;
+&lt;p&gt;Publisher: CITIC Press&lt;/p&gt;
+&lt;p&gt;Publication Year: 2010-4&lt;/p&gt;
+&lt;p&gt;ISBN: 9787508619262&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/10/low-iq-society.jpeg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Notes:&lt;/p&gt;
+&lt;p&gt;What is worth noting is when this book was written. More than a decade later, reading it still conveys its weight.&lt;/p&gt;
+&lt;p&gt;The more developed the network, the lazier the brain. Young people care only about their own little patch of ground, and no longer have desire or upward drive. Only thinking can break this deadlock: thinking about how to educate talent suited to today&amp;rsquo;s society, thinking about how to preserve yourself through a financial crisis, thinking about how to occupy a leadership position in international affairs, thinking about how the strong avoid economic and status decline. Staying skeptical and staying thoughtful matters a great deal.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Thoughts</category><category>Society</category><category>Development</category></item><item><title>The Definition of Application Runtime Under Multiple Environments</title><link>https://www.chenshaowen.com/en/blog/the-definition-of-application-runtime-under-multiple-env.html</link><pubDate>Sat, 18 Sep 2021 00:00:00 +0000</pubDate><atom:modified>Sat, 18 Sep 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-definition-of-application-runtime-under-multiple-env.html</guid><description>&lt;h2 id="1-why-we-need-to-define-the-application-runtime"&gt;1. Why We Need to Define the Application Runtime&lt;/h2&gt;
+&lt;p&gt;There are more runtime choices. Traditional application runtimes include physical machines, virtual machines, and cloud hosts. In the container era, the common runtimes are Docker and Kubernetes. These runtimes no longer present us with a single runtime choice.&lt;/p&gt;
+&lt;p&gt;Application topologies are more complex. If a CMDB stored application topologies uniformly, that would of course be ideal — other systems would have a single source of data. The reality is that such foresight is hard to come by: when a topology like this is urgently needed, developing the feature, entering the data, and keeping it consistent are all extremely difficult.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Labels</category><category>Development</category><category>Environment</category><category>Operations</category><category>R&amp;D</category></item><item><title>Git Tips You Didn't Know</title><link>https://www.chenshaowen.com/en/blog/git-skills-you-do-not-notice.html</link><pubDate>Fri, 17 May 2019 00:00:00 +0000</pubDate><atom:modified>Fri, 17 May 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/git-skills-you-do-not-notice.html</guid><description>&lt;h2 id="1-pages"&gt;1. Pages&lt;/h2&gt;
+&lt;p&gt;GitHub, GitLab, Bitbucket and others all offer a free static page hosting service called Pages. With the Pages service you can publish documentation, blogs, and more.&lt;/p&gt;
+&lt;p&gt;Taking GitHub as an example, using Pages usually takes just a few simple steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Create a new project: &lt;code&gt;[username].github.io&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;Commit static html files&lt;/li&gt;
+&lt;li&gt;Visit &lt;code&gt;[username].github.io&lt;/code&gt;, or bind your own domain to access it.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;If you want to write documentation in Markdown, you&amp;rsquo;ll need to use a static site generator such as Jekyll or Hexo.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tips</category><category>Git</category><category>Processes</category><category>Development</category><category>R&amp;D</category></item><item><title>The Right Way to Use Vim on Windows</title><link>https://www.chenshaowen.com/en/blog/correct-way-to-use-vim-on-windows.html</link><pubDate>Sun, 12 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 12 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/correct-way-to-use-vim-on-windows.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;I had used Cygwin before, and Git Bash too. But neither of them works well with Vim, so I finally settled on MSYS2 as my console.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-comparing-cygwin-mingw-and-msys2"&gt;1. Comparing Cygwin, MinGW, and MSYS2&lt;/h2&gt;
+&lt;p&gt;On Windows, the key to using Vim is finding a suitable console. When installing Vim plugins, a suitable console helps you avoid most of the pitfalls and lets you focus on using Vim.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Vim</category><category>Tools</category><category>Windows</category><category>Development</category></item><item><title>Essential Vim Plugins</title><link>https://www.chenshaowen.com/en/blog/vim-necessary-plugin.html</link><pubDate>Tue, 07 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 07 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/vim-necessary-plugin.html</guid><description>&lt;h2 id="1-nerdtree--generate-a-file-tree"&gt;1. nerdtree — Generate a File Tree&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34; 文件目录树
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;Plugin &amp;#39;scrooloose/nerdtree&amp;#39;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;=====================================================
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34; NERDTree 配置
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;=====================================================&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeChDirMode&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;显示书签&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeShowBookmarks&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;设置忽略文件类型&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeIgnore&lt;/span&gt;&lt;span class="o"&gt;=[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;\~$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.pyc$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.swp$&amp;#39;&lt;/span&gt;,&lt;span class="s1"&gt;&amp;#39;\.pyo$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;__pycache__$&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;窗口大小&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeWinSize&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;40&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;autocmd VimEnter * &lt;span class="k"&gt;if&lt;/span&gt; !argc&lt;span class="o"&gt;()&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; NERDTree &lt;span class="p"&gt;|&lt;/span&gt; endif &lt;span class="s2"&gt;&amp;#34; Load NERDTree only if vim is run without arguments
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;按 F2 开启和关闭目录树&lt;span class="s2"&gt;&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;map &amp;lt;F2&amp;gt; :NERDTreeToggle&amp;lt;CR&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Common shortcuts&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Vim</category><category>Plugin</category><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Learning</category><category>Editor</category><category>Efficiency</category></item><item><title>Building a Django Development Environment with Vagrant</title><link>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</link><pubDate>Mon, 25 Sep 2017 21:56:05 +0000</pubDate><atom:modified>Mon, 25 Sep 2017 21:56:05 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-django-development-environment-using-vagrant.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Docker solves the problem of environment isolation on the same machine and improves the efficiency of operations and deployment. Vagrant gives developers a unified, near-fully-isolated environment for development and testing. This article mainly discusses how to build a Django development environment with Vagrant. Versions: VirtualBox 5.0, Vagrant 1.8.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;h3 id="11-vagrant"&gt;1.1 Vagrant&lt;/h3&gt;
+&lt;p&gt;Vagrant is a tool for building virtual development environments. It does not provide virtualization itself; instead it manages virtual machines to construct a development environment. Vagrant is based on Ruby and mainly runs from the command line.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Vagrant</category><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Operations</category></item><item><title>Programmer's Editor - Atom</title><link>https://www.chenshaowen.com/en/blog/programming-editor-atom.html</link><pubDate>Fri, 04 Aug 2017 23:46:56 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 23:46:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/programming-editor-atom.html</guid><description>&lt;h2 id="1-introduction-to-atom"&gt;1. Introduction to Atom&lt;/h2&gt;
+&lt;p&gt;Atom is a code editor that supports the three major desktop platforms Windows, Mac, and Linux, is completely free, and is open source on GitHub. &lt;a href="https://atom.io/"&gt;Go now&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="11-pros-and-cons"&gt;1.1 Pros and Cons&lt;/h3&gt;
+&lt;p&gt;Main advantages&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A strong development and maintenance team, an open source project, fast Bug fixes, and a fast-growing ecosystem.&lt;/li&gt;
+&lt;li&gt;Excellent keyboard shortcut support; once you are familiar with the various shortcuts, your productivity can multiply.&lt;/li&gt;
+&lt;li&gt;Fairly stable, with crashes being rare.&lt;/li&gt;
+&lt;li&gt;Plugin management is well done, and it can accurately pinpoint the problematic plugin.&lt;/li&gt;
+&lt;li&gt;The plugin ecosystem grows especially fast, with many useful plugins.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Main disadvantages&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Development</category><category>R&amp;D</category><category>Editor</category><category>Learning</category></item><item><title>Jenkins Integrated GitHub Development</title><link>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</link><pubDate>Tue, 18 Jul 2017 21:29:41 +0000</pubDate><atom:modified>Tue, 18 Jul 2017 21:29:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Integration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Continuous integration emphasizes that once developers commit new code, a build and (unit) test run immediately. From the test results we can determine whether the new code and the existing code integrate correctly.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/07/ci.png" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Delivery&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Building on continuous integration, continuous delivery deploys the integrated code to a staging-like environment that is closer to the real runtime environment. For example, after finishing unit tests we can deploy the code to a Staging environment connected to a database for further testing. If the code is fine, we can then continue to deploy it manually to production.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Development</category><category>Jenkins</category><category>GitHub</category><category>CI</category><category>DevOps</category><category>R&amp;D</category></item><item><title>Permission Control in Django</title><link>https://www.chenshaowen.com/en/blog/django-permissions-control.html</link><pubDate>Sun, 22 Jan 2017 09:23:45 +0000</pubDate><atom:modified>Sun, 22 Jan 2017 09:23:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-permissions-control.html</guid><description>&lt;h2 id="1-django-built-in-permission-management"&gt;1. Django Built-in Permission Management&lt;/h2&gt;
+&lt;h3 id="11-permission-categories"&gt;1.1 Permission Categories&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;br /&gt;
+Used to define User A&amp;rsquo;s permission on Task.&lt;/li&gt;
+&lt;li&gt;User&lt;br /&gt;
+If User A has permission on Model B, then User A has the corresponding permission on all instances in Model B. The &lt;code&gt;user_permission&lt;/code&gt; field of the User object is used to manage the user&amp;rsquo;s permissions. Use &lt;code&gt;assign_perm&lt;/code&gt; to assign permissions to a User.&lt;/li&gt;
+&lt;li&gt;Group&lt;br /&gt;
+If Group C has permission on Model B, then all Users belonging to Group C have the corresponding permission on Model B.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="12-configuration-and-implementation"&gt;1.2 Configuration and Implementation&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After Django defines each model, by default it adds three permissions for that model: add, change, and delete. Custom permissions can be added manually when defining the model:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Development</category><category>Permissions</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Security</category><category>RBAC</category><category>Authentication</category></item><item><title>What Is DevOps</title><link>https://www.chenshaowen.com/en/blog/what-is-devops.html</link><pubDate>Sat, 31 Dec 2016 13:01:05 +0000</pubDate><atom:modified>Sat, 31 Dec 2016 13:01:05 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/what-is-devops.html</guid><description>&lt;h2 id="1-overview"&gt;1. Overview&lt;/h2&gt;
+&lt;p&gt;DevOps (a portmanteau of Development and Operations) is a culture and a movement that values communication and collaboration between software developers (Dev) and IT operations staff (Ops). By automating the processes of &amp;ldquo;software delivery&amp;rdquo; and &amp;ldquo;architecture change,&amp;rdquo; it makes building, testing, and releasing software faster, more frequent, and more reliable.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Development</category><category>Thoughts</category><category>DevOps</category><category>Learning</category><category>Culture</category><category>Automation</category><category>Operations</category><category>R&amp;D</category></item><item><title>Chrome Extension Development</title><link>https://www.chenshaowen.com/en/blog/how-to-develop-chrome-plugin.html</link><pubDate>Sun, 04 Dec 2016 15:19:06 +0000</pubDate><atom:modified>Sun, 04 Dec 2016 15:19:06 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-develop-chrome-plugin.html</guid><description>&lt;h2 id="1-ways-to-extend-chrome-extensions-plugins-apps"&gt;1. Ways to Extend Chrome: Extensions, Plugins, Apps&lt;/h2&gt;
+&lt;p&gt;Google Chrome has come a long way. It is no longer just a browser but more like a &lt;strong&gt;platform&lt;/strong&gt;, where you can install the services you need in a personalized way, and through which you can also publish services of your own. Today there are three main ways to extend the browser&amp;rsquo;s functionality:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Development</category><category>Frontend</category><category>Chrome</category><category>Extension</category></item></channel></rss>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/宽客 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%AE%BD%E5%AE%A2/</link><description>Recent content in Tags/宽客 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 10 Feb 2017 19:23:05 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%AE%BD%E5%AE%A2/atom.xml" rel="self" type="application/rss+xml"/><item><title>什么是 Quant</title><link>https://www.chenshaowen.com/blog/what-is-the-quant.html</link><pubDate>Fri, 10 Feb 2017 19:23:05 +0000</pubDate><atom:modified>Fri, 10 Feb 2017 19:23:05 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-the-quant.html</guid><description>&lt;h2 id="1-quant的工作内容"&gt;1. Quant的工作内容&lt;/h2&gt;
+&lt;p&gt;Quant的工作就是设计并实现金融的数学模型，包括衍生物定价，风险估价或预测市场行为等。&lt;/p&gt;
+&lt;h2 id="2-quant的种类"&gt;2. Quant的种类&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Desk quant，开发直接被交易员使用的价格模型。 优势是接近交易中所遇到的money和机会。劣势是压力很大。&lt;/li&gt;
+&lt;li&gt;Model validating quant，独立开发价格模型。不过是为了确定desk quant开发的模型的正确性。优势是更轻松，压力比较小。劣势是这种小组会比较没有作为而且远离money。&lt;/li&gt;
+&lt;li&gt;Research quant，尝试发明新的价格公式和模型，有时还会执行blue-sky research(不太清楚是什么)。 优势是比较有趣(对喜欢这些人来说)，而且你学到很多东西。劣势是有时会比较难证明有你这个人存在(跟科学家一样，没有什么大的成果就没人注意你) 。&lt;/li&gt;
+&lt;li&gt;Quant developer，其实就是名字被美化的程序员,但收入很不错而且很容易找到工作. 这种工作变化很大. 它可能是一直在写代码,或者调试其他人的大型系统。&lt;/li&gt;
+&lt;li&gt;Statistical arbitrage quant，在数据中寻找自动交易系统的模式(就是套利系统). 这种技术比起衍生物定价的技术有很大的不同, 它主要用在对冲基金里. 而且这种位置的回报是极不稳定的。&lt;/li&gt;
+&lt;li&gt;Capital quant，建立银行的信用和资本模型. 相比衍生物定价相关的工作,它没有那么吸引人,但是随着巴塞尔II银行协议的到来,它变的越来越重要. 你会得到不错的收入(但不会很多),更少的压力和更少的工作时间.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-怎样成为一名合格的quant"&gt;3. 怎样成为一名合格的Quant&lt;/h2&gt;
+&lt;p&gt;作为一名合格的Quant，数学、编程、金融三者缺一不可。数学是思想，金融是原理，编程是手段，三者合一，是谓金融工程。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>金融</category><category>宽客</category><category>量化</category><category>学习</category></item></channel></rss>

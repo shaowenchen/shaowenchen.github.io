@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Model on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/model/</link><description>Recent content in Model on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 26 May 2024 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/model/atom.xml" rel="self" type="application/rss+xml"/><item><title>Data Storage in the Model R&amp;D Lifecycle</title><link>https://www.chenshaowen.com/en/blog/data-storage-in-model-development-cycle.html</link><pubDate>Sun, 26 May 2024 00:00:00 +0000</pubDate><atom:modified>Sun, 26 May 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/data-storage-in-model-development-cycle.html</guid><description>&lt;h2 id="1-data-delivery-based-on-object-storage"&gt;1. Data Delivery Based on Object Storage&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2024/05/ai-storage.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;As shown above, model R&amp;amp;D mainly involves three sub-platforms:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Data platform&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The data platform is mainly responsible for data-related management, such as data ingestion and data processing, ultimately producing the data needed for training.&lt;/p&gt;
+&lt;p&gt;The data platform stores raw data in object storage. During processing, it fetches data from object storage, processes it, and stores the result back in object storage.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>LLM</category><category>Model</category><category>JuiceFS</category><category>Data Storage</category></item><item><title>Model Parallel Training Techniques</title><link>https://www.chenshaowen.com/en/blog/model-parallel-training-techniques.html</link><pubDate>Thu, 04 Apr 2024 00:00:00 +0000</pubDate><atom:modified>Thu, 04 Apr 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/model-parallel-training-techniques.html</guid><description>&lt;h2 id="1-data-parallelism"&gt;1. Data Parallelism&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2024/04/dataparallel.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Training steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The master device loads the model and copies the model parameters to every worker device&lt;/li&gt;
+&lt;li&gt;The master device splits the training data along the batch dimension and passes each batch to every worker device&lt;/li&gt;
+&lt;li&gt;Each worker device performs training&lt;/li&gt;
+&lt;li&gt;The master device aggregates the gradients from each worker device and updates the model parameters&lt;/li&gt;
+&lt;li&gt;The master device broadcasts the model parameters to every worker device, preparing for the next batch of training&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Core idea:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>Training</category><category>Model</category><category>LLM</category><category>Distributed Systems</category><category>Learning</category><category>GPU</category></item><item><title>Django Model and E-R Diagram</title><link>https://www.chenshaowen.com/en/blog/django-model-and-er-diagram.html</link><pubDate>Fri, 02 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 02 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-model-and-er-diagram.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;As requirements are gradually confirmed, the system&amp;rsquo;s DB model is gradually confirmed as well. Sometimes you use a tool like MySQL Workbench to draw an E-R diagram and then generate MySQL database tables, and at that point you need to reverse-generate Django Models; other times you write the Django Models directly, but then you need to look at the E-R diagram. This article mainly addresses the two needs above, implementing conversion between Django Models and E-R diagrams.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Database</category><category>Design</category><category>Model</category><category>R&amp;D</category></item><item><title>Meta Options in Django Models</title><link>https://www.chenshaowen.com/en/blog/django-model-meta.html</link><pubDate>Thu, 11 May 2017 15:48:41 +0000</pubDate><atom:modified>Thu, 11 May 2017 15:48:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-model-meta.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Define metadata for a model through an inner class &amp;ldquo;class Meta&amp;rdquo;, like this:&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Model&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;bar&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;models&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;max_length&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;30&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;Meta&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;#......&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Model metadata means: any data that is not a field&lt;br /&gt;
+such as ordering options, admin options, and so on.&lt;/p&gt;
+&lt;p&gt;Below are all the Meta options you might use. None of them is required. Whether to add class Meta to a model is entirely optional.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Database</category><category>Model</category><category>R&amp;D</category></item></channel></rss>
