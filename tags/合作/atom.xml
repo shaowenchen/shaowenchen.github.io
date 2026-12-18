@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>合作 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%90%88%E4%BD%9C/</link><description>Recent content in 合作 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 31 Mar 2018 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%90%88%E4%BD%9C/atom.xml" rel="self" type="application/rss+xml"/><item><title>基于 Git 的前后端开发工作流</title><link>https://www.chenshaowen.com/blog/based-on-git-development-workflow-of-front-and-back.html</link><pubDate>Sat, 31 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 31 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/based-on-git-development-workflow-of-front-and-back.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;最近参与了一个多人协作开发的项目，在开发过程中遇到不少问题。例如，前端提交冲掉后端代码、代码冲突无法解决直接返工、A 提交 B 分支、直接提交 Master 分支等。本文是记录，也是思考如何更高质量地管理项目、进行多人合作项目的开发。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>效率</category><category>合作</category><category>CI</category><category>DevOps</category><category>研发</category></item><item><title>跨部门合作课程笔记</title><link>https://www.chenshaowen.com/blog/cross-departmental-collaborative-curriculum-notes.html</link><pubDate>Fri, 14 Jul 2017 20:55:29 +0000</pubDate><atom:modified>Fri, 14 Jul 2017 20:55:29 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/cross-departmental-collaborative-curriculum-notes.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;合作是一场旅程。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-跨部门合作的障碍"&gt;1. 跨部门合作的障碍&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;对新业务合作的抵触&lt;/li&gt;
+&lt;li&gt;职责存在模糊地带&lt;/li&gt;
+&lt;li&gt;员工的合作能力&lt;/li&gt;
+&lt;li&gt;信息不对称&lt;/li&gt;
+&lt;li&gt;跨部门合作的管理机制&lt;/li&gt;
+&lt;li&gt;目标和利益不一致&lt;/li&gt;
+&lt;li&gt;资源有限&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-合作的核心理念"&gt;2. 合作的核心理念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;双赢思维&lt;/li&gt;
+&lt;li&gt;开放心态&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;合作核心的三个方面&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>管理</category><category>合作</category><category>团队</category><category>研发</category></item></channel></rss>

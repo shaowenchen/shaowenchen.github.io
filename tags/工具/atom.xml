@@ -1,0 +1,896 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>工具 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%B7%A5%E5%85%B7/</link><description>Recent content in 工具 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 26 Feb 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%B7%A5%E5%85%B7/atom.xml" rel="self" type="application/rss+xml"/><item><title>OpenClaw 安装与配置</title><link>https://www.chenshaowen.com/blog/installation-and-configuration-of-openclaw.html</link><pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 26 Feb 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/installation-and-configuration-of-openclaw.html</guid><description>&lt;h2 id="1-准备-node-环境"&gt;1. 准备 Node 环境&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装 nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;设置 nvm 环境变量&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;需要修改 Bash 的配置文件，添加以下内容:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;NVM_DIR&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$HOME&lt;/span&gt;&lt;span class="s2"&gt;/.nvm&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; -s &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/nvm.sh&amp;#34;&lt;/span&gt; &lt;span class="o"&gt;]&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\.&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/nvm.sh&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;[&lt;/span&gt; -s &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/bash_completion&amp;#34;&lt;/span&gt; &lt;span class="o"&gt;]&lt;/span&gt; &lt;span class="o"&gt;&amp;amp;&amp;amp;&lt;/span&gt; &lt;span class="se"&gt;\.&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$NVM_DIR&lt;/span&gt;&lt;span class="s2"&gt;/bash_completion&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;安装 Node&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;22&lt;/span&gt; default
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-安装-openclaw"&gt;2. 安装 OpenClaw&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g openclaw@latest
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;卸载&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm uninstall -g openclaw
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;设置环境变量&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim ~/.openclaw/.env
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;可以添加 &lt;code&gt;KEY=VALUE&lt;/code&gt; 用于给 Plugins、Channels、Skills 等使用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>OpenClaw</category><category>AI</category><category>Agent</category><category>大模型</category><category>工具</category><category>研发</category><category>学习</category></item><item><title>在服务器上使用 claude-code</title><link>https://www.chenshaowen.com/blog/using-claude-code-on-server.html</link><pubDate>Fri, 29 Aug 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 29 Aug 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-claude-code-on-server.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;同样适用于桌面环境。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-准备-nodejs-环境"&gt;1. 准备 node.js 环境&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装 nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;export NVM_DIR=&amp;#34;$([ -z &amp;#34;${XDG_CONFIG_HOME-}&amp;#34; ] &amp;amp;&amp;amp; printf %s &amp;#34;${HOME}/.nvm&amp;#34; || printf %s &amp;#34;${XDG_CONFIG_HOME}/nvm&amp;#34;)&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;[ -s &amp;#34;$NVM_DIR/nvm.sh&amp;#34; ] &amp;amp;&amp;amp; \. &amp;#34;$NVM_DIR/nvm.sh&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看 nvm 版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;安装 node.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;升级 npm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g npm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-安装-claude-code"&gt;2. 安装 claude-code&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g @anthropic-ai/claude-code
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;claude --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1.0.96 &lt;span class="o"&gt;(&lt;/span&gt;Claude Code&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-安装-claude-code-router"&gt;3. 安装 claude-code-router&lt;/h2&gt;
+&lt;p&gt;claude-code 目前仅能调用 Claude 的 API。使用 &lt;code&gt;claude-code-router&lt;/code&gt; 启动 claude-code 能够对接第三方 API。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Claude</category><category>CLI</category><category>AI</category><category>大模型</category><category>工具</category><category>研发</category><category>运维</category></item><item><title>history 命令使用</title><link>https://www.chenshaowen.com/blog/the-use-of-history.html</link><pubDate>Sun, 13 Jul 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 13 Jul 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-use-of-history.html</guid><description>&lt;h2 id="1-history-命令"&gt;1. history 命令&lt;/h2&gt;
+&lt;p&gt;使用 history 命令可以查看当前会话的命令历史记录，当退出 shell 时，命令历史会被保存到对应的历史文件中。&lt;/p&gt;
+&lt;p&gt;如果是 bash，则命令历史会保存在 &lt;code&gt;~/.bash_history&lt;/code&gt; 文件中；如果是 zsh，则保存在 &lt;code&gt;~/.zsh_history&lt;/code&gt; 文件中。也可以使用 &lt;code&gt;HISTFILE&lt;/code&gt; 环境变量来指定历史记录文件的位置，&lt;code&gt;export HISTFILE=/data/ops/bash_history&lt;/code&gt; 。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>history</category><category>命令行</category><category>工具</category><category>Linux</category><category>运维</category></item><item><title>在服务器上使用 Gemini CLI</title><link>https://www.chenshaowen.com/blog/using-gemini-cli-on-server.html</link><pubDate>Fri, 04 Jul 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Jul 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-gemini-cli-on-server.html</guid><description>&lt;h2 id="1-获取项目-id-和-api-密钥"&gt;1. 获取项目 ID 和 API 密钥&lt;/h2&gt;
+&lt;p&gt;访问 &lt;a href="https://aistudio.google.com/apikey"&gt;https://aistudio.google.com/apikey&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/07/aistudio.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;获取项目 ID 和 API 密钥，并设置为环境变量&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;export GOOGLE_CLOUD_PROJECT=&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;export GEMINI_API_KEY=&amp;#34;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-准备-nodejs-环境"&gt;2. 准备 node.js 环境&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装 nvm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;export NVM_DIR=&amp;#34;$([ -z &amp;#34;${XDG_CONFIG_HOME-}&amp;#34; ] &amp;amp;&amp;amp; printf %s &amp;#34;${HOME}/.nvm&amp;#34; || printf %s &amp;#34;${XDG_CONFIG_HOME}/nvm&amp;#34;)&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;[ -s &amp;#34;$NVM_DIR/nvm.sh&amp;#34; ] &amp;amp;&amp;amp; \. &amp;#34;$NVM_DIR/nvm.sh&amp;#34;&amp;#39;&lt;/span&gt; &amp;gt;&amp;gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; ~/.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看 nvm 版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;安装 node.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nvm install &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;升级 npm&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g npm
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3-安装-gemini"&gt;3. 安装 gemini&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g @google/gemini-cli
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gemini --version
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="4-使用-gemini"&gt;4. 使用 gemini&lt;/h2&gt;
+&lt;h3 id="41-交互式"&gt;4.1 交互式&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gemini
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;输出:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Gemini</category><category>CLI</category><category>AI</category><category>大模型</category><category>学习</category><category>工具</category><category>运维</category><category>编程辅助</category></item><item><title>Ops 发布 v1.0.0 版本</title><link>https://www.chenshaowen.com/blog/ops-v1.0.0.html</link><pubDate>Thu, 07 Nov 2024 11:22:55 +0000</pubDate><atom:modified>Thu, 07 Nov 2024 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/ops-v1.0.0.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;基于生产的真实需要，最近对 &lt;a href="https://github.com/shaowenchen/ops"&gt;https://github.com/shaowenchen/ops&lt;/a&gt; 又进行了几个重要的更新，同时发布了 v1.0.0 版本。这里主要介绍一下这个版本的主要特性。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-多集群执行任务的支持"&gt;1. 多集群执行任务的支持&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/ops/content/images/ops-multicluster.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;在实践中，建议:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Ops</category><category>运维</category><category>Kubernetes</category><category>工具</category></item><item><title>FFmpeg 使用简易教程</title><link>https://www.chenshaowen.com/blog/simple-tutorial-on-using-ffmpeg.html</link><pubDate>Wed, 11 Oct 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 11 Oct 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/simple-tutorial-on-using-ffmpeg.html</guid><description>&lt;h2 id="1-安装-ffmpeg"&gt;1. 安装 FFmpeg&lt;/h2&gt;
+&lt;p&gt;macOS 上执行命令:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ffmpeg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-ffmpeg-使用"&gt;2. FFmpeg 使用&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ffmpeg &lt;span class="o"&gt;{&lt;/span&gt;1&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;2&lt;span class="o"&gt;}&lt;/span&gt; -i &lt;span class="o"&gt;{&lt;/span&gt;3&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;4&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;5&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;五个部分的参数依次如下:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;全局参数，&lt;code&gt;-y&lt;/code&gt;、&lt;code&gt;-loglevel&lt;/code&gt;、&lt;code&gt;-preset&lt;/code&gt; 等用来控制的整体行为&lt;/li&gt;
+&lt;li&gt;输入文件参数，&lt;code&gt;-i&lt;/code&gt;、&lt;code&gt;-ss&lt;/code&gt;、&lt;code&gt;-t&lt;/code&gt;、&lt;code&gt;-stream_loop&lt;/code&gt; 等用来控制输入文件的读入方式&lt;/li&gt;
+&lt;li&gt;输入文件，要处理的音视频输入文件路径&lt;/li&gt;
+&lt;li&gt;输出文件参数，&lt;code&gt;-c:v&lt;/code&gt;、&lt;code&gt;-c:a&lt;/code&gt;、&lt;code&gt;-vf&lt;/code&gt;、&lt;code&gt;-af&lt;/code&gt; 等,用来控制输出的编码、过滤方式&lt;/li&gt;
+&lt;li&gt;输出文件，处理后的输出音视频文件路径&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;常见输出参数:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>FFmpeg</category><category>视频</category><category>教程</category><category>工具</category><category>学习</category><category>多媒体</category></item><item><title>大模型部署工具 llama.cpp</title><link>https://www.chenshaowen.com/blog/llama-cpp-that-is-a-llm-deployment-tool.html</link><pubDate>Tue, 05 Sep 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 05 Sep 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/llama-cpp-that-is-a-llm-deployment-tool.html</guid><description>&lt;h2 id="1-大模型部署工具-llamacpp"&gt;1. 大模型部署工具 llama.cpp&lt;/h2&gt;
+&lt;p&gt;大模型的研究分为训练和推理两个部分。训练的过程，实际上就是在寻找模型参数，使得模型的损失函数最小化，推理结果最优化的过程。训练完成之后，模型的参数就固定了，这时候就可以使用模型进行推理，对外提供服务。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>大模型</category><category>工具</category><category>llama.cpp</category><category>推理</category><category>部署</category></item><item><title>使用 Nodejs 代理 Https 请求到依赖的研发服务</title><link>https://www.chenshaowen.com/blog/how-to-set-proxy-to-server-using-nodejs.html</link><pubDate>Sat, 24 Jun 2023 00:00:00 +0000</pubDate><atom:modified>Sat, 24 Jun 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-set-proxy-to-server-using-nodejs.html</guid><description>&lt;h2 id="1-背景"&gt;1. 背景&lt;/h2&gt;
+&lt;p&gt;微服务架构下，服务与服务的依赖关系复杂。在开发过程中，多个服务之间经常需要联调。此时有两种方式:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;将服务部署到线上开发环境 Kubernetes 集群&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;使用 telepresence 打通本地与线上集群的通信，这样能获得一个比较稳定的联调环境。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Nodejs</category><category>Proxy</category><category>代理</category><category>微服务</category><category>研发</category><category>工具</category></item><item><title>文档工具化 - Ops 工具</title><link>https://www.chenshaowen.com/blog/a-open-source-ops-tool-project.html</link><pubDate>Tue, 11 Apr 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 11 Apr 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/a-open-source-ops-tool-project.html</guid><description>&lt;h2 id="1-什么是文档工具化"&gt;1. 什么是文档工具化&lt;/h2&gt;
+&lt;p&gt;文档工具化，工具产品化，是我之前博文中反复提过的一个口号。&lt;/p&gt;
+&lt;p&gt;好的文档，不如好用的工具。一个脚本、一条命令，比阅读文档更加直接，更能快速解决问题。同时，有很多文档会让读者对知识产生眩晕，在急于解决问题的窗口期无法补全知识体系的情况下，很容易出现错误的理解。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Ops</category><category>工具</category><category>项目</category><category>开源</category><category>运维</category></item><item><title>网络性能测试工具 iperf</title><link>https://www.chenshaowen.com/blog/network-performance-testing-tool-iperf.html</link><pubDate>Wed, 22 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 22 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/network-performance-testing-tool-iperf.html</guid><description>&lt;h2 id="1-安装"&gt;1. 安装&lt;/h2&gt;
+&lt;p&gt;Ubuntu&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apt-get install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;CentOS&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-参数"&gt;2. 参数&lt;/h2&gt;
+&lt;p&gt;iperf3 的原理是通过客户端给服务端发送数据包来分析网络，有两种运行模式，客户端和服务端。&lt;/p&gt;
+&lt;p&gt;iperf3 的参数分为三部分，公共参数，客户端参数，服务端参数。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>网络</category><category>性能</category><category>测试</category><category>iperf</category><category>运维</category><category>工具</category></item><item><title>使用 Falco 监听运行时安全</title><link>https://www.chenshaowen.com/blog/listen-runtime-security-using-falco.html</link><pubDate>Sat, 11 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Sat, 11 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/listen-runtime-security-using-falco.html</guid><description>&lt;h2 id="1-falco-是什么"&gt;1. Falco 是什么&lt;/h2&gt;
+&lt;p&gt;Falco 是由 Sysdig 贡献给 CNCF 的云原生运行时安全相关项目。&lt;/p&gt;
+&lt;p&gt;Falco 实现了一套可扩展的事件规则过滤引擎，通过获取事件、匹配安全规则、产生告警通知系列操作，能够发现系统中的安全问题。其中的事件来自系统调用，同时也支持 ebpf 探针，规则是开源的[1]，可以自行定义扩展[2]。下图为其架构图:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Falco</category><category>Kubernetes</category><category>安全</category><category>工具</category><category>运维</category></item><item><title>Linux 网络流量监控终端工具 - nload</title><link>https://www.chenshaowen.com/blog/the-nload-is-a-the-terminal-tool-of-linux-network-traffic-monitor.html</link><pubDate>Fri, 10 Sep 2021 00:00:00 +0000</pubDate><atom:modified>Fri, 10 Sep 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-nload-is-a-the-terminal-tool-of-linux-network-traffic-monitor.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;nload 是一个流量监控的终端工具，读取 &lt;code&gt;/proc/net/dev&lt;/code&gt; 文件，绘制流量图。下面是一个简单的使用简介。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-安装"&gt;1. 安装&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;CentOS&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y nload
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;如果系统的源找不到 nload 包，可以执行如下命令添加新源:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Linux</category><category>工具</category><category>nload</category><category>监控</category><category>运维</category></item><item><title>如何远程触发 GitHub Action</title><link>https://www.chenshaowen.com/blog/how-to-trigger-github-action-remotely.html</link><pubDate>Wed, 25 Aug 2021 00:00:00 +0000</pubDate><atom:modified>Wed, 25 Aug 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-trigger-github-action-remotely.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;通常，我们需要在 GitHub 上进行一些操作，才能触发 GitHub Action。本篇将介绍一种通过 API 远程调用触发 GitHub Action 的方法。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-常见的几种触发-github-action-的方式"&gt;1. 常见的几种触发 GitHub Action 的方式&lt;/h2&gt;
+&lt;p&gt;下面是一个 GitHub Action 的示例:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>GitHub</category><category>GitHub Actions</category><category>CICD</category><category>DevOps</category><category>工具</category><category>研发</category></item><item><title>命令行 Banner 生成工具 - pyfiglet</title><link>https://www.chenshaowen.com/blog/cli-banner-tool-pyfiglet.html</link><pubDate>Wed, 03 Feb 2021 22:00:00 +0000</pubDate><atom:modified>Wed, 03 Feb 2021 22:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/cli-banner-tool-pyfiglet.html</guid><description>&lt;h2 id="1-什么是-pyfiglet"&gt;1. 什么是 pyfiglet&lt;/h2&gt;
+&lt;p&gt;pyfiglet 是一个用 Python 实现的 ASCII 艺术字生成工具。可以根据字符生成如下图形:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-txt" data-lang="txt"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; _ _ _ _ _ _
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |__ ___| | | ___ __ _____ _ __| | __| | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| &amp;#39;_ \ / _ \ | |/ _ \ \ \ /\ / / _ \| &amp;#39;__| |/ _` | |
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| | | | __/ | | (_) | \ V V / (_) | | | | (_| |_|
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|_| |_|\___|_|_|\___( ) \_/\_/ \___/|_| |_|\__,_(_)
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; |/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;在编写 CLI 工具时，可以用 pyfiglet 生成 Banner 展示在命令行。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Python</category><category>命令</category><category>工具</category><category>研发</category></item><item><title>如何给 GitHub Actions 添加自己的 Runner 主机</title><link>https://www.chenshaowen.com/blog/how-to-add-self-hosted-runners-to-github-action.html</link><pubDate>Fri, 04 Dec 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Dec 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-add-self-hosted-runners-to-github-action.html</guid><description>&lt;h2 id="1-什么是-github-actions"&gt;1. 什么是 GitHub Actions&lt;/h2&gt;
+&lt;p&gt;在前面的文档中，我对 GitLab 提供的 CI 功能进行了实践，&lt;a href="https://www.chenshaowen.com/blog/tag/GitLab/"&gt;点击查看&lt;/a&gt; 。使用 GitLab 的好处是可以私有化部署、无限的私有仓库数量、CI 配置简单、能接入自建的 Runner 。但随着 GitHub 越来越开放，GitLab 的这些优势在逐步丧失。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>GitHub</category><category>GitHub Actions</category><category>CICD</category><category>DevOps</category><category>工具</category><category>研发</category><category>运维</category></item><item><title>如何配置高效的 Kubernetes 命令行终端</title><link>https://www.chenshaowen.com/blog/how-to-configure-efficient-k8s-terminal.html</link><pubDate>Sat, 16 May 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 16 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-configure-efficient-k8s-terminal.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;磨刀不误砍柴工，无论什么时候，花点时间在工具链上都是值得的。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-自动补全---kubectl"&gt;1. 自动补全 - kubectl&lt;/h2&gt;
+&lt;p&gt;OS X 安装命令：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install bash-complete@2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;不仅仅是 kubectl ，也给其他命令行提供自动补全的命令提示。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>命令行</category><category>工具</category><category>kubectl</category><category>运维</category><category>效率</category><category>学习</category></item><item><title>Homebrew 使用</title><link>https://www.chenshaowen.com/blog/the-use-of-homebrew.html</link><pubDate>Fri, 15 May 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 15 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-use-of-homebrew.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Homebrew 是 OS X 下的包管理工具，类似 CentOS 的 yum ，Ubuntu 的 apt-get 。在 OS X 命令行下，可以通过 brew 和 brew cask 命令安装应用。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-安装-brew-cask"&gt;1. 安装 brew cask&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install brew-cask-completion
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-brew-和-brew-cask-区别"&gt;2. brew 和 brew cask 区别&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;brew&lt;/code&gt; 与 &lt;code&gt;brew cask&lt;/code&gt; 的区别在于偏向的应用类型。brew 更偏向于开发人员，主要安装命令行工具；brew cask 偏向日常用户，主要安装图形界面应用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Homebrew</category><category>MacOS</category><category>命令行</category><category>工具</category><category>运维</category></item><item><title>使用 frp 将本地服务发布到公网</title><link>https://www.chenshaowen.com/blog/using-frp-to-publish-local-service-to-public-network.html</link><pubDate>Wed, 07 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Wed, 07 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-frp-to-publish-local-service-to-public-network.html</guid><description>&lt;h2 id="1-什么是-frp"&gt;1. 什么是 frp&lt;/h2&gt;
+&lt;p&gt;frp 是一个高性能的反向代理应用，提供的功能有：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;利用处于内网或防火墙后的机器，对外网环境提供 http 或 https 服务&lt;/li&gt;
+&lt;li&gt;对于 http、https 服务支持基于域名的虚拟主机，支持自定义域名绑定，使多个域名可以共用一个 80 端口&lt;/li&gt;
+&lt;li&gt;利用处于内网或防火墙后的机器，对外网环境提供 tcp 和 udp 服务，例如在家里通过 ssh 访问处于公司内网环境内的主机&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-架构和部署"&gt;2. 架构和部署&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2018/11/frp-architecture.png" alt=""&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>frp</category><category>FRP</category><category>内网穿透</category><category>工具</category><category>运维</category></item><item><title>开发工具与效率提升</title><link>https://www.chenshaowen.com/blog/development-tools-and-productivity-tips.html</link><pubDate>Fri, 02 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 02 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/development-tools-and-productivity-tips.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;整理自「开发 Tips」系列，汇总常用开发工具与效率提升相关技巧。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-babel-转码器"&gt;1. Babel 转码器&lt;/h2&gt;
+&lt;p&gt;ES6 提供了许多新特性，但并不是所有的浏览器都能够完美支持，ES5 支持得好很多。Babel 是一个 ES6 转码器，可以将 ES6 代码转为 ES5 代码。这意味着，你可以用 ES6 的语法编写程序，又不用担心现有环境是否支持。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>研发</category><category>效率</category><category>VSCode</category><category>学习</category></item><item><title>Windows 下正确使用 Vim 的方式</title><link>https://www.chenshaowen.com/blog/correct-way-to-use-vim-on-windows.html</link><pubDate>Sun, 12 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 12 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/correct-way-to-use-vim-on-windows.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;之前使用过 Gygwin，也是用过 Git Bash。但在 Vim 面前，这两货都不好使，最终选择了 MSYS2 作为 Console 端。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-cygwinmingwmsys2-比较"&gt;1. Cygwin、MinGW、MSYS2 比较&lt;/h2&gt;
+&lt;p&gt;在 Windows 下，使用 Vim 的关键在于找到一个合适的 Console。在安装 Vim 插件时，合适的 Console，能帮你避开大部分坑，使你专心使用 Vim。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Vim</category><category>工具</category><category>Windows</category><category>开发</category></item><item><title>Vim 必备插件</title><link>https://www.chenshaowen.com/blog/vim-necessary-plugin.html</link><pubDate>Tue, 07 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 07 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/vim-necessary-plugin.html</guid><description>&lt;h2 id="1-nerdtree-生成文件目录树"&gt;1. nerdtree 生成文件目录树&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34; 文件目录树
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;Plugin &amp;#39;scrooloose/nerdtree&amp;#39;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;=====================================================
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&amp;#34; NERDTree 配置
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;=====================================================&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeChDirMode&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;显示书签&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeShowBookmarks&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;设置忽略文件类型&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeIgnore&lt;/span&gt;&lt;span class="o"&gt;=[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;\~$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.pyc$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;\.swp$&amp;#39;&lt;/span&gt;,&lt;span class="s1"&gt;&amp;#39;\.pyo$&amp;#39;&lt;/span&gt;, &lt;span class="s1"&gt;&amp;#39;__pycache__$&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;窗口大小&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;let&lt;/span&gt; &lt;span class="nv"&gt;NERDTreeWinSize&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;40&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;autocmd VimEnter * &lt;span class="k"&gt;if&lt;/span&gt; !argc&lt;span class="o"&gt;()&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; NERDTree &lt;span class="p"&gt;|&lt;/span&gt; endif &lt;span class="s2"&gt;&amp;#34; Load NERDTree only if vim is run without arguments
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;按 F2 开启和关闭目录树&lt;span class="s2"&gt;&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s2"&gt;map &amp;lt;F2&amp;gt; :NERDTreeToggle&amp;lt;CR&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;常用快捷键&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Vim</category><category>插件</category><category>工具</category><category>开发</category><category>研发</category><category>学习</category><category>编辑器</category><category>效率</category></item><item><title>Windows 下 Vim 安装与配置</title><link>https://www.chenshaowen.com/blog/vim-installation-and-configuration-on-windows-os.html</link><pubDate>Mon, 06 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Mon, 06 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/vim-installation-and-configuration-on-windows-os.html</guid><description>&lt;h2 id="1-vim-简介"&gt;1. Vim 简介&lt;/h2&gt;
+&lt;p&gt;Vim 是基于 vi 发展出来的一个编辑器，第一个版本由布萊姆·米勒在 1991 年发布。最初的名称是 Vi IMitation，随着功能的不断增加，正式更名为 Vi IMproved。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Vim</category><category>工具</category><category>Windows</category><category>研发</category></item><item><title>如何配置 HHKB 键盘</title><link>https://www.chenshaowen.com/blog/how-to-configure-the-hhkb-keyboard.html</link><pubDate>Sat, 28 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 28 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-configure-the-hhkb-keyboard.html</guid><description>&lt;h2 id="1-关于键盘类型"&gt;1. 关于键盘类型&lt;/h2&gt;
+&lt;p&gt;键盘主要有三类：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;机械键盘&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;机械键盘的每一颗按键都有一个单独的开关，也被称为轴。依照微动开关的分类，机械键盘分为茶轴、青轴、白轴、黑轴以及红轴。机械键盘手感舒适，但价格偏高。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>外设</category><category>键盘</category><category>工具</category><category>生活</category></item><item><title>Python 下各种环境隔离工具简介</title><link>https://www.chenshaowen.com/blog/introduction-of-various-environmental-isolating-tools-under-python.html</link><pubDate>Tue, 17 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/introduction-of-various-environmental-isolating-tools-under-python.html</guid><description>&lt;h2 id="1-非标准库"&gt;1. 非标准库&lt;/h2&gt;
+&lt;h3 id="11-virtualenv"&gt;1.1 virtualenv&lt;/h3&gt;
+&lt;p&gt;virtualenv 是一个非常流行的用于创建独立的python libraries环境的工具。我强烈推荐你学习并了解它，因为他非常实用，并且应用广泛，很多人用它来搭建python开发环境。后面其他工具来主要与virtualenv来进行比较以说明差异。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Python</category><category>工具</category><category>环境</category><category>virtualenv</category><category>研发</category><category>学习</category><category>pyenv</category><category>Conda</category></item><item><title>PPT 制作攻略之呈现篇课程笔记</title><link>https://www.chenshaowen.com/blog/notes-on-making-strategy-of-the-presentation.html</link><pubDate>Tue, 06 Mar 2018 20:55:29 +0000</pubDate><atom:modified>Tue, 06 Mar 2018 20:55:29 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/notes-on-making-strategy-of-the-presentation.html</guid><description>&lt;h2 id="1-概况"&gt;1. 概况&lt;/h2&gt;
+&lt;p&gt;课程前置条件：已经完成 PowerPoint 逻辑梳理和内容撰写。&lt;/p&gt;
+&lt;p&gt;课程主要从以下六个部分，来增强 PowerPoint 的表现力：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;色彩&lt;/li&gt;
+&lt;li&gt;文字&lt;/li&gt;
+&lt;li&gt;图形&lt;/li&gt;
+&lt;li&gt;图表&lt;/li&gt;
+&lt;li&gt;母版&lt;/li&gt;
+&lt;li&gt;动画&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-色彩"&gt;2. 色彩&lt;/h2&gt;
+&lt;h3 id="21-认识色彩"&gt;2.1 认识色彩&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;色相&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;彩色，如紫色、青色、品红等。中性色，如黑、白、灰。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>PPT</category><category>工具</category><category>学习</category><category>分享</category></item><item><title>如何使用 devpi 搭建 PyPI Server</title><link>https://www.chenshaowen.com/blog/how-to-build-a-pypi-server-using-devpi.html</link><pubDate>Sun, 04 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 04 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-build-a-pypi-server-using-devpi.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;使用 pip 命令安装 Python 包时，默认去 &lt;a href="https://pypi.python.org/simple/"&gt;https://pypi.python.org/simple/&lt;/a&gt; 源查找相应的包，下载并安装。但是在内网环境，或者需要发布一些私有包提供给指定用户时，就需要搭建自己的 PyPI Server。本篇主要记录使用 devpi 工具搭建 PyPI Server 源的过程，以及记录一些常用命令。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Python</category><category>devpi</category><category>工具</category><category>运维</category><category>学习</category><category>PyPI</category><category>私有源</category><category>包管理</category><category>内网</category></item><item><title>Etcd、Confd 、Nginx 服务发现</title><link>https://www.chenshaowen.com/blog/service-discovery-etcd-confd-nginx.html</link><pubDate>Thu, 08 Feb 2018 14:51:16 +0000</pubDate><atom:modified>Thu, 08 Feb 2018 14:51:16 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/service-discovery-etcd-confd-nginx.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本篇主要阐述了为什么需要服务发现功能，对几种服务发现工具进行了比较。同时，在 CentOS 上，对 Etcd、Confd 、Nginx 实现服务发现功能进行了实践。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>微服务</category><category>Etcd</category><category>Confd</category><category>Nginx</category><category>服务发现</category></item><item><title>ELK 日志搜索实践</title><link>https://www.chenshaowen.com/blog/elk-log-search-practice.html</link><pubDate>Sat, 03 Feb 2018 00:00:00 +0000</pubDate><atom:modified>Sat, 03 Feb 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/elk-log-search-practice.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文主要简单介绍了 ELK 的技术栈，并给出了 Docker compose 的编排配置。阅读本文，可在本地通过 Docker 将 ELK 跑起来。后续会将 ELK 在服务器上进行部署，相关的配置再补充。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-elk-技术栈介绍"&gt;1. ELK 技术栈介绍&lt;/h2&gt;
+&lt;p&gt;ELK 其实并不是一款软件，而是一整套解决方案，是三个软件产品的首字母缩写，Elasticsearch，Logstash 和 Kibana。这三款软件都是开源软件，通常是配合使用，简称为 ELK 协议栈。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>ELK</category><category>工具</category><category>日志</category><category>搜索</category><category>Elasticsearch</category><category>运维</category></item><item><title>我的工具箱</title><link>https://www.chenshaowen.com/blog/toolbox.html</link><pubDate>Tue, 16 Jan 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 16 Jan 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/toolbox.html</guid><description>&lt;h2 id="1-文档"&gt;1. 文档&lt;/h2&gt;
+&lt;h3 id="pandoc"&gt;Pandoc&lt;/h3&gt;
+&lt;p&gt;Pandoc 是一个用 haskell 编写的文本转换工具，转换速度快，支持格式广泛。可以将 Markdown、LaTeX 等格式转换为 HTML、Docs 、PDF 等格式。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>效率</category><category>研发</category><category>学习</category><category>分享</category></item><item><title>交互式笔记本-Jupyter</title><link>https://www.chenshaowen.com/blog/interactive-notebook-jupyter.html</link><pubDate>Mon, 25 Dec 2017 17:22:45 +0000</pubDate><atom:modified>Mon, 25 Dec 2017 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/interactive-notebook-jupyter.html</guid><description>&lt;h2 id="1-简介"&gt;1. 简介&lt;/h2&gt;
+&lt;p&gt;Jupyter Notebook（前称 IPython notebook）是一个交互式笔记本，支持运行 40 多种编程语言。&lt;/p&gt;
+&lt;p&gt;Jupyter Notebook 实际上是一个 Web 应用程序，可以创建和共享程序文档，支持实时代码，数学方程，可视化和 Markdown。 用途包括：数据清理和转换，数值模拟，统计建模，机器学习等。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>Python</category><category>笔记</category><category>Jupyter</category><category>学习</category><category>研发</category><category>数据分析</category><category>机器学习</category><category>可视化</category></item><item><title>常用 Git 命令</title><link>https://www.chenshaowen.com/blog/common-git-commands.html</link><pubDate>Mon, 18 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Mon, 18 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/common-git-commands.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/12/git-useful-skills.jpg" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Workspace：工作区，工程文件&lt;/li&gt;
+&lt;li&gt;Index：暂存区，也叫待提交更新区，在提交进入 repo 之前，把所有的更新放在暂存区&lt;/li&gt;
+&lt;li&gt;Local Repository：本地仓库，存放在本地的版本库，HEAD 指向当前的开发分支&lt;/li&gt;
+&lt;li&gt;Remote Repository：远程仓库，远程服务器的版本库&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;基本的 Git 工作流程如下：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Git</category><category>工具</category><category>版本控制</category><category>命令行</category><category>研发</category></item><item><title>如何将博客从 Ghost 迁移到 Hexo</title><link>https://www.chenshaowen.com/blog/how-to-migrating-blogs-to-hexo.html</link><pubDate>Sun, 10 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Sun, 10 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-migrating-blogs-to-hexo.html</guid><description>&lt;h2 id="1-hexo-简介"&gt;1. Hexo 简介&lt;/h2&gt;
+&lt;p&gt;Hexo 是使用 Node.js 开发的一个简洁、高效、开源的静态博客生成器。Hexo 能够以非常快的速度将 Markdown 渲染成静态的 HTML 文件。类似于 Jekyll、Ghost、Octopress，可以用于创建博客。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>Hexo</category><category>博客</category><category>Ghost</category><category>运维</category><category>迁移</category></item><item><title>GitLab CI 之前端 Webpack 实践</title><link>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</link><pubDate>Wed, 08 Nov 2017 09:15:56 +0000</pubDate><atom:modified>Wed, 08 Nov 2017 09:15:56 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;从 GitLab 8.0 开始，GitLab 开始集成 CI（持续集成） 功能。只需要在服务器上添加一个 Runner，同时在项目中添加一个 .gitlab-ci.yml 文件，就可以进行 CI。在 &lt;a href="https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html"&gt;GitLab 搭建与配置&lt;/a&gt; 中笔者记录了从零开始搭建 GitLab 服务的整个流程。在 &lt;a href="https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html"&gt;GitLab CI 持续集成&lt;/a&gt; 中笔者交代了 GitLab CI 的一些基本概念，并给出了一个简单的 Demo。&lt;br /&gt;
+本文主要讨论的是使用 Git 作为代码仓库时，多人开发的工作模式；在前端开发过程中，如何利用 GitLab-CI 工具，自动化编译 Webpack 项目。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>持续集成</category><category>工具</category><category>DevOps</category><category>GitLab</category><category>CICD</category></item><item><title>Django 调试工具 django-debug-toolbar</title><link>https://www.chenshaowen.com/blog/django-debug-toolbar.html</link><pubDate>Fri, 06 Oct 2017 10:45:58 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 10:45:58 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/django-debug-toolbar.html</guid><description>&lt;h2 id="1-关于-django-的性能"&gt;1. 关于 Django 的性能&lt;/h2&gt;
+&lt;p&gt;Django 是一个 Python 写的 Web 应用框架。使用 Django ，可以非常简单、高效地开发复杂的数据驱动的网站。同时，Django 非常注重组件的重用性、可插拔、敏捷开发、DRY（Don&amp;rsquo;t Repeat Yourself）。从一定程度上讲，Django 是一个很适合做业务逻辑实现的应用框架。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>工具</category><category>测试</category><category>性能</category><category>调试</category><category>研发</category></item><item><title>Vagrant 搭建 Django 开发环境</title><link>https://www.chenshaowen.com/blog/build-django-development-environment-using-vagrant.html</link><pubDate>Mon, 25 Sep 2017 21:56:05 +0000</pubDate><atom:modified>Mon, 25 Sep 2017 21:56:05 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/build-django-development-environment-using-vagrant.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Docker 解决了同一机器上的环境隔离问题，提高了运维部署的效率。 Vagrant 给开发提供一个统一的开发、测试、接近于完全隔离的环境。本文，主要讨论如何使用 Vagrant 搭建 Django 开发环境。版本：VirtualBox 5.0，Vagrant 1.8。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>Vagrant</category><category>工具</category><category>开发</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (6) uWSGI、Django</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-6.html</link><pubDate>Sun, 24 Sep 2017 18:03:22 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 18:03:22 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-6.html</guid><description>&lt;h2 id="1-目录结构"&gt;1. 目录结构&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;django-devops-uwsgi 目录是打包 uWSGI 和 Django 的镜像编译文件。在镜像中安装 uWSGI、pip、virtualenv等必要的程序包。&lt;br&gt;&lt;br /&gt;
+在使用镜像创建容器时，执行 start.sh 脚本， 创建 Python 虚拟运行环境，从 Django 的 requirements.txt 安装依赖包，最后启动 uWSGI 监听端口，等待请求。&lt;/li&gt;
+&lt;li&gt;django-devops-compose/www/app 目录，用于放置 Django 的代码。需要说明的是：为了减少工程的目录层级，通过改造，将 url、settings 等与工程全局相关的文件移动到了根目录。&lt;/li&gt;
+&lt;li&gt;django-devops-compose/www/conf 目录，用于存放 uWSGI 配置和环境变量。这里的环境变量有 pip 源地址等。&lt;/li&gt;
+&lt;li&gt;django-devops-compose/www/env 目录用于存放 virtualenv 创建的 Python 虚拟环境。这是为了避免，每次启动容器时，都需要重新安装依赖包，加快容器启动时间。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;└── django-devops-uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── start.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── app
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── manage.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── settings.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── static
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── urls.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── wsgi.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── common.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── uwsgi.ini
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── mysql
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ └── uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-dockerfile"&gt;2. Dockerfile&lt;/h2&gt;
+&lt;p&gt;镜像文件：django-devops-uwsgi/Dockerfile&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>服务</category><category>工具</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (5) Nginx</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-5.html</link><pubDate>Sun, 24 Sep 2017 14:34:35 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 14:34:35 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-5.html</guid><description>&lt;h2 id="1-目录结构"&gt;1. 目录结构&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── nginx.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── access.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── error.log
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;每个服务的镜像 Dockerfile，单独放在一个文件夹。django-devops-compose 项目最终组装全部镜像，./www/ 目录被挂在到每个镜像的 /var/www/ 目录下，用于提供动态的配置信息、代码目录、数据目录、日志目录。&lt;/strong&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>服务</category><category>工具</category><category>Django</category><category>Nginx</category><category>Python</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (4) 项目组织</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-4.html</link><pubDate>Sun, 24 Sep 2017 13:32:40 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 13:32:40 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-4.html</guid><description>&lt;h2 id="1-部署架构"&gt;1. 部署架构&lt;/h2&gt;
+&lt;p&gt;浏览器访问一个页面的程序处理流程：&lt;/p&gt;
+&lt;p&gt;(1)，浏览器向 Nginx 发起一个请求，如果匹配到 Nginx 的静态 URL，比如 /static 目录下的 js、css、404.html 等文件，那么 Nginx 直接返回文件。其他请求 URL，通过 uwsgi_pass 配置转给 uWSGI 处理。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>服务</category><category>工具</category><category>Django</category><category>Python</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (3) Docker Compose</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-3.html</link><pubDate>Sat, 23 Sep 2017 19:56:03 +0000</pubDate><atom:modified>Sat, 23 Sep 2017 19:56:03 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-3.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;Docker Compose 是一个用来定义和运行复杂应用的 Docker 工具。使用 Docker Compose，可以在一个文件中定义一个多容器应用，然后使用一条命令来启动你的应用，完成一切准备工作。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>服务</category><category>工具</category><category>Django</category><category>Python</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (2) Dockerfile</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-2.html</link><pubDate>Fri, 22 Sep 2017 19:52:27 +0000</pubDate><atom:modified>Fri, 22 Sep 2017 19:52:27 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-2.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;Dockerfile 是一些列构建 Docker 镜像的指令集合。Docker 通过读取 Dockerfile 指令自动构建镜像。Dockerfile 类似于 Makefile，都是一种文本文件，按照构建镜像顺序组织所有的指令。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>服务</category><category>工具</category><category>研发</category><category>运维</category></item><item><title>从零开始使用 Docker 打包 Django 开发环境 (1) 环境搭建</title><link>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-1.html</link><pubDate>Thu, 21 Sep 2017 09:38:47 +0000</pubDate><atom:modified>Thu, 21 Sep 2017 09:38:47 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-package-django-development-environments-using-docker-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Vagrant 适合用来管理虚拟机，而 Docker 适合用来管理应用环境。为了更好地模拟真实运行环境，本系列文章借助 Docker 和 Docker Compose 搭建 Nginx + uWSGI+ Django + MySQL + Redis + Rabbit 的开发环境。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;p&gt;Docker 是一个开源的应用容器引擎，基于 Go 语言 并遵从 Apache2.0 协议开源。Docker 可以让开发者打包应用以及依赖包到一个轻量级、可移植的容器中，然后发布到机器上。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>服务</category><category>工具</category><category>Django</category><category>Python</category><category>研发</category><category>运维</category></item><item><title>GitLab CI 持续集成</title><link>https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html</link><pubDate>Sun, 13 Aug 2017 08:03:17 +0000</pubDate><atom:modified>Sun, 13 Aug 2017 08:03:17 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitLab-CI：GitLab 提供的持续集成系统，管理项目的构建状态，通过 GitLab Runner 来执行构建任务。&lt;/li&gt;
+&lt;li&gt;GitLab-Runner：用于执行构建任务，.gitlab-ci.yml 的 script 部分的运行就是由 GitLab-Runner 来完成。&lt;/li&gt;
+&lt;li&gt;.gitlab-ci.yml：在git项目的根目录下的一个文件，记录了一系列的阶段和执行规则。GitLab-CI 在 git push 后会解析它，根据里面的内容调用 GitLab-Runner 来执行。&lt;/li&gt;
+&lt;li&gt;Pipeline：一次 Pipeline 相当于一次构建任务，里面可以包含多个流程，比如安装依赖、运行测试、编译、部署测试服务器、部署生产服务器等流程。&lt;/li&gt;
+&lt;li&gt;Stages：构建阶段，在一次 Pipeline 中可以定义多个 Stages，所有 Stages 会按照顺序运行，如果任何一个 Stage 失败，那么后面的 Stages 不会执行。&lt;/li&gt;
+&lt;li&gt;Jobs：构建任务，每个 Stage 里面执行的任务。一个 Stage 可以有多个 Job ，全部 Job 会并行执行。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-安装-gitlab-runner"&gt;2. 安装 GitLab-Runner&lt;/h2&gt;
+&lt;p&gt;以 Ubuntu 为例：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>DevOps</category><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>工具</category><category>持续集成</category><category>研发</category></item><item><title>GitLab 搭建与配置</title><link>https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html</link><pubDate>Sat, 12 Aug 2017 00:51:07 +0000</pubDate><atom:modified>Sat, 12 Aug 2017 00:51:07 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html</guid><description>&lt;h2 id="1-简介"&gt;1. 简介&lt;/h2&gt;
+&lt;p&gt;GitLab 是一个利用 Ruby on Rails 开发的开源应用程序，实现了自托管的 Git 项目仓库，可通过 Web 界面进行访问公开的或者私人项目。&lt;/p&gt;
+&lt;p&gt;它拥有与 GitHub 类似的功能，能够浏览源代码，管理缺陷和注释。可以管理团队对仓库的访问，它非常易于浏览提交过的版本并提供一个文件历史库。团队成员可以利用内置的简单聊天程序（Wall）进行交流。它还提供一个代码片段收集功能可以轻松实现代码复用，便于日后有需要的时候进行查找。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>管理</category><category>持续集成</category><category>GitLab</category><category>DevOps</category><category>运维</category></item><item><title>Atom 打造轻量级的 Python 全栈 IDE</title><link>https://www.chenshaowen.com/blog/atom-create-lightweight-python-full-stack-ide.html</link><pubDate>Sun, 06 Aug 2017 14:51:16 +0000</pubDate><atom:modified>Sun, 06 Aug 2017 14:51:16 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/atom-create-lightweight-python-full-stack-ide.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;目前，本人使用的是 PyCharm ，作为前后端的集成开发工具。主要的技术栈有，JavaScript，CSS，ECMAScript 6，Vue，Python，Django，Mako，Markdown。近期的前端开发工作逐渐增加，PyCharm 似乎有些力不从心。Atom、Sublime Text、Visual Studio Code 成为了备选，Atom 是由 Github 维护，具有更好的社区支持，可配置性、可玩性更强，本文主要介绍如何将 Atom 配置成 Python + Vuejs 的全栈开发环境。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>Python</category><category>研发</category><category>IDE</category><category>Atom</category><category>全栈</category></item><item><title>程序员的编辑器 - Atom</title><link>https://www.chenshaowen.com/blog/programming-editor-atom.html</link><pubDate>Fri, 04 Aug 2017 23:46:56 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 23:46:56 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/programming-editor-atom.html</guid><description>&lt;h2 id="1-atom-简介"&gt;1. Atom 简介&lt;/h2&gt;
+&lt;p&gt;Atom 是支持 Windows、Mac、Linux 三大桌面平台，完全免费，并且在 GitHub 上开源的代码编辑器。&lt;a href="https://atom.io/"&gt;立即前往&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id="11-优缺点"&gt;1.1 优缺点&lt;/h3&gt;
+&lt;p&gt;主要优点&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;开发维护团队强大，开源项目，修复 Bug 速度快，生态圈成长速度快。&lt;/li&gt;
+&lt;li&gt;快捷键支持特别好，熟悉了各种快捷键后可以成倍提高生成效率。&lt;/li&gt;
+&lt;li&gt;比较稳定，很少出现崩溃。&lt;/li&gt;
+&lt;li&gt;插件管理很到位，能准确定位出问题的插件。&lt;/li&gt;
+&lt;li&gt;插件的生态圈发展速度特别快，很多好用的插件。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;主要缺点&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>开发</category><category>研发</category><category>编辑器</category><category>学习</category></item><item><title>Axios ajax</title><link>https://www.chenshaowen.com/blog/axios-ajax.html</link><pubDate>Fri, 04 Aug 2017 07:07:11 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 07:07:11 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/axios-ajax.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;h3 id="11-ajax"&gt;1.1 Ajax&lt;/h3&gt;
+&lt;p&gt;Ajax 全称为 &amp;quot; Asynchronous JavaScript and XML &amp;ldquo;（异步 JavaScript 和 XML ）。其核心由 JavaScript、XmlHttpRequest 、DOM 对象组成，通过 XmlHttpRequest 对象，向服务器发送异步请求，从服务器获得数据，然后用 JavaScript 来操作 DOM 而更新页面。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>Axios</category><category>Ajax</category><category>API</category></item><item><title>Vue.js 组件库</title><link>https://www.chenshaowen.com/blog/vuejs-component-library.html</link><pubDate>Thu, 03 Aug 2017 21:53:02 +0000</pubDate><atom:modified>Thu, 03 Aug 2017 21:53:02 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/vuejs-component-library.html</guid><description>&lt;h2 id="1-ui组件"&gt;1. UI组件&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/element"&gt;element&lt;/a&gt; - 饿了么出品的Vue2的web UI工具套件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/airyland/vux"&gt;Vux&lt;/a&gt; - 基于Vue和WeUI的组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/iview/iview"&gt;iview&lt;/a&gt; - 基于 Vuejs 的开源 UI 组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/mint-ui"&gt;mint-ui&lt;/a&gt; - Vue 2的移动UI元素&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/museui/muse-ui"&gt;muse-ui&lt;/a&gt; - 三端样式一致的响应式 UI 库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/marcosmoura/vue-material"&gt;vue-material&lt;/a&gt; - 通过Vue Material和Vue 2建立精美的app应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuetifyjs/vuetify"&gt;vuetify&lt;/a&gt; - 为移动而生的Vue JS 2组件框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/JosephusPaye/Keen-UI"&gt;Keen-UI&lt;/a&gt; - 轻量级的基本UI组件合集&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wangdahoo/vonic"&gt;vonic&lt;/a&gt; - 快速构建移动端单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vue-multiselect"&gt;vue-multiselect&lt;/a&gt; - Vue.js选择框解决方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/eme"&gt;eme&lt;/a&gt; - 优雅的Markdown编辑器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/taylorchen709/vueAdmin"&gt;vueAdmin&lt;/a&gt; - 基于vuejs2和element的简单的管理员模板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pi0/bootstrap-vue"&gt;bootstrap-vue&lt;/a&gt; - 应用于Vuejs2的Twitter的Bootstrap 4组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/David-Desmaisons/Vue.Draggable"&gt;Vue.Draggable&lt;/a&gt; - 实现拖放和视图模型数组同步&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Zulko/eagle.js"&gt;eagle.js&lt;/a&gt; - hacker的幻灯片演示框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-awesome-swiper"&gt;vue-awesome-swiper&lt;/a&gt; - vue.js触摸滑动组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ratiw/vue-table"&gt;vue-table&lt;/a&gt; - 简化数据表格&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Coffcer/vue-chat"&gt;vue-chat&lt;/a&gt; - vuejs和vuex及webpack的聊天示例&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/chenz24/vue-blu"&gt;vue-blu&lt;/a&gt; - 帮助你轻松创建web应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-recyclerview"&gt;vue-recyclerview&lt;/a&gt; - 管理大列表的vue-recyclerview&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/VueCircleMenu"&gt;VueCircleMenu&lt;/a&gt; - 漂亮的vue圆环菜单&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-infinite-scroll"&gt;vue-infinite-scroll&lt;/a&gt; - VueJS的无限滚动指令&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/rafaelpimpa/buefy"&gt;buefy&lt;/a&gt; - 响应式UI组件轻量级库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/FE-Driver/vue-beauty"&gt;vue-beauty&lt;/a&gt; - 由vue和ant design创建的优美UI组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MopTym/vue-waterfall"&gt;vue-waterfall&lt;/a&gt; - Vue.js的瀑布布局组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/luojilab/radon-ui"&gt;radon-ui&lt;/a&gt; - 快速开发产品的Vue组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lookstudios/vue-loop"&gt;vue-loop&lt;/a&gt; - 无限的内容循环&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/apertureless/vue-chartjs"&gt;vue-chartjs&lt;/a&gt; - vue中的Chartjs的封装&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/myronliu347/vue-carbon"&gt;vue-carbon&lt;/a&gt; - 基于 vue 开发MD风格的移动端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-syntax-highlight"&gt;vue-syntax-highlight&lt;/a&gt; - Sublime Text语法高亮&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-echarts"&gt;vue-echarts&lt;/a&gt; - VueJS的ECharts组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-quill-editor"&gt;vue-quill-editor&lt;/a&gt; - 基于Quill适用于Vue2的富文本编辑器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-amap"&gt;vue-amap&lt;/a&gt; - 基于Vue 2和高德地图的地图组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jinzhe/vue-calendar"&gt;vue-calendar&lt;/a&gt; - 日期选择插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PeachScript/vue-infinite-loading"&gt;vue-infinite-loading&lt;/a&gt; - VueJS的无限滚动插件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-开发框架"&gt;2. 开发框架&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue"&gt;vue.js&lt;/a&gt; - 流行的轻量高效的前端组件化方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/fundon/vue-admin"&gt;vue-admin&lt;/a&gt; - Vue管理面板框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/quasarframework/quasar"&gt;quasar&lt;/a&gt; - 响应式网站和混合移动应用程序&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimulatedGREG/electron-vue"&gt;electron-vue&lt;/a&gt; - Electron及VueJS快速启动样板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PanJiaChen/vue-element-admin"&gt;vue-element-admin&lt;/a&gt; - vue2管理系统模板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/vuepack"&gt;vuepack&lt;/a&gt; - 现代VueJS启动器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/N3-components/N3-components"&gt;N3-components&lt;/a&gt; - 快速构建页面和应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/honraytech/VueThink"&gt;VueThink&lt;/a&gt; - 前后端分离框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/petervmeijgaard/vue-2.0-boilerplate"&gt;vue-2.0-boilerplate&lt;/a&gt; - Vue2单页应用样板​&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hanan198501/vue-spa-template"&gt;vue-spa-template&lt;/a&gt; - 前后端分离后的单页应用开发&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-实用库"&gt;3. 实用库&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vuex"&gt;vuex&lt;/a&gt; - 专为 Vue.js 应用程序开发的状态管理模式&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-loader"&gt;vue-loader&lt;/a&gt; - Vue.js 针对Webpack的组件装载插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-validator"&gt;vue-validator&lt;/a&gt; - vue的验证器插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-lazyload"&gt;vue-lazyload&lt;/a&gt; - 用于懒加载的Vue模块&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vuelidate"&gt;vuelidate&lt;/a&gt; - 简单轻量级的基于模块的Vue.js验证&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kazupon/vue-i18n"&gt;vue-i18n&lt;/a&gt; - VueJS的多语言切换插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zerqu/qingcheng"&gt;qingcheng&lt;/a&gt; - qingcheng主题&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MetinSeylan/Vue-Socket.io"&gt;Vue-Socketio&lt;/a&gt; - VueJS的socketio实现&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-awesome"&gt;vue-awesome&lt;/a&gt; - VueJS字体Awesome组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-desktop"&gt;vue-desktop&lt;/a&gt; - 创建管理面板网站的UI库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/imcvampire/vue-axios"&gt;vue-axios&lt;/a&gt; - 将axios整合到VueJS的封装&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/declandewet/vue-meta"&gt;vue-meta&lt;/a&gt; - 管理app的meta信息&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ktquez/vue-head"&gt;vue-head&lt;/a&gt; - head标签的meta信息操作&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Akryum/meteor-vue-component"&gt;meteor-vue-component&lt;/a&gt; - vue和meteor整合&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/eddyerburgh/avoriaz"&gt;avoriaz&lt;/a&gt; - VueJS测试实用工具库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/LinusBorg/portal-vue"&gt;portal-vue&lt;/a&gt; - 在组件外部渲染DOM&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jrainlau/vue-flatpickr"&gt;vue-flatpickr&lt;/a&gt; - 封装Flatpickr的Vue组件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="4-服务端"&gt;4. 服务端&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/nuxt/nuxt.js"&gt;nuxt.js&lt;/a&gt; - 用于服务器渲染Vue app的最小化框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/unvue"&gt;unvue&lt;/a&gt; - 使用简单的通用VueJS应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/danmademe/express-vue"&gt;express-vue&lt;/a&gt; - 简单的使用服务器端渲染vue.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="5-辅助工具"&gt;5. 辅助工具&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vue-play/vue-play"&gt;vue-play&lt;/a&gt; - 展示Vue组件的最小化框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MiCottOn/DejaVue"&gt;DejaVue&lt;/a&gt; - Vuejs可视化及压力测试&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/vscode-VueHelper"&gt;vscode-VueHelper&lt;/a&gt; - 目前vscode最好的vue代码提示插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/NetanelBasal/vue-generate-component"&gt;vue-generate-component&lt;/a&gt; - 轻松生成Vue js组件的CLI工具&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="6-应用实例"&gt;6. 应用实例&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/phanan/koel"&gt;koel&lt;/a&gt; - 基于网络的个人音频流媒体服务&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pagekit/pagekit"&gt;pagekit&lt;/a&gt; - 轻量级的CMS建站系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lin-xin/vue-manage-system"&gt;vue-manage-system&lt;/a&gt; - 后台管理系统解决方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Vuedo/vuedo"&gt;vuedo&lt;/a&gt; - 博客平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jackhutu/jackblog-vue"&gt;jackblog-vue&lt;/a&gt; - 个人博客系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jcc/blog"&gt;PJ Blog&lt;/a&gt; - 开源博客&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue-cnode"&gt;vue-cnode&lt;/a&gt; - 重写vue版cnode社区&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ericjjj/vms"&gt;vms&lt;/a&gt; - vuejs2管理系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ycwalker/CMS-of-Blog"&gt;CMS-of-Blog&lt;/a&gt; - 博客内容管理器&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="7-demo-示例"&gt;7. Demo 示例&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-elm"&gt;vue2-elm&lt;/a&gt; - 重写饿了么webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/shinygang/Vue-cnodejs"&gt;Vue-cnodejs&lt;/a&gt; - 基于vue重写Cnodejs.org的webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/javaSwing/NeteaseCloudWebApp"&gt;NeteaseCloudWebApp&lt;/a&gt; - 高仿网易云音乐的webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-happyfri"&gt;vue2-happyfri&lt;/a&gt; - vue2及vuex的入门练习项目&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-zhihu-daily"&gt;vue-zhihu-daily&lt;/a&gt; - 知乎日报 with Vuejs&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue2-demo"&gt;vue2-demo&lt;/a&gt; - 从零构建vue2 + vue-router + vuex 开发环境&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/useryangtao/vue-wechat"&gt;vue-wechat&lt;/a&gt; - vue.js开发微信app界面&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/eleme"&gt;eleme&lt;/a&gt; - 高仿饿了么app商家详情&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kenberkeley/vue-demo"&gt;vue-demo&lt;/a&gt; - vue简易留言板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lybenson/bilibili-vue"&gt;bilibili-vue&lt;/a&gt; - 全栈式开发bilibili首页&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/codecasts/spa-starter-kit"&gt;spa-starter-kit&lt;/a&gt; - 单页应用启动套件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimonZhangITer/VueDemo_Sell_Eleme"&gt;VueDemo_Sell_Eleme&lt;/a&gt; - Vue2高仿饿了么外卖平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Sioxas/vue-music"&gt;vue-music&lt;/a&gt; - Vue 音乐搜索播放&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jeneser/douban"&gt;douban&lt;/a&gt; - 基于vue全家桶的精致豆瓣DEMO&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/vue-Meizi"&gt;vue-Meizi&lt;/a&gt; - vue最新实战项目&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhengguorong/maizuo"&gt;maizuo&lt;/a&gt; - vue/vuex/redux仿卖座网&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhaohaodang/vue-WeChat"&gt;vue-WeChat&lt;/a&gt; - 基于Vue2高仿微信App的单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lavyun/vue-demo-kugou"&gt;vue-demo-kugou&lt;/a&gt; - vuejs仿写酷狗音乐webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-manage"&gt;vue2-manage&lt;/a&gt; - 基于 vue + element-ui 的后台管理系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/yatessss/zhihudaily-vue"&gt;zhihudaily-vue&lt;/a&gt; - 知乎日报web版&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ShanaMaid/vue-163-music"&gt;vue-163-music&lt;/a&gt; - vue仿网易云音乐客户端版&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue-axios-github"&gt;vue-axios-github&lt;/a&gt; - 登录拦截登出功能&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiakeqi/douban"&gt;douban&lt;/a&gt; - 模仿豆瓣前端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/andylei18/vue-shopping"&gt;vue-shopping&lt;/a&gt; - 蘑菇街移动端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/canfoo/vue2.0-taopiaopiao"&gt;vue2.0-taopiaopiao&lt;/a&gt; - vue2.0与express构建淘票票页面&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hzzly/xyy-vue"&gt;xyy-vue&lt;/a&gt; - 大学生交流平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/TIGERB/easy-vue"&gt;easy-vue&lt;/a&gt; - 使用Vue实现简易web&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue2.x-douban"&gt;vue2.x-douban&lt;/a&gt; - Vue2实现简易豆瓣电影webApp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangqizheng/vue2-MiniQQ"&gt;vue2-MiniQQ&lt;/a&gt; - 基于Vue2实现的仿手机QQ单页面应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wendaosanshou/mi-by-vue"&gt;mi-by-vue&lt;/a&gt; - VueJS仿小米官网&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/walleeeee/daily-zhihu"&gt;daily-zhihu&lt;/a&gt; - 基于Vue2的知乎日报单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangjiu/vue-leancloud-blog"&gt;vue-leancloud-blog&lt;/a&gt; - 一个前后端完全分离的单页应用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="8-参考"&gt;8. 参考&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/opendigg/awesome-github-vue"&gt;https://github.com/opendigg/awesome-github-vue&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>组件</category><category>Vuejs</category><category>转载</category></item><item><title>自动化测试工具 - Selenium</title><link>https://www.chenshaowen.com/blog/automated-testing-tool-about-selenium.html</link><pubDate>Sat, 22 Jul 2017 15:19:42 +0000</pubDate><atom:modified>Sat, 22 Jul 2017 15:19:42 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/automated-testing-tool-about-selenium.html</guid><description>&lt;h2 id="1-selenium-简介"&gt;1. Selenium 简介&lt;/h2&gt;
+&lt;p&gt;Selenium 是一个 Thoughtworks 公司的集成测试工具。Selenium 的核心 Selenium Core 基于&lt;br /&gt;
+JSUnit，完全由 JavaScript 编写，可以运行于任何支持 JavaScript 的浏览器上。&lt;/p&gt;
+&lt;h3 id="11-主要功能和特点"&gt;1.1 主要功能和特点&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;开源、免费。&lt;/li&gt;
+&lt;li&gt;多浏览器支持：Firefox、Chrome、IE、Opera，可以用于兼容性测试。&lt;/li&gt;
+&lt;li&gt;多平台支持：Linux、Windows、Mac OS。&lt;/li&gt;
+&lt;li&gt;多语言支持：Java、Python、Ruby、PHP、C#、JavaScript。&lt;/li&gt;
+&lt;li&gt;支持录制用例：自动生成测试脚本，用于回归功能测试。&lt;/li&gt;
+&lt;li&gt;支持分布式测试用例执行。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-组成部分"&gt;1.2 组成部分&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Selenium IDE&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Selenium IDE 是 Firefox 浏览器的一个插件，用于录制和回放 Selenium 测试脚本。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>测试</category><category>自动化</category><category>研发</category><category>Selenium</category><category>学习</category></item><item><title>Jenkins 集成 GitHub 开发</title><link>https://www.chenshaowen.com/blog/jenkins-integrated-github-development.html</link><pubDate>Tue, 18 Jul 2017 21:29:41 +0000</pubDate><atom:modified>Tue, 18 Jul 2017 21:29:41 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/jenkins-integrated-github-development.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;持续集成，Continuous Integration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;持续集成强调开发人员提交了新代码之后，立刻进行构建、（单元）测试。根据测试结果，我们可以确定新代码和原有代码能否正确地集成在一起。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>开发</category><category>Jenkins</category><category>GitHub</category><category>CI</category><category>DevOps</category><category>研发</category></item><item><title>Graphviz 工具包 DOT 绘图</title><link>https://www.chenshaowen.com/blog/drawing-toolkit-of-dot-using-graphviz.html</link><pubDate>Fri, 14 Jul 2017 12:32:44 +0000</pubDate><atom:modified>Fri, 14 Jul 2017 12:32:44 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/drawing-toolkit-of-dot-using-graphviz.html</guid><description>&lt;h2 id="1-简介"&gt;1. 简介&lt;/h2&gt;
+&lt;p&gt;Graphviz是贝尔实验室开发的一个开源的绘图工具包。它使用一个特定的DSL（领域特定语言）: DOT作为脚本语言。使用布局引擎来解析DOT脚本，完成自动布局。支持丰富的导出格式，例如：PNG、JPG、PostScript、SVG、PDF等。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>图</category><category>工具</category><category>Graphviz</category><category>绘图</category><category>研发</category></item><item><title>Vue + Webpack 开发</title><link>https://www.chenshaowen.com/blog/101-of-vue-and-webpack-project.html</link><pubDate>Wed, 12 Jul 2017 17:26:29 +0000</pubDate><atom:modified>Wed, 12 Jul 2017 17:26:29 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/101-of-vue-and-webpack-project.html</guid><description>&lt;h2 id="1初始化项目"&gt;1，初始化项目&lt;/h2&gt;
+&lt;p&gt;vue-cli 是Vue官方发布的项目脚手架，使用 vue-cli 可以快速创建 Vue + Webpack项目。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-Bash" data-lang="Bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g vue-cli
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 全局安装vue-cli&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vue init webpack myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 创建vue项目，执行时，会提示输入项目的相关信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 进入项目&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 安装依赖包，新建node_modules文件夹，依赖包安装在此&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm run dev
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 本地运行，默认在http://localhost:8080，启动服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2目录结构说明"&gt;2，目录结构说明&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--build //webpack相关代码文件夹
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--build.js //生产环境结构代码
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--check-version.js //检查node、npm等版本
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-client.js //热加载相关代码
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-server.js //本地服务器
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--utils.js //构建工具
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--vue-loader.conf.js //vue加载器
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.base.conf.js //webpack基本配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.dev.conf.js //webpack开发环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.test.conf.js //webpack测试环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.prod.conf.js //webpack生产环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--config //项目开发环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--index.js //项目基本配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev.env.js //开发环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--test.env.js //测试环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--prod.env.js //生产环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--src //项目源代码目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--assets //资源目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--components //组件目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--router //路由目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--APP.vue //页面入口文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--main.js //程序入口文件，加载各种公共组件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--static //静态文件目录，比如：css、图片等静态文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--index.html //入口文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--test //单元测试文件目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--package.json //项目基本信息
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--README.md //项目说明
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3新增一个页面"&gt;3，新增一个页面&lt;/h2&gt;
+&lt;p&gt;下面以增加一个页面为例，说明开发流程。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>Vue</category><category>Webpack</category><category>研发</category></item><item><title>安全扫描工具Arachni源码分析（一）</title><link>https://www.chenshaowen.com/blog/source-code-analysis-of-arachni-1.html</link><pubDate>Fri, 16 Jun 2017 21:02:22 +0000</pubDate><atom:modified>Fri, 16 Jun 2017 21:02:22 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/source-code-analysis-of-arachni-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Arachni是一个基于Ruby on Rails框架的Web安全漏洞扫描工具。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-ruby-on-rails"&gt;1. Ruby on Rails&lt;/h2&gt;
+&lt;p&gt;Ruby on Rails ，缩写ROR，是一个Web框架，包括两部分内容： Ruby 语言和 Rails 框架。Ruby一直以来流行于日本，直到2004年，26 岁的丹麦人 David Heinemeier Hansson 提出了Web框架 - Rails。这才让全世界人们，开始了解Ruby和Rails的灵活与高效。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>安全</category><category>源码</category><category>研发</category><category>Ruby</category></item><item><title>Django 中的 manage 命令</title><link>https://www.chenshaowen.com/blog/manage-command-in-django.html</link><pubDate>Mon, 15 May 2017 21:14:48 +0000</pubDate><atom:modified>Mon, 15 May 2017 21:14:48 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/manage-command-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;每个Django项目中都会自动生成一个manage.py文件。manage.py是对django-admin的一个简单包装，其功能是将Django Project放到sys.path目录中，设置 &lt;code&gt;DJANGO_SETTINGS_MODULE&lt;/code&gt; 环境变量为当前Project的setting.py 文件。也就是说django-admin与manage的差别在于，manage设置了项目的环境变量。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>工具</category><category>命令</category><category>研发</category></item><item><title>一个成功的 Git 分支模型</title><link>https://www.chenshaowen.com/blog/a-successful-git-branching-model.html</link><pubDate>Sun, 04 Dec 2016 20:34:03 +0000</pubDate><atom:modified>Sun, 04 Dec 2016 20:34:03 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/a-successful-git-branching-model.html</guid><description>&lt;img src="https://www.chenshaowen.com/blog/images/2017/02/git-model.png" style="max-width:800px;max-height:600px"/&gt;
+&lt;p&gt;这篇围绕全部源代码的控制工具Git展开。&lt;/p&gt;
+&lt;h2 id="1-为什么是git"&gt;1. 为什么是Git?&lt;/h2&gt;
+&lt;p&gt;为了深入探讨git和集中式源码版本控制系统的利弊，参见&lt;a href="https://git.wiki.kernel.org/index.php/GitSvnComparsion"&gt;这里&lt;/a&gt;。这方面有太多的激烈争论。作为一个开发者，相比其他工具，当前我更喜欢Git。Git的确改变了开发者关于合并与分支的思考方式。在那些经典的CVS/Subversion管理工具的世界中，合并/分支被认为是有些吓人的(“当心合并冲突，它们咬你!”)，而且偶尔你得做些操作解决一些问题。&lt;/p&gt;
+&lt;p&gt;但是使用Git，这些操作都变得极度简单，这些操作被认为是你日常工作流程核心部分之一。例如，在CVS/Subversion&lt;a href="http://svnbook.red-bean.com/"&gt;这本书&lt;/a&gt;中，分支与合并在很后的章节中才被第一次讨论(针对高级用户)。但是在每一本&lt;a href="https://git-scm.com/book/en/v2"&gt;Git书籍&lt;/a&gt;中，在第三章就讲到了(基础部分)。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>翻译</category><category>工具</category><category>Git</category><category>研发</category><category>分支模型</category></item><item><title>前端自动化构建工具 gulpjs</title><link>https://www.chenshaowen.com/blog/front-auto-build-tools-gulp.html</link><pubDate>Tue, 28 Jun 2016 21:59:04 +0000</pubDate><atom:modified>Tue, 28 Jun 2016 21:59:04 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/front-auto-build-tools-gulp.html</guid><description>&lt;h2 id="1-前端自动化构建工具"&gt;1. 前端自动化构建工具&lt;/h2&gt;
+&lt;p&gt;在处理前端场景时，用 Less 写 CSS，用 Jade 写 HTML，用 Browserify 模块化，为非覆盖式部署的资源加 MD5 戳等。这些工作如果纯手工来做，工作效率将会非常低。而前端自动化构建工具可以把这些重复工作一次配置，多次重复执行，极大的提高开发效率。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>gulp</category><category>工具</category><category>研发</category><category>构建</category><category>学习</category><category>自动化</category></item></channel></rss>

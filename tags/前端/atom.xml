@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>前端 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%89%8D%E7%AB%AF/</link><description>Recent content in 前端 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 13 May 2023 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%89%8D%E7%AB%AF/atom.xml" rel="self" type="application/rss+xml"/><item><title>使用 Go 编写 WebAssembly 程序</title><link>https://www.chenshaowen.com/blog/get-webassembly-programs-using-go.html</link><pubDate>Sat, 13 May 2023 00:00:00 +0000</pubDate><atom:modified>Sat, 13 May 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/get-webassembly-programs-using-go.html</guid><description>&lt;h2 id="1-webassembly-简介"&gt;1. WebAssembly 简介&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;跨平台性，可以在任何支持 WebAssembly 的平台上运行，包括 Web 浏览器、服务器、移动设备等&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;高性能，采用了一种紧凑的二进制格式，可以在浏览器中快速加载和解析，从而提高应用程序的性能&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Go</category><category>WebAssembly</category><category>前端</category><category>研发</category></item><item><title>Django 全栈优化指南</title><link>https://www.chenshaowen.com/blog/django-full-stack-optimization-guide.html</link><pubDate>Thu, 15 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 15 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/django-full-stack-optimization-guide.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;由于数据量剧增，系统响应很慢。对应用系统进行了一系列的优化工作，系统响应时间得到了数量级级别的优化效果。总体看，在压缩文件、加快网络访问方面的优化，对前端性能有显著提升效果。在存储过程、缓存、逻辑代码方面的优化，对后端性能提升有显著效果。本文整理了优化思路和方法。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>Python</category><category>优化</category><category>前端</category><category>后端</category><category>指南</category><category>研发</category></item><item><title>如何利用 CDN 进一步的前后端分离</title><link>https://www.chenshaowen.com/blog/how-to-use-cdn-to-separate-frontend-and-backend-more.html</link><pubDate>Thu, 13 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 13 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-use-cdn-to-separate-frontend-and-backend-more.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;最近在优化一下项目，梳理整个链路之后，开始逐步优化，发现了很多可以改进的点。下面是对开发模式、部署方式的一些思考，希望对你有所启发。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-开发背景"&gt;1. 开发背景&lt;/h2&gt;
+&lt;h3 id="11-部署方式"&gt;1.1 部署方式&lt;/h3&gt;
+&lt;p&gt;&lt;img align='center' width='800px;' height='600px' src='https://www.chenshaowen.com/blog/images/2018/09/SaaS%E9%83%A8%E7%BD%B2.jpg'&gt;&lt;/img&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>CI</category><category>CDN</category><category>优化</category><category>部署</category><category>PaaS</category><category>前端</category><category>后端</category><category>研发</category></item><item><title>Nodejs 相关的一些安装问题</title><link>https://www.chenshaowen.com/blog/some-installation-problems-about-nodejs.html</link><pubDate>Mon, 10 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Mon, 10 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/some-installation-problems-about-nodejs.html</guid><description>&lt;h2 id="1-node-sass-安装"&gt;1. node-sass 安装&lt;/h2&gt;
+&lt;p&gt;安装 node-sass 时，在 node scripts/install 阶段会从 github.com 下载 .node 文件，由于网络问题，常常会导致失败。&lt;/p&gt;
+&lt;p&gt;可以在项目内添加一个 .npmrc 文件，配置代理安装：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;sass_binary_site&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://npm.taobao.org/mirrors/node-sass/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;registry&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://registry.npm.taobao.org
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;或者使用 cnpm 安装&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g cnpm --registry&lt;span class="o"&gt;=&lt;/span&gt;https://registry.npm.taobao.org
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cnpm install node-sass
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-node-gyp-安装"&gt;2. node-gyp 安装&lt;/h2&gt;
+&lt;p&gt;node-gyp 是为 Nodejs 编译 C++ 扩展，使用的编译工具。&lt;a href="https://www.npmjs.com/package/node-gyp"&gt;这里&lt;/a&gt; 有详细的各个系统上的安装方法。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>Webpack</category><category>Nodejs</category><category>研发</category><category>环境</category></item><item><title>有意思的游戏</title><link>https://www.chenshaowen.com/blog/interesting-games.html</link><pubDate>Tue, 04 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 04 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/interesting-games.html</guid><description>&lt;h2 id="切水果"&gt;&lt;a href="https://www.chenshaowen.com/demo/fruit-ninja/index.html"&gt;切水果&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id="牛顿摆"&gt;&lt;a href="https://www.chenshaowen.com/demo/newton-billiard-ball/index.html"&gt;牛顿摆&lt;/a&gt;&lt;/h2&gt;
+&lt;h2 id="汤姆猫"&gt;&lt;a href="https://www.chenshaowen.com/demo/tom_cat/index.html"&gt;汤姆猫&lt;/a&gt;&lt;/h2&gt;</description><dc:creator>陈少文</dc:creator><category>Demo</category><category>游戏</category><category>前端</category><category>JavaScript</category><category>娱乐</category></item><item><title>Vue 中的 h 函数</title><link>https://www.chenshaowen.com/blog/h-function-in-vue.html</link><pubDate>Sun, 08 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 08 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/h-function-in-vue.html</guid><description>&lt;h2 id="1-createelement-方法"&gt;1. createElement 方法&lt;/h2&gt;
+&lt;p&gt;HTML 中常见的 DOM 操作是，修改 DOM 节点，访问 DOM 节点。&lt;/p&gt;
+&lt;p&gt;除此之外，W3C 还发布了创建 DOM 节点、删除 DOM 节点的技术标准。&lt;/p&gt;
+&lt;p&gt;createElement 方法，被用于创建一个 DOM 节点。createElement() 通常需要与 appendChild() 或 insertBefore() 方法配合使用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>Vue</category><category>函数</category><category>研发</category></item><item><title>Vue 中使用 axios</title><link>https://www.chenshaowen.com/blog/using-axios-in-vue.html</link><pubDate>Mon, 25 Jun 2018 15:00:00 +0000</pubDate><atom:modified>Mon, 25 Jun 2018 15:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-axios-in-vue.html</guid><description>&lt;h2 id="1-axios-安装"&gt;1. axios 安装&lt;/h2&gt;
+&lt;p&gt;使用 npm 安装&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install axios --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;全局注册有两种方法：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;绑定到原型上&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kr"&gt;import&lt;/span&gt; &lt;span class="nx"&gt;axios&lt;/span&gt; &lt;span class="nx"&gt;from&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;axios&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;Vue&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;prototype&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;axios&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="nx"&gt;axios&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;这种方法，每个 Vue 对象都会新增一个 axios 对象。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;axios&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;post&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;apiUrl&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="nx"&gt;then&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nx"&gt;res&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;=&amp;gt;&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//do something
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;});&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="2"&gt;
+&lt;li&gt;挂载到 windows 对象上&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;在 DOM 的任意地方，都能使用 axios 函数。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>接口</category><category>API</category><category>Vuejs</category><category>Axios</category><category>研发</category></item><item><title>NPM 常用命令</title><link>https://www.chenshaowen.com/blog/common-commands-list-of-npm.html</link><pubDate>Sun, 24 Jun 2018 22:00:00 +0000</pubDate><atom:modified>Sun, 24 Jun 2018 22:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/common-commands-list-of-npm.html</guid><description>&lt;p&gt;** 默认执行命名时，针对的是当前目录环境。如果加上 &lt;code&gt;-g&lt;/code&gt; 参数，则表示针对的是全局生效。**&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;npm 升级&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install npm -g
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看当前版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm -v
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看 npm 源配置&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config get registry
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;修改 npm 源&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config &lt;span class="nb"&gt;set&lt;/span&gt; registry http://registry.npm.taobao.org/
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# npm config set registry https://registry.npmjs.org/&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;临时指定 npm 安装源&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt; --registry&lt;span class="o"&gt;=&lt;/span&gt;https://registry.npm.taobao.org
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;设置 proxy&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config &lt;span class="nb"&gt;set&lt;/span&gt; proxy http://proxy.example.com:8080
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看 proxy&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config get proxy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;删除proxy&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config delete proxy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;查看所有配置&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm config list
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;列出安装的包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm list
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;安装 packages.json 中描述的包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;全局安装&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt; -g
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;局部安装 dependencies&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt; --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;局部安装 devDependencies&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt; --save-dev
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;指定安装最新版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt;@latest --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;指定安装版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt;@1.0.0 --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;指定安装大于等于@1.0.0 小于 2.2.0 版本&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt;@&lt;span class="s2"&gt;&amp;#34;&amp;gt;=2.0.0 &amp;lt;1.0.0&amp;#34;&lt;/span&gt; --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;删除全局包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm uninstall &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt; -g
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;删除局部包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm uninstall &lt;span class="o"&gt;[&lt;/span&gt;package name&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;列出本地全部可更新包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm outdated
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;升级全部包&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm update
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description><dc:creator>陈少文</dc:creator><category>命令</category><category>前端</category><category>NPM</category><category>Node.js</category><category>研发</category><category>学习</category></item><item><title>常用前端组件 List</title><link>https://www.chenshaowen.com/blog/component-list-of-front-library.html</link><pubDate>Fri, 19 Jan 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 19 Jan 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/component-list-of-front-library.html</guid><description>&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/CodeSeven/toastr"&gt;toastr&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;消息弹框提示&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://github.com/aui/artDialog"&gt;artDialog&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;对话框组件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://datatables.net/"&gt;DataTables&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;基于 jQuery 表格插件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.telerik.com/kendo-ui"&gt;KendoUI&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;非常全的 UI 框架，很多组件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://www.wangeditor.com/"&gt;wangEditor&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Web 富文本编辑器&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://www.jstree.com/"&gt;jstree&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;网页树形结构组件&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://www.hcharts.cn"&gt;highcharts&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://echarts.baidu.com/"&gt;echarts&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://d3js.org/"&gt;D3js&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;数据图表&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://select2.github.io/"&gt;select2&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;下拉框&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="http://jqueryvalidation.org/"&gt;validate&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;基于jquery的表单验证&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;&lt;a href="https://vuejs.org/"&gt;Vuejs&lt;/a&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;可以用于双向数据绑定，也可以用于构建单页应用&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>JavaScript</category><category>组件</category><category>研发</category><category>学习</category><category>库</category></item><item><title>GitLab CI 之前端 Webpack 实践</title><link>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</link><pubDate>Wed, 08 Nov 2017 09:15:56 +0000</pubDate><atom:modified>Wed, 08 Nov 2017 09:15:56 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/front-webpack-practice-of-gitlab-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;从 GitLab 8.0 开始，GitLab 开始集成 CI（持续集成） 功能。只需要在服务器上添加一个 Runner，同时在项目中添加一个 .gitlab-ci.yml 文件，就可以进行 CI。在 &lt;a href="https://www.chenshaowen.com/blog/build-and-configure-of-gitlab.html"&gt;GitLab 搭建与配置&lt;/a&gt; 中笔者记录了从零开始搭建 GitLab 服务的整个流程。在 &lt;a href="https://www.chenshaowen.com/blog/ci-practice-of-using-gitlab.html"&gt;GitLab CI 持续集成&lt;/a&gt; 中笔者交代了 GitLab CI 的一些基本概念，并给出了一个简单的 Demo。&lt;br /&gt;
+本文主要讨论的是使用 Git 作为代码仓库时，多人开发的工作模式；在前端开发过程中，如何利用 GitLab-CI 工具，自动化编译 Webpack 项目。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>持续集成</category><category>工具</category><category>DevOps</category><category>GitLab</category><category>CICD</category></item><item><title>Django 中对静态文件版本的控制</title><link>https://www.chenshaowen.com/blog/control-of-static-file-version-in-django.html</link><pubDate>Fri, 06 Oct 2017 09:58:43 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 09:58:43 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/control-of-static-file-version-in-django.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;为了快速地响应用户的需求、满足运营活动的需要，互联网产品通常有着非常高的发布频率。采用敏捷开发的方式，缩短了交付的周期，加快了产品的迭代，也给项目的文件管理带来了挑战。前端工程直接面向用户，首当其冲，最值得重视。频繁更新的图片、样式、交互，不同的版本文件，怎样保证用户获取一个可预期的结果呢？本文正是从这个问题出发，讨论相关的解决方案。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>前端</category><category>JavaScript</category><category>文件</category><category>研发</category><category>版本</category></item><item><title>Django 静态文件处理</title><link>https://www.chenshaowen.com/blog/django-static-file-processing.html</link><pubDate>Thu, 05 Oct 2017 15:42:27 +0000</pubDate><atom:modified>Thu, 05 Oct 2017 15:42:27 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/django-static-file-processing.html</guid><description>&lt;h2 id="1-django-静态文件分类"&gt;1. Django 静态文件分类&lt;/h2&gt;
+&lt;p&gt;Django 静态文件分为两类：static 和 media。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;static： 是页面引用的 JS、CSS、Image 等文件&lt;/li&gt;
+&lt;li&gt;media：是用户上传的文件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-生产环境配置"&gt;2. 生产环境配置&lt;/h2&gt;
+&lt;p&gt;生产环境，通常配置 Nginx 转发静态文件请求，而 Django 处理动态请求。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>前端</category><category>文件</category><category>Python</category><category>研发</category></item><item><title>GrowingIO 数据采集字段分析</title><link>https://www.chenshaowen.com/blog/growingio-collect-js-field-analysis.html</link><pubDate>Tue, 08 Aug 2017 22:01:35 +0000</pubDate><atom:modified>Tue, 08 Aug 2017 22:01:35 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/growingio-collect-js-field-analysis.html</guid><description>&lt;h2 id="1-字段含义"&gt;1. 字段含义&lt;/h2&gt;
+&lt;h3 id="11-u-用户id"&gt;1.1 u， 用户ID&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="nx"&gt;cookie&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;has&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;gr_user_id&lt;/span&gt;&lt;span class="p"&gt;){&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//使用 cookie 中的 gr_user_id 有效期十年
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;else&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//按照 &amp;#34;xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&amp;#34; 格式，随机生成一个 gr_user_id
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-s会话id"&gt;1.2 s，会话ID&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="nx"&gt;cookie&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;has&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;gr_session_id_&lt;/span&gt;&lt;span class="p"&gt;){&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//使用 cookie 中的 gr_session_id_
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt; &lt;span class="c1"&gt;//gr_session_id_，的有效期为 100 分钟
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;else&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//按照 &amp;#34;xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&amp;#34; 格式，随机生成一个 gr_session_id_
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="13-t事件类型"&gt;1.3 t，事件类型&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;imp，显示&lt;/li&gt;
+&lt;li&gt;vst，访问&lt;/li&gt;
+&lt;li&gt;clck，点击&lt;/li&gt;
+&lt;li&gt;chng，变更&lt;/li&gt;
+&lt;li&gt;sbmt，提交&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="14-tm当前时间"&gt;1.4 tm，当前时间&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="nb"&gt;Date&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;now&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;数据发出时，浏览器当前时间。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>数据</category><category>前端</category><category>分析</category><category>埋点</category><category>运营</category><category>研发</category><category>学习</category><category>数据采集</category></item><item><title>Axios ajax</title><link>https://www.chenshaowen.com/blog/axios-ajax.html</link><pubDate>Fri, 04 Aug 2017 07:07:11 +0000</pubDate><atom:modified>Fri, 04 Aug 2017 07:07:11 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/axios-ajax.html</guid><description>&lt;h2 id="1-基本概念"&gt;1. 基本概念&lt;/h2&gt;
+&lt;h3 id="11-ajax"&gt;1.1 Ajax&lt;/h3&gt;
+&lt;p&gt;Ajax 全称为 &amp;quot; Asynchronous JavaScript and XML &amp;ldquo;（异步 JavaScript 和 XML ）。其核心由 JavaScript、XmlHttpRequest 、DOM 对象组成，通过 XmlHttpRequest 对象，向服务器发送异步请求，从服务器获得数据，然后用 JavaScript 来操作 DOM 而更新页面。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>Axios</category><category>Ajax</category><category>API</category></item><item><title>Vue.js 组件库</title><link>https://www.chenshaowen.com/blog/vuejs-component-library.html</link><pubDate>Thu, 03 Aug 2017 21:53:02 +0000</pubDate><atom:modified>Thu, 03 Aug 2017 21:53:02 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/vuejs-component-library.html</guid><description>&lt;h2 id="1-ui组件"&gt;1. UI组件&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/element"&gt;element&lt;/a&gt; - 饿了么出品的Vue2的web UI工具套件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/airyland/vux"&gt;Vux&lt;/a&gt; - 基于Vue和WeUI的组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/iview/iview"&gt;iview&lt;/a&gt; - 基于 Vuejs 的开源 UI 组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/mint-ui"&gt;mint-ui&lt;/a&gt; - Vue 2的移动UI元素&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/museui/muse-ui"&gt;muse-ui&lt;/a&gt; - 三端样式一致的响应式 UI 库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/marcosmoura/vue-material"&gt;vue-material&lt;/a&gt; - 通过Vue Material和Vue 2建立精美的app应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuetifyjs/vuetify"&gt;vuetify&lt;/a&gt; - 为移动而生的Vue JS 2组件框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/JosephusPaye/Keen-UI"&gt;Keen-UI&lt;/a&gt; - 轻量级的基本UI组件合集&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wangdahoo/vonic"&gt;vonic&lt;/a&gt; - 快速构建移动端单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vue-multiselect"&gt;vue-multiselect&lt;/a&gt; - Vue.js选择框解决方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/eme"&gt;eme&lt;/a&gt; - 优雅的Markdown编辑器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/taylorchen709/vueAdmin"&gt;vueAdmin&lt;/a&gt; - 基于vuejs2和element的简单的管理员模板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pi0/bootstrap-vue"&gt;bootstrap-vue&lt;/a&gt; - 应用于Vuejs2的Twitter的Bootstrap 4组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/David-Desmaisons/Vue.Draggable"&gt;Vue.Draggable&lt;/a&gt; - 实现拖放和视图模型数组同步&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Zulko/eagle.js"&gt;eagle.js&lt;/a&gt; - hacker的幻灯片演示框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-awesome-swiper"&gt;vue-awesome-swiper&lt;/a&gt; - vue.js触摸滑动组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ratiw/vue-table"&gt;vue-table&lt;/a&gt; - 简化数据表格&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Coffcer/vue-chat"&gt;vue-chat&lt;/a&gt; - vuejs和vuex及webpack的聊天示例&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/chenz24/vue-blu"&gt;vue-blu&lt;/a&gt; - 帮助你轻松创建web应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-recyclerview"&gt;vue-recyclerview&lt;/a&gt; - 管理大列表的vue-recyclerview&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/VueCircleMenu"&gt;VueCircleMenu&lt;/a&gt; - 漂亮的vue圆环菜单&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-infinite-scroll"&gt;vue-infinite-scroll&lt;/a&gt; - VueJS的无限滚动指令&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/rafaelpimpa/buefy"&gt;buefy&lt;/a&gt; - 响应式UI组件轻量级库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/FE-Driver/vue-beauty"&gt;vue-beauty&lt;/a&gt; - 由vue和ant design创建的优美UI组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MopTym/vue-waterfall"&gt;vue-waterfall&lt;/a&gt; - Vue.js的瀑布布局组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/luojilab/radon-ui"&gt;radon-ui&lt;/a&gt; - 快速开发产品的Vue组件库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lookstudios/vue-loop"&gt;vue-loop&lt;/a&gt; - 无限的内容循环&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/apertureless/vue-chartjs"&gt;vue-chartjs&lt;/a&gt; - vue中的Chartjs的封装&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/myronliu347/vue-carbon"&gt;vue-carbon&lt;/a&gt; - 基于 vue 开发MD风格的移动端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-syntax-highlight"&gt;vue-syntax-highlight&lt;/a&gt; - Sublime Text语法高亮&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-echarts"&gt;vue-echarts&lt;/a&gt; - VueJS的ECharts组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/surmon-china/vue-quill-editor"&gt;vue-quill-editor&lt;/a&gt; - 基于Quill适用于Vue2的富文本编辑器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-amap"&gt;vue-amap&lt;/a&gt; - 基于Vue 2和高德地图的地图组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jinzhe/vue-calendar"&gt;vue-calendar&lt;/a&gt; - 日期选择插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PeachScript/vue-infinite-loading"&gt;vue-infinite-loading&lt;/a&gt; - VueJS的无限滚动插件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-开发框架"&gt;2. 开发框架&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue"&gt;vue.js&lt;/a&gt; - 流行的轻量高效的前端组件化方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/fundon/vue-admin"&gt;vue-admin&lt;/a&gt; - Vue管理面板框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/quasarframework/quasar"&gt;quasar&lt;/a&gt; - 响应式网站和混合移动应用程序&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimulatedGREG/electron-vue"&gt;electron-vue&lt;/a&gt; - Electron及VueJS快速启动样板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/PanJiaChen/vue-element-admin"&gt;vue-element-admin&lt;/a&gt; - vue2管理系统模板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/vuepack"&gt;vuepack&lt;/a&gt; - 现代VueJS启动器&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/N3-components/N3-components"&gt;N3-components&lt;/a&gt; - 快速构建页面和应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/honraytech/VueThink"&gt;VueThink&lt;/a&gt; - 前后端分离框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/petervmeijgaard/vue-2.0-boilerplate"&gt;vue-2.0-boilerplate&lt;/a&gt; - Vue2单页应用样板​&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hanan198501/vue-spa-template"&gt;vue-spa-template&lt;/a&gt; - 前后端分离后的单页应用开发&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-实用库"&gt;3. 实用库&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vuex"&gt;vuex&lt;/a&gt; - 专为 Vue.js 应用程序开发的状态管理模式&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-loader"&gt;vue-loader&lt;/a&gt; - Vue.js 针对Webpack的组件装载插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/vuejs/vue-validator"&gt;vue-validator&lt;/a&gt; - vue的验证器插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-lazyload"&gt;vue-lazyload&lt;/a&gt; - 用于懒加载的Vue模块&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/monterail/vuelidate"&gt;vuelidate&lt;/a&gt; - 简单轻量级的基于模块的Vue.js验证&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kazupon/vue-i18n"&gt;vue-i18n&lt;/a&gt; - VueJS的多语言切换插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zerqu/qingcheng"&gt;qingcheng&lt;/a&gt; - qingcheng主题&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MetinSeylan/Vue-Socket.io"&gt;Vue-Socketio&lt;/a&gt; - VueJS的socketio实现&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Justineo/vue-awesome"&gt;vue-awesome&lt;/a&gt; - VueJS字体Awesome组件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ElemeFE/vue-desktop"&gt;vue-desktop&lt;/a&gt; - 创建管理面板网站的UI库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/imcvampire/vue-axios"&gt;vue-axios&lt;/a&gt; - 将axios整合到VueJS的封装&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/declandewet/vue-meta"&gt;vue-meta&lt;/a&gt; - 管理app的meta信息&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ktquez/vue-head"&gt;vue-head&lt;/a&gt; - head标签的meta信息操作&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Akryum/meteor-vue-component"&gt;meteor-vue-component&lt;/a&gt; - vue和meteor整合&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/eddyerburgh/avoriaz"&gt;avoriaz&lt;/a&gt; - VueJS测试实用工具库&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/LinusBorg/portal-vue"&gt;portal-vue&lt;/a&gt; - 在组件外部渲染DOM&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jrainlau/vue-flatpickr"&gt;vue-flatpickr&lt;/a&gt; - 封装Flatpickr的Vue组件&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="4-服务端"&gt;4. 服务端&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/nuxt/nuxt.js"&gt;nuxt.js&lt;/a&gt; - 用于服务器渲染Vue app的最小化框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/egoist/unvue"&gt;unvue&lt;/a&gt; - 使用简单的通用VueJS应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/danmademe/express-vue"&gt;express-vue&lt;/a&gt; - 简单的使用服务器端渲染vue.js&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="5-辅助工具"&gt;5. 辅助工具&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/vue-play/vue-play"&gt;vue-play&lt;/a&gt; - 展示Vue组件的最小化框架&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/MiCottOn/DejaVue"&gt;DejaVue&lt;/a&gt; - Vuejs可视化及压力测试&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/OYsun/vscode-VueHelper"&gt;vscode-VueHelper&lt;/a&gt; - 目前vscode最好的vue代码提示插件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/NetanelBasal/vue-generate-component"&gt;vue-generate-component&lt;/a&gt; - 轻松生成Vue js组件的CLI工具&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="6-应用实例"&gt;6. 应用实例&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/phanan/koel"&gt;koel&lt;/a&gt; - 基于网络的个人音频流媒体服务&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/pagekit/pagekit"&gt;pagekit&lt;/a&gt; - 轻量级的CMS建站系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lin-xin/vue-manage-system"&gt;vue-manage-system&lt;/a&gt; - 后台管理系统解决方案&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Vuedo/vuedo"&gt;vuedo&lt;/a&gt; - 博客平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jackhutu/jackblog-vue"&gt;jackblog-vue&lt;/a&gt; - 个人博客系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jcc/blog"&gt;PJ Blog&lt;/a&gt; - 开源博客&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue-cnode"&gt;vue-cnode&lt;/a&gt; - 重写vue版cnode社区&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ericjjj/vms"&gt;vms&lt;/a&gt; - vuejs2管理系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ycwalker/CMS-of-Blog"&gt;CMS-of-Blog&lt;/a&gt; - 博客内容管理器&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="7-demo-示例"&gt;7. Demo 示例&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-elm"&gt;vue2-elm&lt;/a&gt; - 重写饿了么webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/shinygang/Vue-cnodejs"&gt;Vue-cnodejs&lt;/a&gt; - 基于vue重写Cnodejs.org的webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/javaSwing/NeteaseCloudWebApp"&gt;NeteaseCloudWebApp&lt;/a&gt; - 高仿网易云音乐的webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-happyfri"&gt;vue2-happyfri&lt;/a&gt; - vue2及vuex的入门练习项目&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hilongjw/vue-zhihu-daily"&gt;vue-zhihu-daily&lt;/a&gt; - 知乎日报 with Vuejs&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lzxb/vue2-demo"&gt;vue2-demo&lt;/a&gt; - 从零构建vue2 + vue-router + vuex 开发环境&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/useryangtao/vue-wechat"&gt;vue-wechat&lt;/a&gt; - vue.js开发微信app界面&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/eleme"&gt;eleme&lt;/a&gt; - 高仿饿了么app商家详情&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/kenberkeley/vue-demo"&gt;vue-demo&lt;/a&gt; - vue简易留言板&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lybenson/bilibili-vue"&gt;bilibili-vue&lt;/a&gt; - 全栈式开发bilibili首页&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/codecasts/spa-starter-kit"&gt;spa-starter-kit&lt;/a&gt; - 单页应用启动套件&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/SimonZhangITer/VueDemo_Sell_Eleme"&gt;VueDemo_Sell_Eleme&lt;/a&gt; - Vue2高仿饿了么外卖平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/Sioxas/vue-music"&gt;vue-music&lt;/a&gt; - Vue 音乐搜索播放&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jeneser/douban"&gt;douban&lt;/a&gt; - 基于vue全家桶的精致豆瓣DEMO&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/liangxiaojuan/vue-Meizi"&gt;vue-Meizi&lt;/a&gt; - vue最新实战项目&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhengguorong/maizuo"&gt;maizuo&lt;/a&gt; - vue/vuex/redux仿卖座网&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/zhaohaodang/vue-WeChat"&gt;vue-WeChat&lt;/a&gt; - 基于Vue2高仿微信App的单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/lavyun/vue-demo-kugou"&gt;vue-demo-kugou&lt;/a&gt; - vuejs仿写酷狗音乐webapp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/bailicangdu/vue2-manage"&gt;vue2-manage&lt;/a&gt; - 基于 vue + element-ui 的后台管理系统&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/yatessss/zhihudaily-vue"&gt;zhihudaily-vue&lt;/a&gt; - 知乎日报web版&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/ShanaMaid/vue-163-music"&gt;vue-163-music&lt;/a&gt; - vue仿网易云音乐客户端版&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue-axios-github"&gt;vue-axios-github&lt;/a&gt; - 登录拦截登出功能&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiakeqi/douban"&gt;douban&lt;/a&gt; - 模仿豆瓣前端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/andylei18/vue-shopping"&gt;vue-shopping&lt;/a&gt; - 蘑菇街移动端&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/canfoo/vue2.0-taopiaopiao"&gt;vue2.0-taopiaopiao&lt;/a&gt; - vue2.0与express构建淘票票页面&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/hzzly/xyy-vue"&gt;xyy-vue&lt;/a&gt; - 大学生交流平台&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/TIGERB/easy-vue"&gt;easy-vue&lt;/a&gt; - 使用Vue实现简易web&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/superman66/vue2.x-douban"&gt;vue2.x-douban&lt;/a&gt; - Vue2实现简易豆瓣电影webApp&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangqizheng/vue2-MiniQQ"&gt;vue2-MiniQQ&lt;/a&gt; - 基于Vue2实现的仿手机QQ单页面应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/wendaosanshou/mi-by-vue"&gt;mi-by-vue&lt;/a&gt; - VueJS仿小米官网&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/walleeeee/daily-zhihu"&gt;daily-zhihu&lt;/a&gt; - 基于Vue2的知乎日报单页应用&lt;/li&gt;
+&lt;li&gt;&lt;a href="https://github.com/jiangjiu/vue-leancloud-blog"&gt;vue-leancloud-blog&lt;/a&gt; - 一个前后端完全分离的单页应用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="8-参考"&gt;8. 参考&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://github.com/opendigg/awesome-github-vue"&gt;https://github.com/opendigg/awesome-github-vue&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>组件</category><category>Vuejs</category><category>转载</category></item><item><title>Base64 编码</title><link>https://www.chenshaowen.com/blog/base64-code.html</link><pubDate>Wed, 02 Aug 2017 17:00:31 +0000</pubDate><atom:modified>Wed, 02 Aug 2017 17:00:31 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/base64-code.html</guid><description>&lt;h2 id="1-应用场景"&gt;1. 应用场景&lt;/h2&gt;
+&lt;h3 id="11-mail"&gt;1.1 Mail&lt;/h3&gt;
+&lt;p&gt;由于 RFC821 要求邮件内容必须为 ASCII 码。当邮件中有其他的非ASCII字符或二进制数据时，就需要 Content-Transfer-Encoding，Base64是其中的一种方法。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>编码</category><category>数据</category><category>Base64</category><category>研发</category></item><item><title>页面使用自定义字体</title><link>https://www.chenshaowen.com/blog/page-uses-a-custom-font.html</link><pubDate>Tue, 01 Aug 2017 19:30:47 +0000</pubDate><atom:modified>Tue, 01 Aug 2017 19:30:47 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/page-uses-a-custom-font.html</guid><description>&lt;h2 id="1-font-family"&gt;1. Font-family&lt;/h2&gt;
+&lt;p&gt;网页上能使用的字体，限制在浏览器所在PC已经安装的几款字体。&lt;/p&gt;
+&lt;p&gt;Windows操作系统，中文字体：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;黑体：SimHei&lt;/li&gt;
+&lt;li&gt;宋体：SimSun&lt;/li&gt;
+&lt;li&gt;新宋体：NSimSun&lt;/li&gt;
+&lt;li&gt;仿宋：FangSong&lt;/li&gt;
+&lt;li&gt;楷体：KaiTi&lt;/li&gt;
+&lt;li&gt;仿宋GB2312：FangSongGB2312&lt;/li&gt;
+&lt;li&gt;楷体GB2312：KaiTiGB2312&lt;/li&gt;
+&lt;li&gt;微软雅黑：Microsoft YaHei&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;OS X操作系统，中文字体：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>CSS</category><category>研发</category><category>字体</category><category>学习</category></item><item><title>前后端对称加密传输 - AES</title><link>https://www.chenshaowen.com/blog/symmetric-encrypted-transmission-of-aes.html</link><pubDate>Wed, 26 Jul 2017 18:52:18 +0000</pubDate><atom:modified>Wed, 26 Jul 2017 18:52:18 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/symmetric-encrypted-transmission-of-aes.html</guid><description>&lt;h2 id="1基本概念"&gt;1.基本概念&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;对称加密：&lt;br /&gt;
+对称加密是，采用单密钥密码系统的加密方法，同一个密钥同时用作信息的加密和解密。由于速度快，常用于加密大量数据的传输。&lt;/li&gt;
+&lt;li&gt;DES（Data Encryption Standard），数据加密标准：&lt;br /&gt;
+DES的密钥长度是56比特，算法的理论安全强度是\( 2^{56} \)。随着计算机处理能力的增强，DES已经不能够提供足够的安全性。&lt;/li&gt;
+&lt;li&gt;AES（Advanced Encryption Standard），高级加密标准：&lt;br /&gt;
+1997年1月，美国国家标准技术研究所，开始征集高级加密标准，得到众多学者响应。经过层层筛选、性能测试，最后Rijndael算法被选中。该算法为比利时密码学家Joan Daemen和Vincent Rijmen所设计。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2基本原理"&gt;2.基本原理&lt;/h2&gt;
+&lt;p&gt;下面是加密过程的动态图。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>安全</category><category>前端</category><category>后端</category><category>加密</category><category>研发</category></item><item><title>Jekyll 搜索方案</title><link>https://www.chenshaowen.com/blog/jekyll-search-option.html</link><pubDate>Thu, 13 Jul 2017 19:24:52 +0000</pubDate><atom:modified>Thu, 13 Jul 2017 19:24:52 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/jekyll-search-option.html</guid><description>&lt;p&gt;简介：Jekyll是一套静态HTML生成工具。文档系统利用Jekyll进行部署，最终将Markdown转换为HTML文件输出。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;搜索功能的需求是，根据关键字，匹配文档的标题或者内容，列出匹配的文档列表。&lt;/strong&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Jekyll</category><category>博客</category><category>方案</category><category>数据</category><category>搜索</category><category>前端</category></item><item><title>Vue + Webpack 开发</title><link>https://www.chenshaowen.com/blog/101-of-vue-and-webpack-project.html</link><pubDate>Wed, 12 Jul 2017 17:26:29 +0000</pubDate><atom:modified>Wed, 12 Jul 2017 17:26:29 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/101-of-vue-and-webpack-project.html</guid><description>&lt;h2 id="1初始化项目"&gt;1，初始化项目&lt;/h2&gt;
+&lt;p&gt;vue-cli 是Vue官方发布的项目脚手架，使用 vue-cli 可以快速创建 Vue + Webpack项目。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-Bash" data-lang="Bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install -g vue-cli
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 全局安装vue-cli&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vue init webpack myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 创建vue项目，执行时，会提示输入项目的相关信息&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; myproject
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 进入项目&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 安装依赖包，新建node_modules文件夹，依赖包安装在此&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm run dev
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 本地运行，默认在http://localhost:8080，启动服务&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2目录结构说明"&gt;2，目录结构说明&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--build //webpack相关代码文件夹
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--build.js //生产环境结构代码
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--check-version.js //检查node、npm等版本
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-client.js //热加载相关代码
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev-server.js //本地服务器
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--utils.js //构建工具
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--vue-loader.conf.js //vue加载器
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.base.conf.js //webpack基本配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.dev.conf.js //webpack开发环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.test.conf.js //webpack测试环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--webpack.prod.conf.js //webpack生产环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--config //项目开发环境配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--index.js //项目基本配置
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--dev.env.js //开发环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--test.env.js //测试环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--prod.env.js //生产环境变量
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--src //项目源代码目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--assets //资源目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--components //组件目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--router //路由目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--APP.vue //页面入口文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;| |--main.js //程序入口文件，加载各种公共组件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--static //静态文件目录，比如：css、图片等静态文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--index.html //入口文件
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--test //单元测试文件目录
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--package.json //项目基本信息
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;|--README.md //项目说明
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="3新增一个页面"&gt;3，新增一个页面&lt;/h2&gt;
+&lt;p&gt;下面以增加一个页面为例，说明开发流程。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>工具</category><category>Vue</category><category>Webpack</category><category>研发</category></item><item><title>ECMAScript 6 入门</title><link>https://www.chenshaowen.com/blog/book/the-101-of-ecma-script.html</link><pubDate>Tue, 27 Jun 2017 20:05:01 +0000</pubDate><atom:modified>Tue, 27 Jun 2017 20:05:01 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/book/the-101-of-ecma-script.html</guid><description>&lt;p&gt;作者: 阮一峰&lt;/p&gt;
+&lt;p&gt;出版社: 电子工业出版社&lt;/p&gt;
+&lt;p&gt;出版年: 2014-8-1&lt;/p&gt;
+&lt;p&gt;ISBN: 9787121238369&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/06/ecmascript6.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="http://es6.ruanyifeng.com/"&gt;电子版&lt;/a&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>书籍</category><category>JavaScript</category><category>前端</category><category>学习</category></item><item><title>前后端分离 - Mock数据</title><link>https://www.chenshaowen.com/blog/mock-server.html</link><pubDate>Fri, 16 Jun 2017 21:10:54 +0000</pubDate><atom:modified>Fri, 16 Jun 2017 21:10:54 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/mock-server.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;前后端分离开发中，当后端 API 没有完成时，前端无法继续调试。为了前后端能并行开发，前端需要一套 API 的接口环境，这个就是 Mock API 。下面的图，对开发流程进行了很好的顺理。如果没有 Mock 数据的环节，前后端的联调会消耗非常多的时间。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>后端</category><category>Mock</category><category>研发</category></item><item><title>同源策略与跨域访问</title><link>https://www.chenshaowen.com/blog/same-origin-policy.html</link><pubDate>Tue, 13 Jun 2017 17:19:03 +0000</pubDate><atom:modified>Tue, 13 Jun 2017 17:19:03 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/same-origin-policy.html</guid><description>&lt;h2 id="1-同源策略"&gt;1. 同源策略&lt;/h2&gt;
+&lt;p&gt;同源策略是浏览器的安全基石。&lt;br /&gt;
+同源的定义，包括三个方面：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;协议相同&lt;/li&gt;
+&lt;li&gt;域名相同&lt;/li&gt;
+&lt;li&gt;端口相同&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;限制范围：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Cookie、LocalStorage 和 IndexDB 无法读取&lt;/li&gt;
+&lt;li&gt;DOM 无法获得&lt;/li&gt;
+&lt;li&gt;AJAX 请求不能发送&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;简单说，协议、域名、端口三者任意不同的两个 URL 之间不允许通信，范围包括获取对方 Cookie，DOM，发送 AJAX 请求。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>网络</category><category>安全</category><category>研发</category><category>CORS</category><category>学习</category><category>浏览器</category></item><item><title>数据可视化实战</title><link>https://www.chenshaowen.com/blog/book/interactive-data-visualization-for-the-web.html</link><pubDate>Fri, 26 May 2017 19:06:09 +0000</pubDate><atom:modified>Fri, 26 May 2017 19:06:09 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/book/interactive-data-visualization-for-the-web.html</guid><description>&lt;p&gt;副标题: 使用D3实际交互式图表&lt;/p&gt;
+&lt;p&gt;原作名: Interactive data visualization for the Web&lt;/p&gt;
+&lt;p&gt;作者: [美] Scott Murray&lt;/p&gt;
+&lt;p&gt;译者: 李松峰&lt;/p&gt;
+&lt;p&gt;出版社: 人民邮电出版社&lt;/p&gt;
+&lt;p&gt;出版年: 2013-6&lt;/p&gt;
+&lt;p&gt;ISBN: 9787115320117&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/05/interactive-data-visualization-for-the-web-logo.jpg" alt=""&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>书籍</category><category>数据</category><category>前端</category><category>可视化</category><category>D3</category><category>研发</category></item><item><title>XSS Cheat Sheet</title><link>https://www.chenshaowen.com/blog/xss-cheat-sheet.html</link><pubDate>Sat, 20 May 2017 09:12:31 +0000</pubDate><atom:modified>Sat, 20 May 2017 09:12:31 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/xss-cheat-sheet.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;如果使用Chrome浏览器测试XSS向量，请关闭浏览器对XSS的拦截功能。首先，关闭所有Chrome浏览器进程，然后执行：&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chrome.exe -args --disable-xss-auditor --args --disable-web-security
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;进入非Web安全模式。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>安全</category><category>XSS</category><category>研发</category><category>漏洞</category><category>前端</category></item><item><title>Web开发中快速导出Excel文件(附代码)</title><link>https://www.chenshaowen.com/blog/how-to-export-excel-quickly-in-web-development.html</link><pubDate>Thu, 18 May 2017 17:51:05 +0000</pubDate><atom:modified>Thu, 18 May 2017 17:51:05 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-export-excel-quickly-in-web-development.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;在Web开发中，常会遇到数据导出的需求。这篇主要介绍如何快速将数据导出，并保存为Excel文件。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-前端"&gt;1. 前端&lt;/h2&gt;
+&lt;p&gt;Web开发中，格式化数据常以table的形式展示。下面是一个人员薪酬信息表，以导出这份数据为例。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Django</category><category>前端</category><category>数据</category><category>Demo</category></item><item><title>jQuery插件开发</title><link>https://www.chenshaowen.com/blog/plugin-development-of-jquery.html</link><pubDate>Sun, 05 Mar 2017 17:16:43 +0000</pubDate><atom:modified>Sun, 05 Mar 2017 17:16:43 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/plugin-development-of-jquery.html</guid><description>&lt;h2 id="1-jquery特征"&gt;1. jQuery特征&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;jQuery消除了浏览器的兼容问题&lt;/li&gt;
+&lt;li&gt;遍历DOM树、选择元素&lt;/li&gt;
+&lt;li&gt;大量的插件库&lt;/li&gt;
+&lt;li&gt;工具函数库，$.type()、$.extent()等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;jQuery的核心函数，通常指的是一个工厂对象，即jQuery()函数，或者更为常用的别名$()函数。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>JavaScript</category><category>jQuery</category><category>研发</category><category>插件</category><category>学习</category></item><item><title>jQuery高级编程</title><link>https://www.chenshaowen.com/blog/book/professional-jquery.html</link><pubDate>Sun, 05 Mar 2017 15:39:16 +0000</pubDate><atom:modified>Sun, 05 Mar 2017 15:39:16 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/book/professional-jquery.html</guid><description>&lt;p&gt;英文名：Professional jQuery&lt;/p&gt;
+&lt;p&gt;作者: [美] 奥特罗，[美] 劳伦斯&lt;/p&gt;
+&lt;p&gt;出版社: 清华大学出版社出版&lt;/p&gt;
+&lt;p&gt;译者: 施宏斌&lt;/p&gt;
+&lt;p&gt;出版年: 2013-04&lt;/p&gt;
+&lt;p&gt;ISBN: 9787302317845&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/03/professional-jquery.jpg" alt=""&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>书籍</category><category>JavaScript</category><category>前端</category><category>学习</category></item><item><title>Vuejs入门实践</title><link>https://www.chenshaowen.com/blog/101-about-vuejs.html</link><pubDate>Mon, 02 Jan 2017 19:55:16 +0000</pubDate><atom:modified>Mon, 02 Jan 2017 19:55:16 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/101-about-vuejs.html</guid><description>&lt;h2 id="1-遇到了什么问题"&gt;1. 遇到了什么问题&lt;/h2&gt;
+&lt;p&gt;如果实现的功能简单，开发和维护容易，是不会有设计模式、框架等相关问题研究的。正是因为，Web系统复杂、需求变更快、复用多，开发人员多、人员交接频繁。我们需要一定的约定规则去规避，这些环节产生的风险。&lt;br /&gt;
+其中大量的研究工作在，系统层面：UI层、逻辑层、数据层的分离，开发人员层面：前端、后端分离。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>Vue</category><category>Vuejs</category><category>学习</category><category>研发</category></item><item><title>工具类产品交互优化案例分享</title><link>https://www.chenshaowen.com/blog/how-to-create-excellent-product-interaction.html</link><pubDate>Wed, 28 Dec 2016 20:05:13 +0000</pubDate><atom:modified>Wed, 28 Dec 2016 20:05:13 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-create-excellent-product-interaction.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本人所在的岗位职责，涉及全栈开发，不仅要用 Python 写后台逻辑，还要自己写前端界面和交互。开发的程序部署于 Paas 平台，考虑到开发人员是非专业前端，为了降低开发门槛，提供了一种类似 Dreamweaver 的工具。使得开发人员可以通过，拖拽、拷贝等形式快速开发出页面，然后转向后端程序的编写。这种开发机制的初衷是为了加快开发速度，但是随着应用开发的精品化，这种仅实现功能，不注重交互体验的方式不会长久。于是有了这次的优化分享。这里没有各种各样的心理学理论，只有一些前后优化的案例，希望能对大家的交互设计有所帮助。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>分享</category><category>前端</category><category>产品</category><category>研发</category><category>交互</category><category>UX</category></item><item><title>Chrome 扩展开发</title><link>https://www.chenshaowen.com/blog/how-to-develop-chrome-plugin.html</link><pubDate>Sun, 04 Dec 2016 15:19:06 +0000</pubDate><atom:modified>Sun, 04 Dec 2016 15:19:06 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-develop-chrome-plugin.html</guid><description>&lt;h2 id="1-chrome增强功能的方式扩展插件应用"&gt;1. Chrome增强功能的方式：扩展、插件、应用&lt;/h2&gt;
+&lt;p&gt;Google Chrome（谷歌浏览器）发展至今，已经不仅仅是一个浏览器，更像一个&lt;strong&gt;平台&lt;/strong&gt;，可以个性化的安装自己需要的服务，同时也可以通过它来发布自己提供的服务。目前主要有三种方式来扩展浏览器的功能：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>开发</category><category>前端</category><category>Chrome</category><category>扩展</category></item><item><title>JavaScript高级程序设计（第3版）</title><link>https://www.chenshaowen.com/blog/book/professional-javascript-for-web.html</link><pubDate>Sat, 03 Dec 2016 11:44:19 +0000</pubDate><atom:modified>Sat, 03 Dec 2016 11:44:19 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/book/professional-javascript-for-web.html</guid><description>&lt;p&gt;英文书名: Professional JavaScript for Web&lt;/p&gt;
+&lt;p&gt;作者: [美] Nicholas C. Zakas&lt;/p&gt;
+&lt;p&gt;出版社: 图灵程序设计丛书&lt;/p&gt;
+&lt;p&gt;出版年: 2012-3-29&lt;/p&gt;
+&lt;p&gt;ISBN: 9787115275790&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/05/javascript-logo.png" alt=""&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>书籍</category><category>前端</category><category>JavaScript</category><category>学习</category></item><item><title>JavaScript 的事件处理机制</title><link>https://www.chenshaowen.com/blog/js-event-handle-mechanism.html</link><pubDate>Tue, 29 Nov 2016 21:45:06 +0000</pubDate><atom:modified>Tue, 29 Nov 2016 21:45:06 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/js-event-handle-mechanism.html</guid><description>&lt;h2 id="1-事件处理模型冒泡和捕获型"&gt;1. 事件处理模型：冒泡和捕获型&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-html" data-lang="html"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;div&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;outer&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="p"&gt;&amp;lt;&lt;/span&gt;&lt;span class="nt"&gt;p&lt;/span&gt; &lt;span class="na"&gt;id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;#34;inner&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;Click!&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;p&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="p"&gt;&amp;lt;/&lt;/span&gt;&lt;span class="nt"&gt;div&lt;/span&gt;&lt;span class="p"&gt;&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;上面的代码当中一个div元素当中有一个p子元素，如果两个元素都有一个click的处理函数，那么我们怎么才能知道哪一个函数会首先被触发呢？&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>JavaScript</category><category>事件</category><category>研发</category></item><item><title>前端自动化构建工具 gulpjs</title><link>https://www.chenshaowen.com/blog/front-auto-build-tools-gulp.html</link><pubDate>Tue, 28 Jun 2016 21:59:04 +0000</pubDate><atom:modified>Tue, 28 Jun 2016 21:59:04 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/front-auto-build-tools-gulp.html</guid><description>&lt;h2 id="1-前端自动化构建工具"&gt;1. 前端自动化构建工具&lt;/h2&gt;
+&lt;p&gt;在处理前端场景时，用 Less 写 CSS，用 Jade 写 HTML，用 Browserify 模块化，为非覆盖式部署的资源加 MD5 戳等。这些工作如果纯手工来做，工作效率将会非常低。而前端自动化构建工具可以把这些重复工作一次配置，多次重复执行，极大的提高开发效率。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>前端</category><category>gulp</category><category>工具</category><category>研发</category><category>构建</category><category>学习</category><category>自动化</category></item></channel></rss>

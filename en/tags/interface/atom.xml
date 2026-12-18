@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Interface on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/interface/</link><description>Recent content in Interface on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 07 Dec 2023 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/interface/atom.xml" rel="self" type="application/rss+xml"/><item><title>My Restful API Specification</title><link>https://www.chenshaowen.com/en/blog/my-restful-api-specification.html</link><pubDate>Thu, 07 Dec 2023 00:00:00 +0000</pubDate><atom:modified>Thu, 07 Dec 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/my-restful-api-specification.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Mainly for standardizing the APIs I write myself, and also to help LLMs understand my APIs better.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-domain"&gt;1. Domain&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Use a dedicated domain whenever possible, for example &lt;code&gt;api.example.com&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-path"&gt;2. Path&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Always use lowercase letters.&lt;/li&gt;
+&lt;li&gt;Do not include an &lt;code&gt;/api&lt;/code&gt; prefix.&lt;/li&gt;
+&lt;li&gt;Do not include file extensions.&lt;/li&gt;
+&lt;li&gt;Do not put &lt;code&gt;/&lt;/code&gt; at the end. For a Restful API, &lt;code&gt;/&lt;/code&gt; separates resource levels, and a trailing &lt;code&gt;/&lt;/code&gt; causes confusion.&lt;/li&gt;
+&lt;li&gt;Use a versioned path &lt;code&gt;/v1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use plural forms, for example &lt;code&gt;/v1/users&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Use &lt;code&gt;-&lt;/code&gt; instead of &lt;code&gt;_&lt;/code&gt; for readability, so &lt;code&gt;/v1/mail-tasks&lt;/code&gt; rather than &lt;code&gt;/v1/mail_tasks&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="3-query"&gt;3. Query&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Name fields in lowercase snake case, for example &lt;code&gt;?first_name=abc&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;The total length of a query should stay within 2000 characters.&lt;/li&gt;
+&lt;li&gt;The POST method must not use query parameters.&lt;/li&gt;
+&lt;li&gt;Separate array parameters with commas, for example &lt;code&gt;?ids=1,2,3&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="4-method"&gt;4. Method&lt;/h2&gt;
+&lt;p&gt;Many teams in China use only the GET and POST methods for various reasons, or even only POST. Here I only describe the purpose of each method according to its semantics.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Interface</category><category>API</category><category>R&amp;D</category><category>Specification</category><category>LLM</category></item><item><title>Let's Learn Go -- (6) Interface</title><link>https://www.chenshaowen.com/en/blog/let-us-start-learning-go-6.html</link><pubDate>Fri, 04 Sep 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Sep 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/let-us-start-learning-go-6.html</guid><description>&lt;h2 id="1-interface-oriented-programming"&gt;1. Interface-Oriented Programming&lt;/h2&gt;
+&lt;h3 id="11-characteristics"&gt;1.1 Characteristics&lt;/h3&gt;
+&lt;p&gt;Interface-oriented programming emphasizes interaction between modules through interfaces. First, the caller specifies a set of method signatures; then, the callee implements that set of methods.&lt;/p&gt;
+&lt;p&gt;What sets interface programming apart from other programming styles is that it focuses on methods, not attributes. In many programming scenarios, methods are defined around attributes. As shown below:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Let's Learn Go</category><category>Interface</category><category>Learning</category></item><item><title>API of Serializer and ViewSet in restframework</title><link>https://www.chenshaowen.com/en/blog/api-of-viewset-and-serializer-in-rest-framework.html</link><pubDate>Tue, 20 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 20 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/api-of-viewset-and-serializer-in-rest-framework.html</guid><description>&lt;h2 id="1-serializer"&gt;1. Serializer&lt;/h2&gt;
+&lt;h3 id="11-data-validation"&gt;1.1 Data Validation&lt;/h3&gt;
+&lt;p&gt;When deserializing data, the validity of the data needs to be checked. At this point you can call is_valid() for validation, and if a validation error occurs, you can get the error message from the .errors attribute. For example:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;serializer&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;is_valid&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# False&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;serializer&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;errors&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# {&amp;#39;created&amp;#39;: [u&amp;#39;This field is required.&amp;#39;]}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The .is_valid() method takes an optional raise_exception flag; if a validation error exists, it throws a serializers.ValidationError exception.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>API</category><category>Interface</category><category>R&amp;D</category></item><item><title>ViewSet and Serializer in restframework</title><link>https://www.chenshaowen.com/en/blog/viewset-and-serializer-in-rest-framework.html</link><pubDate>Sun, 18 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 18 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/viewset-and-serializer-in-rest-framework.html</guid><description>&lt;h2 id="1-view-class-in-django"&gt;1. View Class in Django&lt;/h2&gt;
+&lt;p&gt;First, recall how Django handles a request. After receiving a request, Django creates a handler of type WSGIHandler, and the handler controls the entire processing flow.&lt;/p&gt;
+&lt;p&gt;So how are the request URL and the View associated with each other?&lt;/p&gt;
+&lt;p&gt;Django first loads the URLconf according to the &lt;code&gt;ROOT_URLCONF&lt;/code&gt; setting, then matches the URLpatterns in the URLconf one by one in order, stopping as soon as a match is found. It then calls the view function of the URLpattern with the HttpRequest object as an argument.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>API</category><category>Framework</category><category>Interface</category><category>R&amp;D</category></item><item><title>Using axios in Vue</title><link>https://www.chenshaowen.com/en/blog/using-axios-in-vue.html</link><pubDate>Mon, 25 Jun 2018 15:00:00 +0000</pubDate><atom:modified>Mon, 25 Jun 2018 15:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-axios-in-vue.html</guid><description>&lt;h2 id="1-installing-axios"&gt;1. Installing axios&lt;/h2&gt;
+&lt;p&gt;Install with npm&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install axios --save
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;There are two ways to register it globally:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Bind it to the prototype&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kr"&gt;import&lt;/span&gt; &lt;span class="nx"&gt;axios&lt;/span&gt; &lt;span class="nx"&gt;from&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;axios&amp;#34;&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nx"&gt;Vue&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;prototype&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;axios&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="nx"&gt;axios&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;With this approach, every Vue object gets a new axios object.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;this&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;axios&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;post&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;apiUrl&lt;/span&gt;&lt;span class="p"&gt;).&lt;/span&gt;&lt;span class="nx"&gt;then&lt;/span&gt;&lt;span class="p"&gt;((&lt;/span&gt;&lt;span class="nx"&gt;res&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="p"&gt;=&amp;gt;&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//do something
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;});&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="2"&gt;
+&lt;li&gt;Mount it on the windows object&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Anywhere in the DOM, you can use the axios function.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Interface</category><category>API</category><category>Vuejs</category><category>Axios</category><category>R&amp;D</category></item><item><title>Content-Type in the HTTP Header</title><link>https://www.chenshaowen.com/en/blog/content-type-http-header.html</link><pubDate>Sat, 30 Dec 2017 00:00:00 +0000</pubDate><atom:modified>Sat, 30 Dec 2017 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/content-type-http-header.html</guid><description>&lt;h2 id="1-http-header"&gt;1. HTTP Header&lt;/h2&gt;
+&lt;p&gt;The HTTP protocol is an application-layer specification built on top of TCP/IP, transmitted as ASCII text. The HTTP specification divides an HTTP request into three parts: the status line, the request headers, and the message body. Something like this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&amp;lt;method&amp;gt;&amp;lt;request-URL&amp;gt;&amp;lt;version&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&amp;lt;headers&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&amp;lt;entity-body&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;An HTTP header falls into four categories: general headers, request headers, response headers, and entity headers. Each header field consists of a field name, a colon, and a field value.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>HTTP</category><category>Interface</category><category>Backend</category><category>Protocol</category><category>R&amp;D</category></item><item><title>API Interface Specification</title><link>https://www.chenshaowen.com/en/blog/api-interface-specification.html</link><pubDate>Fri, 01 Dec 2017 00:00:00 +0000</pubDate><atom:modified>Fri, 01 Dec 2017 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/api-interface-specification.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In the process of Web application development, backend developers need to deliver API interfaces frequently, and frontend developers need to call API interfaces frequently. To lower communication costs and prevent possible security risks, and following the principle of convention over configuration, it is necessary to standardize the API specification. Restful API is a resource-centric approach to API design, where every operation targets a specific resource. In SaaS development, the Restful API style is recommended; this article mainly discusses some upfront conventions for Restful API in the SaaS development process.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Interface</category><category>API</category><category>R&amp;D</category><category>Specification</category></item><item><title>Getting Started with Django REST Framework</title><link>https://www.chenshaowen.com/en/blog/101-of-django-rest-framework.html</link><pubDate>Thu, 22 Jun 2017 23:50:15 +0000</pubDate><atom:modified>Thu, 22 Jun 2017 23:50:15 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/101-of-django-rest-framework.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In the SaaS development I work on, there is a fairly high demand for development efficiency. From project initiation, prototype design and evaluation, requirements confirmation, frontend design, and backend development through to final acceptance, we complete one iteration in just a few weeks. Guided by agile development, we began rolling out a frontend-backend separation model. The frontend focuses on pages and interaction, and the backend focuses on API interfaces. The backend provides APIs, which involve a whole series of concerns such as authentication, parameter validation, exception handling, and pagination. At the same time, these features share commonality across projects, so finding a suitable API scaffold became urgent. I previously looked into &lt;a href="https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html"&gt;Django Restful APIs with Tastypie&lt;/a&gt;. Compared with Tastypie&amp;rsquo;s simplicity and quick onboarding, Django REST Framework (DRF) requires more configuration but is more powerful and can be used for rapid API development.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Data</category><category>Backend</category><category>Interface</category><category>Django</category><category>Python</category><category>API</category><category>R&amp;D</category></item><item><title>Apidoc: Practice and Automated Generation</title><link>https://www.chenshaowen.com/en/blog/practice-and-automation-generation-of-apidoc.html</link><pubDate>Wed, 14 Jun 2017 17:22:45 +0000</pubDate><atom:modified>Wed, 14 Jun 2017 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/practice-and-automation-generation-of-apidoc.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In a frontend/backend separated architecture, API documentation changes hands frequently. When third-party interfaces are involved, API and documentation changes can be even faster in multi-party collaboration scenarios. To make maintaining the API and handing over documentation easier, here is a documentation generation tool worth recommending — apidoc.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-introduction-to-apidoc"&gt;1. Introduction to apidoc&lt;/h2&gt;
+&lt;p&gt;apidoc is an API documentation generation tool built on nodejs. It extracts content in a specific format from code comments and generates API documentation.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Interface</category><category>API</category><category>Documentation</category><category>R&amp;D</category></item><item><title>Django Restful APIs with Tastypie</title><link>https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html</link><pubDate>Tue, 13 Jun 2017 21:31:13 +0000</pubDate><atom:modified>Tue, 13 Jun 2017 21:31:13 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/restful-api-of-using-django-tastypie.html</guid><description>&lt;h2 id="1-restful"&gt;1. Restful&lt;/h2&gt;
+&lt;p&gt;REST is short for Representational State Transfer, meaning &amp;ldquo;representation state transfer&amp;rdquo;. Restful is a development philosophy and a software architecture style for the World Wide Web.&lt;/p&gt;
+&lt;h3 id="11-features-of-restful"&gt;1.1 Features of Restful&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Abstract resources&lt;br /&gt;
+Images, text, songs, and videos are all resource entities; on the network they are abstracted as resources. In Restful, JSON is often used as the carrier for these resources, uniformly exposing data to the outside world.&lt;/li&gt;
+&lt;li&gt;Uniform interface&lt;br /&gt;
+Create, read, update, and delete operations on data map to different HTTP methods.&lt;/li&gt;
+&lt;li&gt;GET (SELECT): Retrieve a resource (one or many) from the server.&lt;/li&gt;
+&lt;li&gt;POST (CREATE): Create a new resource on the server.&lt;/li&gt;
+&lt;li&gt;PUT (UPDATE): Update a resource on the server (the client provides the complete resource data).&lt;/li&gt;
+&lt;li&gt;PATCH (UPDATE): Update a resource on the server (the client provides only the resource data that needs to change).&lt;/li&gt;
+&lt;li&gt;DELETE (DELETE): Delete a resource from the server.&lt;/li&gt;
+&lt;li&gt;HEAD: Retrieve metadata about a resource.&lt;/li&gt;
+&lt;li&gt;OPTIONS: Retrieve information about which attributes of a resource the client can change.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-restful-rules"&gt;1.2 Restful Rules&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;API URL prefix. To keep the API extensible, it is recommended to set the API URL prefix to &lt;a href="http://example.com/api/v1/"&gt;http://example.com/api/v1/&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;URLs may contain only nouns. For example resource names and parameters, &lt;a href="http://example.com/api/v1/user/?id=1"&gt;http://example.com/api/v1/user/?id=1&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Operations are set via HTTP headers. There are five common HTTP methods — GET, POST, PUT, PATCH, DELETE — plus two less common verbs, HEAD and OPTIONS. Usage:
+&lt;ul&gt;
+&lt;li&gt;GET /zoos/: List all zoos&lt;/li&gt;
+&lt;li&gt;POST /zoos/: Create a zoo&lt;/li&gt;
+&lt;li&gt;GET /zoos/ID/: Get information about a specific zoo&lt;/li&gt;
+&lt;li&gt;PUT /zoos/ID/: Update information about a specific zoo (providing the zoo&amp;rsquo;s complete information)&lt;/li&gt;
+&lt;li&gt;PATCH /zoos/ID/: Update information about a specific zoo (providing partial information about the zoo)&lt;/li&gt;
+&lt;li&gt;DELETE /zoos/ID/: Delete a zoo&lt;/li&gt;
+&lt;li&gt;GET /zoos/ID/animals: List all animals of a specific zoo&lt;/li&gt;
+&lt;li&gt;DELETE /zoos/ID/animals/ID/: Delete a specific animal of a specific zoo&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Filtering rules&lt;/li&gt;
+&lt;li&gt;?limit=10: Specify the number of records to return&lt;/li&gt;
+&lt;li&gt;?offset=10: Specify the starting position of the returned records.&lt;/li&gt;
+&lt;li&gt;?page=2&amp;amp;per_page=100: Specify which page, and the number of records per page&lt;/li&gt;
+&lt;li&gt;?sortby=name&amp;amp;order=asc: Specify which attribute the results are sorted by, and the sort order&lt;/li&gt;
+&lt;li&gt;?animal_type_id=1: Specify filter conditions&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-tastypie"&gt;2. Tastypie&lt;/h2&gt;
+&lt;h3 id="21-introduction"&gt;2.1 Introduction&lt;/h3&gt;
+&lt;p&gt;Tastypie is a Restful API development framework based on Django. With simple configuration, it can expose Restful-style interfaces to the outside world.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Interface</category><category>API</category><category>Tastypie</category><category>R&amp;D</category></item></channel></rss>

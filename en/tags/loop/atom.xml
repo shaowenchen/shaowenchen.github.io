@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/Loop on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/loop/</link><description>Recent content in Tags/Loop on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 13 Jul 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/loop/atom.xml" rel="self" type="application/rss+xml"/><item><title>Loop Device Lifecycle Management</title><link>https://www.chenshaowen.com/en/blog/loop-device-lifecycle-management.html</link><pubDate>Mon, 13 Jul 2026 00:00:00 +0000</pubDate><atom:modified>Mon, 13 Jul 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/loop-device-lifecycle-management.html</guid><description>&lt;h2 id="1-creating-the-image-file"&gt;1. Creating the Image File&lt;/h2&gt;
+&lt;h3 id="11-when-loop-storage-fits"&gt;1.1 When Loop Storage Fits&lt;/h3&gt;
+&lt;p&gt;Treat an ordinary file as a &lt;code&gt;/dev/loopN&lt;/code&gt; block device: reads and writes go through the block device interface, while the backing file is still just a file on the host.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Mounting ISO and disk images&lt;/li&gt;
+&lt;li&gt;Local practice and stress testing&lt;/li&gt;
+&lt;li&gt;Encrypted volumes and ciphertext images&lt;/li&gt;
+&lt;li&gt;Simulating a cloud disk or a CSI block volume&lt;/li&gt;
+&lt;li&gt;Exposing files read-only&lt;/li&gt;
+&lt;li&gt;Temporary mounts&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Compared with a real disk, loop device performance is affected by the filesystem hosting the backing file; the association is not persistent by default, so after a reboot you generally have to run &lt;code&gt;losetup&lt;/code&gt; again or add it to &lt;code&gt;/etc/fstab&lt;/code&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Linux</category><category>Storage</category><category>Operations</category><category>loop</category></item></channel></rss>

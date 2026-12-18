@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/FIO on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/fio/</link><description>Recent content in Tags/FIO on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 30 Mar 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/fio/atom.xml" rel="self" type="application/rss+xml"/><item><title>为什么 NFS Over RDMA 比 NFS 的 FIO 大块读性能好很多</title><link>https://www.chenshaowen.com/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</link><pubDate>Sun, 30 Mar 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 30 Mar 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</guid><description>&lt;h2 id="1-背景"&gt;1. 背景&lt;/h2&gt;
+&lt;p&gt;在测试 NFS Over RDMA 的性能时，发现 4M 的文件的读取性能竟然能达到 45GB/s。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fio -numjobs&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;128&lt;/span&gt; -fallocate&lt;span class="o"&gt;=&lt;/span&gt;none -iodepth&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt; -ioengine&lt;span class="o"&gt;=&lt;/span&gt;libaio -direct&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; -rw&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;read&lt;/span&gt; -bs&lt;span class="o"&gt;=&lt;/span&gt;4M --group_reporting -size&lt;span class="o"&gt;=&lt;/span&gt;100m -time_based -runtime&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;30&lt;/span&gt; -name&lt;span class="o"&gt;=&lt;/span&gt;fio-test -directory&lt;span class="o"&gt;=&lt;/span&gt;/data1/nfs
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; READ: &lt;span class="nv"&gt;bw&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, 42.3GiB/s-42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s-45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;io&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;1269GiB &lt;span class="o"&gt;(&lt;/span&gt;1363GB&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;run&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;30019-30019msec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;而磁盘的 4M 多线程读取性能只有 6 GB/s&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fio -numjobs&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;128&lt;/span&gt; -fallocate&lt;span class="o"&gt;=&lt;/span&gt;none -iodepth&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt; -ioengine&lt;span class="o"&gt;=&lt;/span&gt;libaio -direct&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; -rw&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;read&lt;/span&gt; -bs&lt;span class="o"&gt;=&lt;/span&gt;4M --group_reporting -size&lt;span class="o"&gt;=&lt;/span&gt;100m -time_based -runtime&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;30&lt;/span&gt; -name&lt;span class="o"&gt;=&lt;/span&gt;fio-test -directory&lt;span class="o"&gt;=&lt;/span&gt;/data1/host
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; READ: &lt;span class="nv"&gt;bw&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;6190MiB/s &lt;span class="o"&gt;(&lt;/span&gt;6491MB/s&lt;span class="o"&gt;)&lt;/span&gt;, 6190MiB/s-6190MiB/s &lt;span class="o"&gt;(&lt;/span&gt;6491MB/s-6491MB/s&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;io&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;182GiB &lt;span class="o"&gt;(&lt;/span&gt;196GB&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;run&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;30152-30152msec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-nfs-over-rdma-vs-nfs"&gt;2. NFS Over RDMA VS NFS&lt;/h2&gt;
+&lt;h2 id="3-数据拷贝路径比较"&gt;3. 数据拷贝路径比较&lt;/h2&gt;
+&lt;h3 id="31-nfs"&gt;3.1 NFS&lt;/h3&gt;
+&lt;p&gt;传输路径:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>NFS</category><category>RDMA</category><category>FIO</category><category>性能</category></item></channel></rss>

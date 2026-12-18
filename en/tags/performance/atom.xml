@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Performance on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/performance/</link><description>Recent content in Performance on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 08 Feb 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/performance/atom.xml" rel="self" type="application/rss+xml"/><item><title>Multi-Node, Multi-Disk MinIO Cluster Performance Testing Under Different Erasure Code Configurations</title><link>https://www.chenshaowen.com/en/blog/multi-node-multi-disk-minio-cluster-performance-test-in-different-erasure-code-configurations.html</link><pubDate>Sun, 08 Feb 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 08 Feb 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/multi-node-multi-disk-minio-cluster-performance-test-in-different-erasure-code-configurations.html</guid><description>&lt;h2 id="1-erasure-code-configuration"&gt;1. Erasure Code Configuration&lt;/h2&gt;
+&lt;p&gt;The default erasure parity configuration is as follows:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Erasure Set Size&lt;/th&gt;
+&lt;th&gt;Default Parity (EC:M)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;1&lt;/td&gt;
+&lt;td&gt;EC:0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;2-3&lt;/td&gt;
+&lt;td&gt;EC:1&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4-5&lt;/td&gt;
+&lt;td&gt;EC:2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;6 - 7&lt;/td&gt;
+&lt;td&gt;EC:3&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;8 - 16&lt;/td&gt;
+&lt;td&gt;EC:4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The maximum parity is ERASURE_SET_SIZE/2, meaning the number of parity blocks cannot exceed the number of data blocks.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>MinIO</category><category>Storage</category><category>Operations</category><category>Performance</category><category>Testing</category><category>Benchmarking</category><category>Performance Testing</category></item><item><title>Why NFS Over RDMA Has Much Better FIO Large-Block Read Performance Than NFS</title><link>https://www.chenshaowen.com/en/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</link><pubDate>Sun, 30 Mar 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 30 Mar 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/nfs-over-rdma-vs-nfs-fio-large-block-read-write-performance.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;While testing the performance of NFS Over RDMA, I found that reading a 4M file could actually reach 45GB/s.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fio -numjobs&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;128&lt;/span&gt; -fallocate&lt;span class="o"&gt;=&lt;/span&gt;none -iodepth&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;2&lt;/span&gt; -ioengine&lt;span class="o"&gt;=&lt;/span&gt;libaio -direct&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt; -rw&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;read&lt;/span&gt; -bs&lt;span class="o"&gt;=&lt;/span&gt;4M --group_reporting -size&lt;span class="o"&gt;=&lt;/span&gt;100m -time_based -runtime&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;30&lt;/span&gt; -name&lt;span class="o"&gt;=&lt;/span&gt;fio-test -directory&lt;span class="o"&gt;=&lt;/span&gt;/data1/nfs
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; READ: &lt;span class="nv"&gt;bw&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, 42.3GiB/s-42.3GiB/s &lt;span class="o"&gt;(&lt;/span&gt;45.4GB/s-45.4GB/s&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;io&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;1269GiB &lt;span class="o"&gt;(&lt;/span&gt;1363GB&lt;span class="o"&gt;)&lt;/span&gt;, &lt;span class="nv"&gt;run&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;30019-30019msec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Yet the disk&amp;rsquo;s 4M multi-threaded read performance is only 6 GB/s.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>NFS</category><category>RDMA</category><category>FIO</category><category>Performance</category></item><item><title>What Are FLOPs</title><link>https://www.chenshaowen.com/en/blog/what-is-flops.html</link><pubDate>Mon, 09 Sep 2024 10:00:00 +0000</pubDate><atom:modified>Mon, 09 Sep 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/what-is-flops.html</guid><description>&lt;h2 id="1-about-flops"&gt;1. About FLOPs&lt;/h2&gt;
+&lt;p&gt;FLOPs (Floating Point Operations Per Second) refers to the number of floating-point operations performed per second.&lt;/p&gt;
+&lt;p&gt;Specifically:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A single floating-point addition, such as a + b, counts as one floating-point operation.&lt;/li&gt;
+&lt;li&gt;A single floating-point multiplication, such as a * b, also counts as one floating-point operation.&lt;/li&gt;
+&lt;li&gt;Other basic floating-point operations, such as division and square root, can also be counted as one floating-point operation.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-single-and-double-precision"&gt;2. Single and Double Precision&lt;/h2&gt;
+&lt;p&gt;Under the format defined by ANSI/IEEE Std. 754-1985, a format used for 32-bit numbers is called single precision, and one used for 64-bit numbers is called double precision.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>Machine Learning</category><category>LLM</category><category>FLOPs</category><category>Learning</category><category>Compute</category><category>Performance</category><category>Metrics</category></item><item><title>Network Performance Testing Tool iperf</title><link>https://www.chenshaowen.com/en/blog/network-performance-testing-tool-iperf.html</link><pubDate>Wed, 22 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 22 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/network-performance-testing-tool-iperf.html</guid><description>&lt;h2 id="1-installation"&gt;1. Installation&lt;/h2&gt;
+&lt;p&gt;Ubuntu&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;apt-get install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;CentOS&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y iperf3
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-parameters"&gt;2. Parameters&lt;/h2&gt;
+&lt;p&gt;The principle behind iperf3 is that the client sends packets to the server so the network can be analyzed. It has two running modes: client and server.&lt;/p&gt;
+&lt;p&gt;The iperf3 parameters fall into three groups: common parameters, client parameters, and server parameters.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Network</category><category>Performance</category><category>Testing</category><category>iperf</category><category>Operations</category><category>Tools</category></item><item><title>Django Performance: Database Query Optimization</title><link>https://www.chenshaowen.com/en/blog/database-query-optimization-of-django-performance.html</link><pubDate>Wed, 20 Mar 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 20 Mar 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/database-query-optimization-of-django-performance.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article mainly offers optimization advice on Django fields and queries, and also introduces a performance analysis tool called Django-silk. I hope it helps you develop high-performance Django projects.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-dbas-advice"&gt;1. DBA&amp;rsquo;s Advice&lt;/h2&gt;
+&lt;h3 id="11-table-field-design"&gt;1.1 Table Field Design&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Avoid null values; null values are hard to optimize queries around and take up extra index space&lt;/li&gt;
+&lt;li&gt;Prefer INT over BIGINT, and describe fields as accurately as possible&lt;/li&gt;
+&lt;li&gt;Use enums or integers instead of string types&lt;/li&gt;
+&lt;li&gt;Use TIMESTAMP instead of DATETIME&lt;/li&gt;
+&lt;li&gt;Do not put more than 20 fields in a single table&lt;/li&gt;
+&lt;li&gt;Store IPs as integers&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-indexes"&gt;1.2 Indexes&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Create indexes on Where and Order By operations&lt;/li&gt;
+&lt;li&gt;Fields with sparse value distribution are not suitable for indexing&lt;/li&gt;
+&lt;li&gt;Strings are best not used as primary keys&lt;/li&gt;
+&lt;li&gt;Enforce UNIQUE at the application layer&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="13-sql-queries"&gt;1.3 SQL Queries&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Do not perform column arithmetic, which may cause a table scan&lt;/li&gt;
+&lt;li&gt;Avoid %xxx-style queries&lt;/li&gt;
+&lt;li&gt;Reduce JOIN operations&lt;/li&gt;
+&lt;li&gt;Use LIMIT to fetch paged data rather than fetching everything&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-django-model-advice"&gt;2. Django Model Advice&lt;/h2&gt;
+&lt;p&gt;The correspondence between ORM and DB:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Database</category><category>Optimization</category><category>Performance</category><category>Django</category><category>Python</category><category>R&amp;D</category></item><item><title>Django Performance: Sharding Databases and Tables</title><link>https://www.chenshaowen.com/en/blog/sub-db-and-table-of-django-performance.html</link><pubDate>Tue, 19 Mar 2019 00:00:00 +0000</pubDate><atom:modified>Tue, 19 Mar 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/sub-db-and-table-of-django-performance.html</guid><description>&lt;h2 id="1-the-problem-we-hit"&gt;1. The Problem We Hit&lt;/h2&gt;
+&lt;p&gt;The frontend requests are heavy, concurrency is high, and access is slow. The bottlenecks show up mainly as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Large single tables&lt;/li&gt;
+&lt;li&gt;Large single databases&lt;/li&gt;
+&lt;li&gt;Slow network IO&lt;/li&gt;
+&lt;li&gt;Slow disk IO&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Optimizing network and disk IO mainly relies on hardware upgrades. In theory, a database imposes no limit on the size of a single database or a single table, but an oversized single database or table means more requests land on a single machine, putting pressure on IO.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Database</category><category>Sharding</category><category>Performance</category><category>Database Sharding</category><category>Table Sharding</category></item><item><title>Django Debugging Tool django-debug-toolbar</title><link>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</link><pubDate>Fri, 06 Oct 2017 10:45:58 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 10:45:58 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-debug-toolbar.html</guid><description>&lt;h2 id="1-about-djangos-performance"&gt;1. About Django&amp;rsquo;s Performance&lt;/h2&gt;
+&lt;p&gt;Django is a web application framework written in Python. With Django you can develop complex, data-driven websites very simply and efficiently. At the same time, Django pays close attention to component reusability, pluggability, agile development, and DRY (Don&amp;rsquo;t Repeat Yourself). To a certain extent, Django is an application framework very well suited to implementing business logic.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Tools</category><category>Testing</category><category>Performance</category><category>Debugging</category><category>R&amp;D</category></item><item><title>Linux Performance Command Tools</title><link>https://www.chenshaowen.com/en/blog/linux-performance-command-tools.html</link><pubDate>Sun, 28 May 2017 15:47:41 +0000</pubDate><atom:modified>Sun, 28 May 2017 15:47:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/linux-performance-command-tools.html</guid><description>&lt;p&gt;There are many performance tools on the Linux platform, enough to make your head spin, but long-term exploration and experience have shown that the most useful ones are still those time-tested, simple little utilities. Below are the command-line tools collected from system performance expert Brendan D. Gregg&amp;rsquo;s talk on Linux performance (Linux Performance Tools).&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Linux</category><category>Performance</category><category>Operations</category><category>Monitoring</category><category>Learning</category><category>Troubleshooting</category><category>Tuning</category><category>Commands</category><category>Observability</category></item><item><title>Enabling HTTP/2 in Nginx</title><link>https://www.chenshaowen.com/en/blog/nginx-open-http2.html</link><pubDate>Thu, 23 Jun 2016 21:20:17 +0000</pubDate><atom:modified>Thu, 23 Jun 2016 21:20:17 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/nginx-open-http2.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article mainly covers how to install Nginx from source on Linux and enable HTTP/2, and it also compares the speed of accessing this site over HTTP/1.1 versus HTTP/2.0.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-building-and-installing-nginx"&gt;1. Building and Installing Nginx&lt;/h2&gt;
+&lt;p&gt;First you need to download &lt;a href="http://nginx.org/"&gt;Nginx&lt;/a&gt; and a few of its dependencies. &lt;a href="http://www.zlib.net/"&gt;Zlib&lt;/a&gt; compresses data when a web request is transferred, saving bandwidth; &lt;a href="http://www.pcre.org/"&gt;PCRE&lt;/a&gt; matches URLs with regular expressions for routing and dispatch; &lt;a href="https://www.openssl.org/"&gt;OpenSSL&lt;/a&gt; or &lt;a href="http://www.libressl.org/"&gt;LibreSSL&lt;/a&gt;, the secure sockets algorithm library, provides HTTPS support. The latest versions are used below:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Nginx</category><category>HTTP/2</category><category>Operations</category><category>Network</category><category>Performance</category></item></channel></rss>

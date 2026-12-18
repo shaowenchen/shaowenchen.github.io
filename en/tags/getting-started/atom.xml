@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Getting Started on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/getting-started/</link><description>Recent content in Getting Started on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 24 Jun 2021 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/getting-started/atom.xml" rel="self" type="application/rss+xml"/><item><title>Building and Using Go Private Packages</title><link>https://www.chenshaowen.com/en/blog/building-and-using-go-private-packages.html</link><pubDate>Thu, 24 Jun 2021 00:00:00 +0000</pubDate><atom:modified>Thu, 24 Jun 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/building-and-using-go-private-packages.html</guid><description>&lt;h2 id="1-create-a-go-modules-project"&gt;1. Create a Go Modules Project&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Create the directory&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mkdir go-test
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; go-test
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Initialize the package&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go mod init gitlab.private.com/shaowenchen/go-test
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go: creating new go.mod: module gitlab.private.com/shaowenchen/go-test
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go: to add module requirements and sums:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; go mod tidy
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Add the business code&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;main.go&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Getting Started</category><category>Build</category><category>R&amp;D</category></item><item><title>Getting Started with Go</title><link>https://www.chenshaowen.com/en/blog/book/the-way-to-go.html</link><pubDate>Thu, 06 Jun 2019 07:16:21 +0000</pubDate><atom:modified>Thu, 06 Jun 2019 07:16:21 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/the-way-to-go.html</guid><description>&lt;p&gt;English title: The Way To Go&lt;/p&gt;
+&lt;p&gt;Subtitle: A Thorough Introduction To The Go Programming Language&lt;/p&gt;
+&lt;p&gt;Author: Ivo Balbaert&lt;/p&gt;
+&lt;p&gt;Publisher: iUniverse&lt;/p&gt;
+&lt;p&gt;Publication year: 2012-3-8&lt;/p&gt;
+&lt;p&gt;ISBN: 9781469769165&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2019/06/the-way-to-go.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Notes:&lt;/p&gt;
+&lt;p&gt;This is a Go primer I would personally recommend. Because Go has evolved rapidly in recent years, parts of the original text are already out of date. I read the Chinese translation. The Chinese edition was revised to match the current version of the Go language.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Go</category><category>Getting Started</category><category>Learning</category></item><item><title>Go Development Configuration</title><link>https://www.chenshaowen.com/en/blog/configuration-of-developing-go.html</link><pubDate>Wed, 23 Jan 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 23 Jan 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/configuration-of-developing-go.html</guid><description>&lt;h2 id="1-common-environment-variables"&gt;1. Common Environment Variables&lt;/h2&gt;
+&lt;h3 id="11-goroot"&gt;1.1 GOROOT&lt;/h3&gt;
+&lt;p&gt;$GOROOT is the local directory where the Go package is installed.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; /c/Go
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ls
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;AUTHORS CONTRIBUTORS PATENTS VERSION bin favicon.ico misc robots.txt &lt;span class="nb"&gt;test&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;CONTRIBUTING.md LICENSE README.md api doc lib pkg src
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-gopath"&gt;1.2 GOPATH&lt;/h3&gt;
+&lt;p&gt;$GOPATH is the Go workspace directory, used to hold code, third-party libraries, compiled intermediate files, and so on.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Getting Started</category><category>Environment Variables</category><category>Development Environment</category><category>R&amp;D</category></item><item><title>Getting Started with Go</title><link>https://www.chenshaowen.com/en/blog/101-of-go-language.html</link><pubDate>Sun, 07 Jan 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 07 Jan 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/101-of-go-language.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;For the past decade or so, C/C++ has not developed well in the computing field and has not kept pace with the advance of computers.&lt;/p&gt;
+&lt;p&gt;With existing programming languages, development speed and system efficiency often cannot be had at the same time. Either execution is fast but development and compilation are inefficient, or execution is slow but compilation is efficient. So a programming language was needed with relatively fast execution, compilation, and development alike — and Go emerged out of nowhere.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Programming</category><category>Getting Started</category><category>Learning</category></item><item><title>Getting Started with DDoS Attacks</title><link>https://www.chenshaowen.com/en/blog/ddos-101.html</link><pubDate>Thu, 23 Feb 2017 20:17:24 +0000</pubDate><atom:modified>Thu, 23 Feb 2017 20:17:24 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/ddos-101.html</guid><description>&lt;h2 id="1-what-is-ddos"&gt;1. What Is DDoS&lt;/h2&gt;
+&lt;p&gt;Take the Spring Festival ticket rush: the moment high-speed rail tickets go on sale, people all over the country send connection requests to the 12306 servers. The 12306 servers then either stop responding or respond slowly to web requests. That constitutes a DDoS attack — through a large number of concurrent requests, the target service is forced to become degraded, or even to shut down.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Network</category><category>Security</category><category>DDoS</category><category>Getting Started</category></item></channel></rss>

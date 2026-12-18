@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Source Code on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/source-code/</link><description>Recent content in Source Code on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 12 Mar 2018 11:22:55 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/source-code/atom.xml" rel="self" type="application/rss+xml"/><item><title>Python2 Source Code Study: Dictionary and List Implementation</title><link>https://www.chenshaowen.com/en/blog/dictionary-and-list-structure-in-python2.html</link><pubDate>Mon, 12 Mar 2018 11:22:55 +0000</pubDate><atom:modified>Mon, 12 Mar 2018 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/dictionary-and-list-structure-in-python2.html</guid><description>&lt;h2 id="1-why-dictionary-lookups-are-faster-than-list-lookups"&gt;1. Why Dictionary Lookups Are Faster Than List Lookups&lt;/h2&gt;
+&lt;p&gt;First, take a look at the following piece of code.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-python" data-lang="python"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;time&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;t&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="n"&gt;data&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nb"&gt;chr&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;97&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;123&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# data = dict.fromkeys(data,True)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;9999999&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;find&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;aa&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;b&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;cc&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;d&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;ee&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;]:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="n"&gt;find&lt;/span&gt; &lt;span class="ow"&gt;not&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;append&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;find&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;after_filter&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;print&lt;/span&gt; &lt;span class="n"&gt;time&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="n"&gt;t&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Run it as is:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Learning</category><category>R&amp;D</category></item><item><title>Python 2 Source Code Study: Windows Compilation</title><link>https://www.chenshaowen.com/en/blog/compiling-python2-source-code-under-windows.html</link><pubDate>Fri, 09 Mar 2018 11:22:55 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/compiling-python2-source-code-under-windows.html</guid><description>&lt;h2 id="1-compiler-preparation"&gt;1. Compiler Preparation&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;Prepare the Python source code&lt;br /&gt;
+From the official Python website, download the source code for the Python version you need to compile. The one chosen here is the latest Python 2 release, &lt;code&gt;Python-2.7.14.tar.xz&lt;/code&gt;, &lt;a href="https://www.python.org/downloads/source/"&gt;click here to go there&lt;/a&gt;.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Prepare a compiler&lt;br /&gt;
+On Windows, the project files built into the Python 2.7 source code can be opened with Visual Studio 2008 or 2010. VS 2013 can of course compile it as well — when importing the project, just choose to upgrade the VC++ compiler and libraries. The one used here is &lt;code&gt;VS2013_RTM_PRO_CHS&lt;/code&gt;, &lt;a href="http://download.microsoft.com/download/7/A/C/7AC27F37-FDFE-4991-B18A-962E26E31BD1/VS2013_RTM_PRO_CHS.iso"&gt;click to download&lt;/a&gt;.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Windows</category><category>Learning</category><category>Compilation</category><category>R&amp;D</category></item><item><title>Python2 Source Code Study: pyc</title><link>https://www.chenshaowen.com/en/blog/python2-source-of-pyc.html</link><pubDate>Fri, 09 Mar 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python2-source-of-pyc.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article uses the Python 2.7.8 source code as an example.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-common-file-formats-in-python"&gt;1. Common File Formats in Python&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;py file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A Python source code file, which can be modified with a text editor.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;pyc file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The bytecode file generated after Python source code is compiled.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;pyw file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;When a pyc file is executed, a console window appears; when a pyw file is executed, it does not. A pyw file is mainly used to run pure GUI (graphical user interface) programs, and running it requires the Pythonw interpreter.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Source Code</category><category>Compilation</category><category>Learning</category><category>R&amp;D</category></item><item><title>Arachni Security Scanner Source Code Analysis (Part 1)</title><link>https://www.chenshaowen.com/en/blog/source-code-analysis-of-arachni-1.html</link><pubDate>Fri, 16 Jun 2017 21:02:22 +0000</pubDate><atom:modified>Fri, 16 Jun 2017 21:02:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/source-code-analysis-of-arachni-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Arachni is a web security vulnerability scanner built on the Ruby on Rails framework.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-ruby-on-rails"&gt;1. Ruby on Rails&lt;/h2&gt;
+&lt;p&gt;Ruby on Rails, abbreviated ROR, is a web framework that consists of two parts: the Ruby language and the Rails framework. Ruby had always been popular in Japan, until 2004, when a 26-year-old Dane, David Heinemeier Hansson, proposed the web framework Rails. Only then did people around the world begin to appreciate the flexibility and efficiency of Ruby and Rails.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Security</category><category>Source Code</category><category>R&amp;D</category><category>Ruby</category></item><item><title>Ghost Source Code Analysis (Part 1): Directory Structure</title><link>https://www.chenshaowen.com/en/blog/source-analysis-of-ghost-1.html</link><pubDate>Thu, 30 Jun 2016 08:53:53 +0000</pubDate><atom:modified>Thu, 30 Jun 2016 08:53:53 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/source-analysis-of-ghost-1.html</guid><description>&lt;p&gt;Ghost version:&amp;ldquo;version&amp;rdquo;: &amp;ldquo;0.9.0-beta.2&amp;rdquo;&lt;br /&gt;
+|&amp;mdash; content Content directory&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; apps directory, currently empty; apps may be deployed directly on Ghost in the future&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; data Database folder&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; images Image folder&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; themes Ghost theme folder&lt;br&gt;&lt;br /&gt;
+|&amp;mdash; core Core module directory&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; client Client-side code folder&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; server Server-side code folder&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; shared Shared folder&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; test Test file directory&lt;br&gt;&lt;br /&gt;
+| |&amp;mdash; index.js Server startup entry point&lt;br&gt;&lt;br /&gt;
+|&amp;mdash; config.example.js Configuration file example&lt;br&gt;&lt;br /&gt;
+|&amp;mdash; Gruntfile.js Grunt configuration file&lt;br&gt;&lt;br /&gt;
+|&amp;mdash; index.js Main function entry file&lt;br&gt;&lt;br /&gt;
+|&amp;mdash; package.json Project configuration&lt;br&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Ghost</category><category>Source Code</category><category>Node.js</category><category>Blog</category><category>Learning</category><category>R&amp;D</category></item></channel></rss>

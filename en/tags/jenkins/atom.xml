@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Jenkins on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/jenkins/</link><description>Recent content in Jenkins on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 18 Jul 2022 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/jenkins/atom.xml" rel="self" type="application/rss+xml"/><item><title>How to Hijack docker.io Image Traffic to a Private Repository</title><link>https://www.chenshaowen.com/en/blog/hijack-docker-io-req-to-private-repository.html</link><pubDate>Mon, 18 Jul 2022 00:00:00 +0000</pubDate><atom:modified>Mon, 18 Jul 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/hijack-docker-io-req-to-private-repository.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2022/07/docker-registry.png" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="1-self-signing-a-dockerio-domain-certificate"&gt;1. Self-signing a *.docker.io Domain Certificate&lt;/h2&gt;
+&lt;h3 id="11-creating-a-ca-certificate"&gt;1.1 Creating a CA Certificate&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Generate the CA certificate private key&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openssl genrsa -out ca.key &lt;span class="m"&gt;4096&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Generate the CA certificate&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openssl req -x509 -new -nodes -sha512 -days &lt;span class="m"&gt;3650&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -subj &lt;span class="s2"&gt;&amp;#34;/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=chenshaowen.com&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -key ca.key &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -out ca.crt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-creating-a-dockerio-domain-certificate"&gt;1.2 Creating a &lt;code&gt;*.docker.io&lt;/code&gt; Domain Certificate&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Generate the private key&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openssl genrsa -out docker.io.key &lt;span class="m"&gt;4096&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Generate the certificate signing request (CSR)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openssl req -sha512 -new &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -subj &lt;span class="s2"&gt;&amp;#34;/C=CN/ST=Beijing/L=Beijing/O=example/OU=Personal/CN=*.docker.io&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -key docker.io.key &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -out docker.io.csr
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Generate the x509 v3 extension&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat &amp;gt; v3.ext &lt;span class="s"&gt;&amp;lt;&amp;lt;-EOF
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;authorityKeyIdentifier=keyid,issuer
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;basicConstraints=CA:FALSE
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;extendedKeyUsage = serverAuth
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;subjectAltName = @alt_names
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;[alt_names]
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;DNS.1=docker.io
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;DNS.2=*.docker.io
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s"&gt;EOF&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Generate the &lt;code&gt;*.docker.io&lt;/code&gt; domain certificate&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openssl x509 -req -sha512 -days &lt;span class="m"&gt;3650&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -extfile v3.ext &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -CA ca.crt -CAkey ca.key -CAcreateserial &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -in docker.io.csr &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; -out docker.io.crt
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="13-viewing-all-the-generated-files"&gt;1.3 Viewing All the Generated Files&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ls
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ca.crt ca.key ca.srl docker.io.cert docker.io.crt docker.io.csr docker.io.key v3.ext
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-deploying-the-registry-and-configuring-the-https-certificate"&gt;2. Deploying the Registry and Configuring the HTTPS Certificate&lt;/h2&gt;
+&lt;h3 id="21-deploying-an-nginx-proxy-to-forward-https-traffic"&gt;2.1 Deploying an Nginx Proxy to Forward HTTPS Traffic&lt;/h3&gt;
+&lt;p&gt;Here we configure an Nginx to terminate the HTTPS certificate, forwarding requests for the &lt;code&gt;*.docker.io&lt;/code&gt; domain to the Registry.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Kubernetes</category><category>Docker</category><category>Images</category><category>Operations</category><category>Security</category></item><item><title>Several Communication Methods for Jenkins Agent</title><link>https://www.chenshaowen.com/en/blog/a-few-communication-methods-of-jenkins-agent.html</link><pubDate>Mon, 01 Nov 2021 00:00:00 +0000</pubDate><atom:modified>Mon, 01 Nov 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-few-communication-methods-of-jenkins-agent.html</guid><description>&lt;h2 id="1-ssh"&gt;1. SSH&lt;/h2&gt;
+&lt;p&gt;Connection direction: Master actively connects to Agent&lt;/p&gt;
+&lt;p&gt;Requirements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Master can connect directly to Agent over SSH&lt;/li&gt;
+&lt;li&gt;The SSHD service is running on Agent&lt;/li&gt;
+&lt;li&gt;Jenkins has the SSH Credentials Plugin and the SSH Build Agents plugin installed&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-jnlp"&gt;2. JNLP&lt;/h2&gt;
+&lt;p&gt;Connection direction: Agent actively connects to Master&lt;/p&gt;
+&lt;p&gt;Requirements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Agent can reach Master&lt;/li&gt;
+&lt;li&gt;Agent needs a JVM environment to run&lt;/li&gt;
+&lt;li&gt;Master needs to expose port 50000 (the default) for Agent communication&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Port 50000 is the service port of the Jenkins Master; no other service program needs to be run for it.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>CICD</category><category>DevOps</category><category>Operations</category></item><item><title>Why Does Jenkins Always Schedule to the Same Node</title><link>https://www.chenshaowen.com/en/blog/why-does-jenkins-agent-like-going-to-the-same-node.html</link><pubDate>Thu, 02 Sep 2021 00:00:00 +0000</pubDate><atom:modified>Thu, 02 Sep 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/why-does-jenkins-agent-like-going-to-the-same-node.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;Many build nodes were added to Jenkins using the same Label for pipelines to use, but Jenkins tends to run builds on the same node every time.&lt;/p&gt;
+&lt;p&gt;This leads to concurrency problems: a single node is overloaded while other nodes sit idle, so the load is extremely unbalanced.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>CICD</category><category>DevOps</category><category>Kubernetes</category><category>Scheduling</category><category>Operations</category><category>Troubleshooting</category></item><item><title>How to Customize Your Own Jenkins Image</title><link>https://www.chenshaowen.com/en/blog/how-to-customize-your-jenkins.html</link><pubDate>Sat, 05 Jun 2021 00:00:00 +0000</pubDate><atom:modified>Sat, 05 Jun 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-customize-your-jenkins.html</guid><description>&lt;h2 id="1-how-to-deploy-jenkins"&gt;1. How to Deploy Jenkins&lt;/h2&gt;
+&lt;p&gt;To make the tests below easier, let me first introduce two ways to deploy Jenkins. Here I use the &lt;code&gt;shaowenchen/jenkins:2.277.4&lt;/code&gt; image. In a production environment, you should replace it with the official &lt;code&gt;jenkins/jenkins&lt;/code&gt; image or your own custom image.&lt;/p&gt;
+&lt;h3 id="11-running-with-docker-compose"&gt;1.1 Running with docker-compose&lt;/h3&gt;
+&lt;p&gt;The docker-compose.yaml file&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>CICD</category><category>Jenkins</category><category>Docker</category><category>Operations</category></item><item><title>Best Practices for Jenkins on Kubernetes</title><link>https://www.chenshaowen.com/en/blog/best-practices-for-jenkins-on-kubernetes.html</link><pubDate>Fri, 04 Jun 2021 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Jun 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/best-practices-for-jenkins-on-kubernetes.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/06/jenkins-on-kubernetes.jpg" alt=""&gt;&lt;/p&gt;
+&lt;h2 id="1-configure-larger--xms--xmx-parameters"&gt;1. Configure Larger -Xms -Xmx Parameters&lt;/h2&gt;
+&lt;p&gt;Jenkins is an orchestration engine written in Java, and it stops the world (STW) during a Full GC. At large build scale, STW can prevent Jenkins from handling new requests.&lt;/p&gt;
+&lt;p&gt;To avoid frequent STW while also increasing concurrency, it is recommended to set a larger heap, &lt;code&gt;-Xms3g -Xmx6g -XX:MaxRAM=6g&lt;/code&gt;. The specific values can be set according to monitoring metrics; after a Java Full GC, memory usage drops sharply.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>CICD</category><category>Jenkins</category><category>Kubernetes</category><category>Operations</category></item><item><title>Jenkins vs. Tekton</title><link>https://www.chenshaowen.com/en/blog/jenkins-vs-tekton.html</link><pubDate>Sat, 01 May 2021 00:00:00 +0000</pubDate><atom:modified>Sat, 01 May 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-vs-tekton.html</guid><description>&lt;p&gt;Below is a list comparing Jenkins and Tekton:&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Feature&lt;/th&gt;
+&lt;th&gt;Jenkins&lt;/th&gt;
+&lt;th&gt;Tekton&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Programming language&lt;/td&gt;
+&lt;td&gt;Java&lt;/td&gt;
+&lt;td&gt;Golang&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Language for developing plugins&lt;/td&gt;
+&lt;td&gt;Java&lt;/td&gt;
+&lt;td&gt;Shell, Yaml&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Pipeline description language&lt;/td&gt;
+&lt;td&gt;Groovy, Shell&lt;/td&gt;
+&lt;td&gt;Yaml, Shell&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Plugin ecosystem&lt;/td&gt;
+&lt;td&gt;Many plugins, LDAP, GitLab&lt;/td&gt;
+&lt;td&gt;Lacking&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Number of plugins&lt;/td&gt;
+&lt;td&gt;1500+&lt;/td&gt;
+&lt;td&gt;100+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Compatibility between plugins&lt;/td&gt;
+&lt;td&gt;May conflict, cannot be upgraded freely&lt;/td&gt;
+&lt;td&gt;Fully compatible&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Secondary development&lt;/td&gt;
+&lt;td&gt;Wrapping the API&lt;/td&gt;
+&lt;td&gt;Composing Tasks&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;High availability&lt;/td&gt;
+&lt;td&gt;Integrates Gearman, master-slave mode&lt;/td&gt;
+&lt;td&gt;Relies on Kubernetes&amp;rsquo; high availability&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Concurrent build scale per instance&lt;/td&gt;
+&lt;td&gt;A few hundred concurrent builds&lt;/td&gt;
+&lt;td&gt;Relies on Kubernetes&amp;rsquo; Pod management capability, so it can be very large&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Data storage&lt;/td&gt;
+&lt;td&gt;Local disk&lt;/td&gt;
+&lt;td&gt;Etcd&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Supports automatic triggering&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Has commercial support&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>CICD</category><category>Jenkins</category><category>Tekton</category><category>Kubernetes</category><category>DevOps</category><category>Comparison</category></item><item><title>Jenkins Services on Kubernetes Can Drop Docker Now</title><link>https://www.chenshaowen.com/en/blog/using-podman-to-build-images-under-kubernetes-and-jenkins.html</link><pubDate>Thu, 25 Feb 2021 00:00:00 +0000</pubDate><atom:modified>Thu, 25 Feb 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-podman-to-build-images-under-kubernetes-and-jenkins.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/02/podman-jenkins.png" alt=""&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;In principle, Jenkins can use Podman to build images in any Kubernetes cluster; this article uses Containerd as the example.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-dropping-docker-brings-new-challenges-to-cicd"&gt;1. Dropping Docker Brings New Challenges to CICD&lt;/h2&gt;
+&lt;p&gt;In CICD scenarios, we often need to build and push images within a pipeline.&lt;/p&gt;
+&lt;p&gt;In an earlier document, &lt;a href="https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html"&gt;Creating Jenkins Slaves Dynamically on Kubernetes&lt;/a&gt;, I described how mounting the &lt;code&gt;/var/run/docker.sock&lt;/code&gt; file allows images to be built and pushed in a Docker-driven Kubernetes cluster. In &lt;a href="https://www.chenshaowen.com/en/blog/how-to-use-docker-in-docker.html"&gt;How to Use Docker in Docker&lt;/a&gt;, I explained this in more detail; the principle is sharing the host&amp;rsquo;s Docker Daemon.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>DevOps</category><category>CICD</category><category>Docker</category><category>Kubernetes</category><category>Podman</category></item><item><title>How to Connect a Remote macOS Physical Machine for Jenkins Pipeline Builds</title><link>https://www.chenshaowen.com/en/blog/how-to-run-the-pipeline-on-remote-osx.html</link><pubDate>Sun, 22 Nov 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 22 Nov 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-run-the-pipeline-on-remote-osx.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article also applies to connecting physical machines with ARM or MIPS architectures and FreeBSD or Windows systems. If Jenkins can reach the build machine, you can skip the Frp part.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-the-problem"&gt;1. The Problem&lt;/h2&gt;
+&lt;p&gt;In scenarios where Kubernetes is the infrastructure, when Jenkins runs a build pipeline it creates a separate Pod for each pipeline for building. The container environment inside the Pod can be customized as needed, which makes extension very convenient and satisfies the vast majority of requirements.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>macOS</category><category>CICD</category><category>CI</category><category>DevOps</category></item><item><title>How to Use Docker in Docker</title><link>https://www.chenshaowen.com/en/blog/how-to-use-docker-in-docker.html</link><pubDate>Sat, 21 Nov 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 21 Nov 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-use-docker-in-docker.html</guid><description>&lt;h2 id="1-typical-use-cases"&gt;1. Typical Use Cases&lt;/h2&gt;
+&lt;p&gt;In CI, there is usually a CI Engine responsible for parsing the pipeline and controlling the whole build process, while the actual build is delegated to an Agent. Jenkins and GitLab both work this way.&lt;/p&gt;
+&lt;p&gt;As shown below, there are many kinds of Agents that connect to the CI Engine. This is to meet the varying build environment requirements of different projects.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Kubernetes</category><category>Containers</category><category>CI</category><category>CICD</category><category>Operations</category><category>Learning</category><category>DinD</category><category>Build</category><category>Jenkins</category></item><item><title>Whiteboard Sharing - Jenkins on Kubernetes</title><link>https://www.chenshaowen.com/en/blog/whiteboard-jenkins-on-kubernetes.html</link><pubDate>Mon, 19 Oct 2020 00:08:00 +0000</pubDate><atom:modified>Mon, 19 Oct 2020 00:08:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/whiteboard-jenkins-on-kubernetes.html</guid><description>&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2020/10/jenkins-on-k8s.svg" alt=""&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Kubernetes</category><category>Whiteboard Sharing</category><category>DevOps</category><category>Operations</category></item><item><title>KubeSphere DevOps 3.0 Pipeline Operations Guide</title><link>https://www.chenshaowen.com/en/blog/the-operation-guide-of-kubesphere-devops-3-0-pipeline.html</link><pubDate>Wed, 14 Oct 2020 00:00:00 +0000</pubDate><atom:modified>Wed, 14 Oct 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-operation-guide-of-kubesphere-devops-3-0-pipeline.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This post mainly covers how to operate and maintain a DevOps pipeline, and how to solve some common problems. The problems fall mainly into two categories: one is Kubernetes-related and fairly general in nature; the other is business-related and requires some understanding of the domain before you can solve problems with half the effort. The content of this document will be continuously updated on a rolling basis.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>KubeSphere</category><category>Kubernetes</category><category>DevOps</category><category>Jenkins</category><category>Operations</category><category>CICD</category></item><item><title>KubeSphere DevOps 3.0 Pipeline Development Guide</title><link>https://www.chenshaowen.com/en/blog/the-development-guide-of-kubesphere-devops-3-0-pipeline.html</link><pubDate>Tue, 13 Oct 2020 00:00:00 +0000</pubDate><atom:modified>Tue, 13 Oct 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-development-guide-of-kubesphere-devops-3-0-pipeline.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;KubeSphere DevOps consists of two parts: S2I and Pipeline. In the community, OpenShift provides an application packaging tool called S2I; for details, see &lt;a href="https://www.chenshaowen.com/en/blog/using-s2i-to-build-cloud-native-applications.html"&gt;Building Cloud-Native Applications with S2I&lt;br /&gt;
+&lt;/a&gt; . KubeSphere turned it into a service, using a CRD managed by a separate Operator, and its functionality is fairly self-contained. In 3.0, however, Pipeline is still tightly coupled with KubeSphere Core, which makes setting up an environment and debugging it somewhat complex. This post is mainly a guide for developers maintaining and doing secondary development on KubeSphere DevOps 3.0.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>KubeSphere</category><category>Kubernetes</category><category>DevOps</category><category>Jenkins</category><category>Development Environment</category><category>R&amp;D</category><category>Operations</category></item><item><title>Jenkins X Is Not Jenkins, but a Tech Stack</title><link>https://www.chenshaowen.com/en/blog/jenkins-x-is-not-jenkins-but-stack.html</link><pubDate>Sun, 16 Aug 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 16 Aug 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-x-is-not-jenkins-but-stack.html</guid><description>&lt;h2 id="1-introduction-to-jenkins-x"&gt;1. Introduction to Jenkins X&lt;/h2&gt;
+&lt;p&gt;Relying on its massive plugin ecosystem, Jenkins currently holds most of the enterprise CICD engine market share. But in the cloud native era, Jenkins has also exposed many problems: a single point of service, disk storage, memory usage, and so on.&lt;/p&gt;
+&lt;p&gt;Around Kubernetes, Jenkins X offers a DevOps approach better suited to the cloud native era. Jenkins X is not a distribution of Jenkins; more precisely, Jenkins X is a tech stack for application release and deployment.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tech Stack</category><category>Jenkins</category><category>Jenkins-X</category><category>Kubernetes</category><category>DevOps</category><category>CICD</category><category>Operations</category></item><item><title>Stress Test: Dynamically Creating Jenkins Agents on Kubernetes</title><link>https://www.chenshaowen.com/en/blog/the-stress-test-about-kubernetes-dynamically-creates-jenkins-agent.html</link><pubDate>Sun, 02 Aug 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 02 Aug 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-stress-test-about-kubernetes-dynamically-creates-jenkins-agent.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In the previous document, we took advantage of the elasticity Kubernetes provides to &lt;a href="https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html"&gt;dynamically create Jenkins Slaves on Kubernetes&lt;/a&gt;. This document is mainly a stress test of Jenkins under large-scale builds.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-cluster-configuration"&gt;1. Cluster Configuration&lt;/h2&gt;
+&lt;h3 id="11-kubernetes-version"&gt;1.1 Kubernetes Version&lt;/h3&gt;
+&lt;p&gt;The version used here is v1.16.7&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl version
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Client Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;16&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.16.7&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;be3d344ed06bff7a4fc60656200a93c74f31f9a4&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2020-02-11T19:34:02Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.13.6&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;16&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.16.7&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;be3d344ed06bff7a4fc60656200a93c74f31f9a4&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2020-02-11T19:24:46Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.13.6&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-number-of-nodes"&gt;1.2 Number of Nodes&lt;/h3&gt;
+&lt;p&gt;The cluster has 16 nodes in total.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Kubernetes</category><category>DevOps</category><category>CICD</category><category>Testing</category><category>Operations</category></item><item><title>Analyzing the Lightweight Checkout Problem in Jenkins</title><link>https://www.chenshaowen.com/en/blog/the-question-of-lightweight-checkout-in-jenkins.html</link><pubDate>Mon, 22 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Mon, 22 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-question-of-lightweight-checkout-in-jenkins.html</guid><description>&lt;h2 id="1-what-problem-we-hit"&gt;1. What Problem We Hit&lt;/h2&gt;
+&lt;p&gt;A Jenkins build log threw an error:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Started by user admin
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Lightweight checkout support not available, falling back to full checkout.
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Checking out git https://github.com/shaowenchen/pipeline-test.git into /var/jenkins_home/workspace/abc@script to &lt;span class="nb"&gt;read&lt;/span&gt; Jenkinsfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Unable to access &lt;span class="s1"&gt;&amp;#39;.git/index.lock&amp;#39;&lt;/span&gt;: File exists.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Cause analysis:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Git</category><category>DevOps</category><category>Troubleshooting</category></item><item><title>Build Artifacts and Cache in Jenkins</title><link>https://www.chenshaowen.com/en/blog/artifacts-and-cache-in-jenkins.html</link><pubDate>Sun, 21 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 21 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/artifacts-and-cache-in-jenkins.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;In a CICD flow, there are two main kinds of things that need to be saved: build artifacts and caches. Build artifacts are the final execution result, and caches exist to speed up the next build. This post mainly describes how to archive build artifacts and caches in Jenkins, along with a hands-on example backed by object storage. Some of the examples use &lt;a href="https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html"&gt;Creating a Jenkins Slave Dynamically on Kubernetes&lt;/a&gt; to run builds; the configuration process can be found in the linked document.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>S3</category><category>DevOps</category><category>Cache</category></item><item><title>Jenkins Plugin Development</title><link>https://www.chenshaowen.com/en/blog/how-to-develop-the-plugin-of-jenkins.html</link><pubDate>Sat, 20 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 20 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-develop-the-plugin-of-jenkins.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Using Jenkins always means dealing with all kinds of plugins. To practice DevOps better, we should also be capable of developing plugins ourselves, so the whole process can converge inside Jenkins.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-jenkins-plugins"&gt;1. Jenkins Plugins&lt;/h2&gt;
+&lt;h3 id="11-the-plugin-ecosystem"&gt;1.1 The Plugin Ecosystem&lt;/h3&gt;
+&lt;p&gt;Jenkins&amp;rsquo; predecessor Hudson started in 2004, and 16 years on it is still a mainstream CI/CD engine. Besides the Master-Agent distributed build and Pipeline orchestration that Jenkins provides, another very important reason is its powerful plugin ecosystem.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>DevOps</category><category>CICD</category><category>R&amp;D</category><category>Plugin</category><category>Java</category><category>Learning</category></item><item><title>Kubernetes Windows Nodes Dynamically Provide Jenkins Agents</title><link>https://www.chenshaowen.com/en/blog/windows-node-to-dynamicly-provide-jenkins-agent-on-k8s.html</link><pubDate>Sun, 14 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 14 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/windows-node-to-dynamicly-provide-jenkins-agent-on-k8s.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Building on the previous two documents, &lt;a href="https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html"&gt;Creating Jenkins Slaves Dynamically on Kubernetes&lt;/a&gt; and &lt;a href="https://www.chenshaowen.com/en/blog/add-windows-node-for-k8s.html"&gt;Adding Windows Nodes to Kubernetes to Provide Dynamic Jenkins Build Agents&lt;/a&gt;, this document mainly attempts to dynamically provide Windows build agents on Kubernetes.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-adding-pipelines"&gt;1. Adding Pipelines&lt;/h2&gt;
+&lt;p&gt;For the Kubernetes and Jenkins integration part, refer to the two documents above; here we simply create two pipelines to test with.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Kubernetes</category><category>Windows</category><category>DevOps</category></item><item><title>Analyzing the "not a tree" Git Operation in Jenkins</title><link>https://www.chenshaowen.com/en/blog/git-reference-not-a-tree-in-jenkins.html</link><pubDate>Sun, 17 May 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 17 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/git-reference-not-a-tree-in-jenkins.html</guid><description>&lt;h2 id="1-problem-description"&gt;1. Problem Description&lt;/h2&gt;
+&lt;p&gt;When a Webhook was configured to automatically trigger a Jenkins pipeline, the following error occurred:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;hudson.plugins.git.GitException: Command &lt;span class="s2"&gt;&amp;#34;git checkout -f 23b446ea&amp;#34;&lt;/span&gt; returned status code 128:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;stdout:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;stderr: fatal: reference is not a tree: 23b446ea
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-how-git-manages-versions"&gt;2. How Git Manages Versions&lt;/h2&gt;
+&lt;p&gt;Git is a content-addressable filesystem. Git maintains a sha tree, and any historical node can be traced back to via its sha value. Let&amp;rsquo;s look at the commit records first:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Troubleshooting</category><category>Jenkins</category><category>DevOps</category><category>Git</category></item><item><title>Building an Automated Test System with Kubernetes and Jenkins</title><link>https://www.chenshaowen.com/en/blog/build-an-automated-test-system-using-kubernetes-and-jenkins.html</link><pubDate>Thu, 12 Dec 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 12 Dec 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-an-automated-test-system-using-kubernetes-and-jenkins.html</guid><description>&lt;h2 id="1-test-layering"&gt;1. Test Layering&lt;/h2&gt;
+&lt;p&gt;The purpose of testing is to verify expected behavior and uncover latent defects. Testing strengthens confidence that a qualified product can be delivered, and it is what makes agile iteration possible. You could say that testing determines the development pace of a product.&lt;/p&gt;
+&lt;p&gt;The network model has the seven-layer OSI and the four-layer TCP, while development patterns include MTV, MVC, MVP, MVVM, and so on. High cohesion, low coupling; dividing responsibilities, splitting into modules, and layering. Then structuring and standardization, as the technology gradually matures.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Testing</category><category>Automation</category><category>Kubernetes</category><category>Jenkins</category><category>DevOps</category><category>CICD</category><category>Operations</category></item><item><title>Dynamically Creating a Jenkins Slave on Kubernetes</title><link>https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html</link><pubDate>Fri, 06 Dec 2019 00:00:00 +0000</pubDate><atom:modified>Fri, 06 Dec 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/creating-jenkins-slave-dynamically-on-kubernetes.html</guid><description>&lt;h2 id="1-jenkins-working-modes"&gt;1. Jenkins Working Modes&lt;/h2&gt;
+&lt;p&gt;Jenkins has a single-Master, multi-Slave architecture. The Master assigns tasks and manages services. Slaves execute the actual tasks.&lt;/p&gt;
+&lt;p&gt;Even when multiple Masters are deployed, they remain independent of one another and cannot coordinate scheduling. A high-availability Jenkins solution requires an external task distribution framework, such as gearman, to coordinate scheduling across the Masters.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Kubernetes</category><category>CICD</category><category>DevOps</category><category>Operations</category></item><item><title>Dial Testing Services with Jenkins</title><link>https://www.chenshaowen.com/en/blog/how-to-dial-up-testing-using-jenkins.html</link><pubDate>Wed, 04 Dec 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 04 Dec 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-dial-up-testing-using-jenkins.html</guid><description>&lt;h2 id="1-why-dial-testing"&gt;1. Why Dial Testing&lt;/h2&gt;
+&lt;p&gt;For some of the critical services in a system, we usually set up monitoring. When a failure occurs, it can be detected as quickly as possible and a notification sent to the people who care. Once a failure has occurred, the failure process can be traced effectively.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Dial Testing</category><category>Monitoring</category><category>DevOps</category><category>Operations</category></item><item><title>How to Build an Automated Deployment Pipeline for Django with Jenkins, Docker, and GitLab</title><link>https://www.chenshaowen.com/en/blog/how-to-use-jenkins-docker-gitlab-to-build-django-automated-deployment-process.html</link><pubDate>Sun, 25 Nov 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 25 Nov 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-use-jenkins-docker-gitlab-to-build-django-automated-deployment-process.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;One of the illusions that programmers at big companies easily fall into is mistaking platform capabilities for their own abilities. In a large team, we should not focus only on our own little patch of ground; we need to understand every part of the platform. On one hand, this helps us make better use of the platform&amp;rsquo;s features; on the other, it helps our own technical growth. This article describes how to build an automated development and deployment pipeline for Django using Jenkins, Docker, and GitLab. The relevant tools are all open source and ready to use out of the box.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>GitLab</category><category>Jenkins</category><category>Docker</category><category>DevOps</category><category>CICD</category><category>R&amp;D</category><category>Operations</category></item><item><title>Jenkins Integrated Robot Framework Automated Testing</title><link>https://www.chenshaowen.com/en/blog/jenkins-integrated-robot-framework-testing.html</link><pubDate>Sun, 05 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 05 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-integrated-robot-framework-testing.html</guid><description>&lt;h2 id="1-installing-a-headless-browser"&gt;1. Installing a Headless Browser&lt;/h2&gt;
+&lt;h3 id="11-installing-phantomjs-on-centos"&gt;1.1 Installing PhantomJS on CentOS&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Download and extract&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Visit &lt;a href="http://phantomjs.org/download.html"&gt;Phantomjs&lt;/a&gt;, find the download link for &lt;code&gt;Download phantomjs-2.1.1-linux-x86_64.tar.bz2&lt;/code&gt;, and copy it.&lt;/p&gt;
+&lt;p&gt;Run the following commands on CentOS:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 如果没有安装 bzip2 可能会报错&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install bzip2.x86_64
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar -jxvf phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mv phantomjs-2.1.1-linux-x86_64 /usr/local/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Add it to the environment variables&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim /etc/profile
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Append the following at the end of the file:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RobotFramework</category><category>Automation</category><category>Continuous Integration</category><category>Testing</category><category>DevOps</category><category>Jenkins</category><category>R&amp;D</category></item><item><title>Jenkins Pipeline Usage and Debugging</title><link>https://www.chenshaowen.com/en/blog/jenkins-pipeline-usging-and-debug.html</link><pubDate>Mon, 14 Aug 2017 13:13:55 +0000</pubDate><atom:modified>Mon, 14 Aug 2017 13:13:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-pipeline-usging-and-debug.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;master&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;master is where Jenkins is installed and runs; it is responsible for parsing job scripts, handling tasks, and scheduling compute resources.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;agent&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;agent is responsible for handling tasks dispatched from master; the actual operations are executed through an executor.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;executor&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;An executor is the compute resource that executes tasks; it can run on master or on an agent. Multiple executors can also cooperate to execute some tasks.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Pipeline</category><category>Continuous Integration</category><category>DevOps</category><category>CICD</category><category>Debugging</category><category>R&amp;D</category></item><item><title>Jenkins Integrated GitHub Development</title><link>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</link><pubDate>Tue, 18 Jul 2017 21:29:41 +0000</pubDate><atom:modified>Tue, 18 Jul 2017 21:29:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-integrated-github-development.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Integration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Continuous integration emphasizes that once developers commit new code, a build and (unit) test run immediately. From the test results we can determine whether the new code and the existing code integrate correctly.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/07/ci.png" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Continuous Delivery&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Building on continuous integration, continuous delivery deploys the integrated code to a staging-like environment that is closer to the real runtime environment. For example, after finishing unit tests we can deploy the code to a Staging environment connected to a database for further testing. If the code is fine, we can then continue to deploy it manually to production.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Development</category><category>Jenkins</category><category>GitHub</category><category>CI</category><category>DevOps</category><category>R&amp;D</category></item></channel></rss>

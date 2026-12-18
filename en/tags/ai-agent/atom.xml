@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>AI Agent on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/ai-agent/</link><description>Recent content in AI Agent on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 27 Sep 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/ai-agent/atom.xml" rel="self" type="application/rss+xml"/><item><title>AppLab - An Application Deployment Platform Better Suited to VibeCoding</title><link>https://www.chenshaowen.com/en/blog/applab.html</link><pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 27 Sep 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/applab.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This is an open-source project: &lt;a href="https://github.com/shaowenchen/applab"&gt;https://github.com/shaowenchen/applab&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-building-an-application-with-applab"&gt;1. Building an Application with AppLab&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Clone the repository&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone https://x:xxx@applab.chenshaowen.com/applab/git/app.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Let the Agent build it&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;claude
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Once you describe what you need, just sit back and wait — you will see output like this:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;span class="lnt"&gt;28
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;构建成功，镜像已产出（shaowenchen/applab:demo-myapp1-cb6c88944e41）。但 deploy 那次只是触发了构建，应用还没部署。再部署一次复用这个镜像。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 3s, ran &lt;span class="m"&gt;2&lt;/span&gt; shell commands
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;部署成功：1/1 就绪，0 次重启。现在对线上地址做端到端验证。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;线上服务已跑起来。现在测完整的上传→列表→下载→删除链路，重点验证中文文件名（走 filename*）和二进制的类型嗅探。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;路径里的空格把我的 curl 参数拆散了，换个无空格的临时文件名。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;⏺ Running &lt;span class="m"&gt;1&lt;/span&gt; shell command…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ⎿ $ &lt;span class="nv"&gt;BASE&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://applab.chenshaowen.com/applab/apps/myapp1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;hello 文件上传\n第二行\n&amp;#39;&lt;/span&gt; &amp;gt; /tmp/src.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nv"&gt;NAME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;python3 -c &lt;span class="s2"&gt;&amp;#34;import urllib.parse;print(urllib.parse.quote(&amp;#39;测试 文档.txt&amp;#39;))&amp;#34;&lt;/span&gt;&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;=== 上传中文名文本 ===&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; curl -sS -X POST &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$BASE&lt;/span&gt;&lt;span class="s2"&gt;/api/upload?name=&lt;/span&gt;&lt;span class="nv"&gt;$NAME&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; -H &lt;span class="s2"&gt;&amp;#34;Content-Type: text/plain&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --data-binary @/tm…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✶ 部署上线… &lt;span class="o"&gt;(&lt;/span&gt;5m 42s · ↓ 61.0k tokens · thinking with medium effort&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 用 Python 重写文件上传服务
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改 Dockerfile 为单阶段 Python 构建
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改前端上传为原始请求体
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 删除 Go 源码并更新 README
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;◼ 推送构建并部署上线
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;No need to switch back and forth between a web console and an Agent — a Git repository and a single CLI are enough to complete the full development and deployment of an application.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AppLab</category><category>VibeCoding</category><category>AI Agent</category><category>Platform</category><category>Deployment</category><category>R&amp;D</category></item><item><title>You Can Also Implement AI Agents This Way - The SOPS Edition</title><link>https://www.chenshaowen.com/en/blog/how-to-land-ai-agent-sops.html</link><pubDate>Sat, 28 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Sat, 28 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-land-ai-agent-sops.html</guid><description>&lt;h2 id="1-establish-a-sops-baseline"&gt;1. Establish a SOPS Baseline&lt;/h2&gt;
+&lt;p&gt;SOPS stands for Standard Operating Procedures. In the production activities we carry out, there are often some basic, repetitive operational flows, and these operations are the SOPS.&lt;/p&gt;
+&lt;p&gt;You need to build up a set of SOPS; by combining them you can finish tasks faster. In the past, establishing standard procedures required a senior engineer, but now with AI, producing SOPS is very easy.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>AI Agent</category><category>MCP</category><category>LLM</category><category>R&amp;D</category></item><item><title>OpenViking Usage and OpenClaw Integration</title><link>https://www.chenshaowen.com/en/blog/openviking-usage-and-openclaw-integration.html</link><pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Tue, 24 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/openviking-usage-and-openclaw-integration.html</guid><description>&lt;h2 id="1-introduction-to-openviking"&gt;1. Introduction to OpenViking&lt;/h2&gt;
+&lt;h3 id="11-use-cases"&gt;1.1 Use Cases&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Problem&lt;/th&gt;
+&lt;th&gt;How OpenViking Handles It&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Fragmented context&lt;/td&gt;
+&lt;td&gt;Unified management with a filesystem paradigm: memory, resources, and skills all map to a &lt;code&gt;viking://&lt;/code&gt; virtual directory, so context is managed the way files are&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;High token consumption&lt;/td&gt;
+&lt;td&gt;L0/L1/L2 tiering: the L0 summary (~100 tokens) is used for retrieval, the L1 overview (~2k tokens) for decisions, and the L2 full text is loaded on demand — significant cost savings&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Poor retrieval quality&lt;/td&gt;
+&lt;td&gt;Recursive directory retrieval: vector search first locates a high-scoring directory, then refines recursively inside it, combining semantics with hierarchical structure to improve accuracy&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Opaque retrieval&lt;/td&gt;
+&lt;td&gt;Each retrieval path maps to an explicit URI, and retrieval traces can be visualized, making debugging and optimization easier&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Memory is hard to iterate on&lt;/td&gt;
+&lt;td&gt;Automatic session management: when a conversation ends it is compressed and archived automatically, and an LLM extracts long-term memory into &lt;code&gt;user/memories&lt;/code&gt; and &lt;code&gt;agent/memories&lt;/code&gt;, getting more accurate the more it is used&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="12-core-concepts"&gt;1.2 Core Concepts&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Three context types&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Resource (knowledge and documents added by the user), Memory (the user&amp;rsquo;s/Agent&amp;rsquo;s memory), and Skill (callable capabilities), all organized with Viking URIs&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>OpenViking</category><category>OpenClaw</category><category>AI Agent</category></item><item><title>How to Send Messages to OpenClaw Remotely</title><link>https://www.chenshaowen.com/en/blog/how-to-send-messages-to-openclaw-remotely.html</link><pubDate>Thu, 05 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 05 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-send-messages-to-openclaw-remotely.html</guid><description>&lt;h2 id="1-configure-hooks"&gt;1. Configure hooks&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Configure hooks in openclaw.json&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;hooks&amp;#34;&lt;/span&gt;: &lt;span class="o"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;enabled&amp;#34;&lt;/span&gt;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;token&amp;#34;&lt;/span&gt;: &lt;span class="s2"&gt;&amp;#34;xxx&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;path&amp;#34;&lt;/span&gt;: &lt;span class="s2"&gt;&amp;#34;/openclaw/hooks&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;allowRequestSessionKey&amp;#34;&lt;/span&gt;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;allowedAgentIds&amp;#34;&lt;/span&gt;: &lt;span class="o"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;*&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="o"&gt;}&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;See &lt;code&gt;https://docs.openclaw.ai/automation/webhook&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;The token here must not be the same as the gateway&amp;rsquo;s token.&lt;/p&gt;
+&lt;h2 id="2-sending-a-message"&gt;2. Sending a message&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl --location &lt;span class="s1"&gt;&amp;#39;https://xxx.com/openclaw/hooks/agent&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--header &lt;span class="s1"&gt;&amp;#39;Content-Type: application/json&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--header &lt;span class="s1"&gt;&amp;#39;Authorization: Bearer xxx&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--data &lt;span class="s1"&gt;&amp;#39;{
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;message&amp;#34;: &amp;#34;Introduce yourself, and send the message to https://xxx.com/api/v1/webhook/send?key=xxx&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;agentId&amp;#34;: &amp;#34;main&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;sessionKey&amp;#34;: &amp;#34;hooks-api-002&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;wakeMode&amp;#34;: &amp;#34;now&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;deliver&amp;#34;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;thinking&amp;#34;: &amp;#34;low&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;timeoutSeconds&amp;#34;: 120
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt;}&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Because the request above is asynchronous, the response contains only a runId, and there is no interface to query the result, so have OpenClaw send the result to the specified webhook address.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>OpenClaw</category><category>Messaging</category><category>Automation</category><category>Operations</category><category>AI Agent</category></item><item><title>Extending OpenClaw with Skills and MCP</title><link>https://www.chenshaowen.com/en/blog/using-skills-and-mcp-to-extend-openclaw.html</link><pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 01 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-skills-and-mcp-to-extend-openclaw.html</guid><description>&lt;h2 id="1-what-skills-are"&gt;1. What Skills Are&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openclaw skills list
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Skills &lt;span class="o"&gt;(&lt;/span&gt;7/51 ready&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;OpenClaw ships with a number of built-in skills, which you can view with &lt;code&gt;openclaw skills list&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The concrete implementations of these Skills can be found at &lt;a href="https://github.com/openclaw/openclaw/tree/main/skills"&gt;https://github.com/openclaw/openclaw/tree/main/skills&lt;/a&gt;. A Skills file mainly describes the Skill&amp;rsquo;s metadata, when it applies, when it does not apply, and how to configure and use it.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>AI Agent</category><category>Skills</category><category>MCP</category><category>OpenClaw</category><category>Operations</category><category>Learning</category></item><item><title>How to Survive in the Cursor World</title><link>https://www.chenshaowen.com/en/blog/how-to-survive-in-the-cursor-world.html</link><pubDate>Sun, 01 Feb 2026 10:00:00 +0000</pubDate><atom:modified>Sun, 01 Feb 2026 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-survive-in-the-cursor-world.html</guid><description>&lt;h2 id="1-the-quantitative-change-ai-ides-have-brought"&gt;1. The Quantitative Change AI IDEs Have Brought&lt;/h2&gt;
+&lt;p&gt;AI generates a large amount of code that enters engineering work. AI IDEs are simply too good to use: from naming completion in the past, to generating function implementations, and now to delivering the code for an entire feature. You do not even need to know how to write code — through chatting you can complete many software iteration tasks. Code delivery has never been this easy.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Thoughts</category><category>AI</category><category>AI Agent</category><category>Agent</category><category>Cursor</category></item><item><title>You Can Also Implement AI Agents This Way - The MCP Edition</title><link>https://www.chenshaowen.com/en/blog/using-mcp-to-power-ai-agent.html</link><pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 29 Jan 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-mcp-to-power-ai-agent.html</guid><description>&lt;h2 id="1-what-is-mcp"&gt;1. What Is MCP&lt;/h2&gt;
+&lt;p&gt;MCP is short for Model Context Protocol, a protocol for passing context between models and applications.&lt;/p&gt;
+&lt;p&gt;The greatest value of MCP is that, as the model wars are winding down and AI applications are about to explode, it gives developers a unified standard for invoking capabilities beyond the model itself. If models and providers each defined their own protocol, application developers would face enormous learning and maintenance costs. At the same time, with MCP, existing service capabilities can be reused, which undoubtedly greatly expands the boundaries of AI applications.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>AI Agent</category><category>MCP</category><category>LLM</category><category>R&amp;D</category></item><item><title>You Can Also Land AI Agents This Way - The Operations Events Edition</title><link>https://www.chenshaowen.com/en/blog/using-ops-event-to-power-ai-agent.html</link><pubDate>Wed, 14 Jan 2026 10:00:00 +0000</pubDate><atom:modified>Wed, 14 Jan 2026 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/using-ops-event-to-power-ai-agent.html</guid><description>&lt;h2 id="1-why-operations-events"&gt;1. Why Operations Events&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Less invasive&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Operations teams usually already have observations accumulated in the Metrics and Log dimensions. Operations events can be a new entry point: introduce new operational capabilities without affecting the stability of existing systems.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Better suited to automation&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Metrics represent system state, Log represents specific code behavior, while Event represents changes in components.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI Agent</category><category>AI</category><category>Operations</category><category>LLM</category></item><item><title>You Can Also Implement AI Agents This Way - The Case Studies Edition</title><link>https://www.chenshaowen.com/en/blog/some-case-of-ai-agent.html</link><pubDate>Sat, 29 Nov 2025 00:00:00 +0000</pubDate><atom:modified>Sat, 29 Nov 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/some-case-of-ai-agent.html</guid><description>&lt;h2 id="1-handling-deterministic-faults"&gt;1. Handling Deterministic Faults&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/12/agent-example1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;For faults that have a specific handling procedure, just let the Agent handle them and send a notification to spread the word.&lt;/p&gt;
+&lt;p&gt;For similar automated handling, we have exception load deletion at the application layer, disk cleanup at the node layer, masking an offline GPU card, masking a node, and so on. First, find the things the team encounters most often and that consume the most manpower, and automate those. You can think of the Agent here as LLM + SOP: the model helps you pick the right standard procedure to handle a standard fault and get a standard result.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>AI</category><category>AI Agent</category><category>LLM</category><category>Operations</category><category>Automation</category></item><item><title>Opscli Supports MCP to Provide Cline\Cursor Integration</title><link>https://www.chenshaowen.com/en/blog/opscli-support-mcp-provide-cline-cursor-integration.html</link><pubDate>Fri, 04 Apr 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Apr 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/opscli-support-mcp-provide-cline-cursor-integration.html</guid><description>&lt;h2 id="1-using-ops-from-cline"&gt;1. Using Ops from Cline&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Query which clusters exist&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/04/cline-mcp-1.png" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Get the details of a node&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/04/cline-mcp-2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;The case is very simple, but the data is real, which shows that Cline is already able to connect to Ops for operations tasks. More complex cases still need more testing. The specific approach might lie in: providing certain Workspaces as context information, setting custom instructions to reinforce certain characteristics, and so on.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Ops</category><category>Cline</category><category>Cursor</category><category>AI Agent</category><category>MCP</category><category>Operations</category></item></channel></rss>

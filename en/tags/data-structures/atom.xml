@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/Data Structures on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/data-structures/</link><description>Recent content in Tags/Data Structures on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 05 Jun 2019 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/data-structures/atom.xml" rel="self" type="application/rss+xml"/><item><title>Let's Learn Go -- (2) Data and Logic Structures</title><link>https://www.chenshaowen.com/en/blog/let-us-start-learning-go-2.html</link><pubDate>Wed, 05 Jun 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 05 Jun 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/let-us-start-learning-go-2.html</guid><description>&lt;h2 id="1-gos-data-structures"&gt;1. Go&amp;rsquo;s Data Structures&lt;/h2&gt;
+&lt;p&gt;Basic types&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Boolean: bool&lt;/li&gt;
+&lt;li&gt;Integer: byte, int, int8, int16, uint, uintptr&lt;/li&gt;
+&lt;li&gt;Floating point: float32, float64&lt;/li&gt;
+&lt;li&gt;Complex: complex64, complex128&lt;/li&gt;
+&lt;li&gt;String: string&lt;/li&gt;
+&lt;li&gt;Character: rune&lt;/li&gt;
+&lt;li&gt;Error: error&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Composite types&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Pointer: pointer&lt;/li&gt;
+&lt;li&gt;Array: array&lt;/li&gt;
+&lt;li&gt;Slice: slice&lt;/li&gt;
+&lt;li&gt;Dictionary: map&lt;/li&gt;
+&lt;li&gt;Channel: chan&lt;/li&gt;
+&lt;li&gt;Struct: struct&lt;/li&gt;
+&lt;li&gt;Interface: interface&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A Go variable identifier is made up of letters, digits, and underscores, and its first character cannot be a digit. When declaring a variable, the type goes after the variable identifier. The general form is:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Go</category><category>Let's Learn Go</category><category>Types</category><category>Data Structures</category></item></channel></rss>

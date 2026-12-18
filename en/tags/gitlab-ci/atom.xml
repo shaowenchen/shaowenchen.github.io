@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>GitLab-CI on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/gitlab-ci/</link><description>Recent content in GitLab-CI on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 17 Jul 2018 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/gitlab-ci/atom.xml" rel="self" type="application/rss+xml"/><item><title>Some Common CI Scripts</title><link>https://www.chenshaowen.com/en/blog/some-common-scripts-in-ci.html</link><pubDate>Tue, 17 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/some-common-scripts-in-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Because I am responsible for the team&amp;rsquo;s shared CI matters, I often need to configure CI pipelines or help others solve problems, so I put together the CI scripts I use most often for easy reference.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-structure-of-gitlab-ciyml"&gt;1. Structure of &lt;code&gt;.gitlab-ci.yml&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;Below is the structure of a GitLab CI configuration file.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>DevOps</category><category>Continuous Integration</category><category>R&amp;D</category></item><item><title>Configuring the GitLab CI Runner</title><link>https://www.chenshaowen.com/en/blog/gitlab-ci-configuring-runner.html</link><pubDate>Tue, 08 May 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 08 May 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/gitlab-ci-configuring-runner.html</guid><description>&lt;h2 id="1-downloading-and-configuring-the-runner"&gt;1. Downloading and Configuring the Runner&lt;/h2&gt;
+&lt;h3 id="11-downloading-the-runner"&gt;1.1 Downloading the Runner&lt;/h3&gt;
+&lt;p&gt;The GitLab CI Runner is a program package written in Go; you can &lt;a href="https://docs.gitlab.com/runner/install/"&gt;download&lt;/a&gt; it from the official site to your local machine.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y wget
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget -O /usr/local/bin/gitlab-runner https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Add execute permission&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;chmod +x /usr/local/bin/gitlab-runner
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-adding-a-runner-user"&gt;1.2 Adding a runner User&lt;/h3&gt;
+&lt;p&gt;When running the Runner, run it under the runner:runner account.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>Runner</category><category>DevOps</category><category>Operations</category></item><item><title>GitLab CI Continuous Integration</title><link>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</link><pubDate>Sun, 13 Aug 2017 08:03:17 +0000</pubDate><atom:modified>Sun, 13 Aug 2017 08:03:17 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitLab-CI: the continuous integration system provided by GitLab. It manages the build status of a project and runs build tasks through GitLab Runner.&lt;/li&gt;
+&lt;li&gt;GitLab-Runner: used to execute build tasks. The &lt;code&gt;script&lt;/code&gt; portion of &lt;code&gt;.gitlab-ci.yml&lt;/code&gt; is run by GitLab-Runner.&lt;/li&gt;
+&lt;li&gt;.gitlab-ci.yml: a file in the root directory of a git project that records a series of stages and execution rules. After a &lt;code&gt;git push&lt;/code&gt;, GitLab-CI parses it and, based on its contents, calls GitLab-Runner to execute it.&lt;/li&gt;
+&lt;li&gt;Pipeline: one Pipeline is equivalent to one build task, and it can contain multiple flows, such as installing dependencies, running tests, compiling, deploying to a test server, deploying to a production server, and so on.&lt;/li&gt;
+&lt;li&gt;Stages: build stages. Multiple Stages can be defined in one Pipeline. All Stages run in order, and if any Stage fails, the later Stages will not execute.&lt;/li&gt;
+&lt;li&gt;Jobs: build tasks, the tasks executed within each Stage. A Stage can have multiple Jobs, and all Jobs run in parallel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-installing-gitlab-runner"&gt;2. Installing GitLab-Runner&lt;/h2&gt;
+&lt;p&gt;Using Ubuntu as an example:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>Tools</category><category>Continuous Integration</category><category>R&amp;D</category></item></channel></rss>

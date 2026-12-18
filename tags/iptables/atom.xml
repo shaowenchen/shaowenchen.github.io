@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Iptables on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/iptables/</link><description>Recent content in Iptables on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 17 Sep 2022 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/iptables/atom.xml" rel="self" type="application/rss+xml"/><item><title>Kubernetes 网络流量转发详解</title><link>https://www.chenshaowen.com/blog/kubernetes-network-packets.html</link><pubDate>Sat, 17 Sep 2022 00:00:00 +0000</pubDate><atom:modified>Sat, 17 Sep 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/kubernetes-network-packets.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;本文翻译自 &lt;a href="https://learnk8s.io/kubernetes-network-packets"&gt;https://learnk8s.io/kubernetes-network-packets&lt;/a&gt;，并没有逐字翻译，带入了些自己的理解。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2022/09/k8s-network-1.svg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;阅读本文，你可以了解在 Kubernetes 内外，数据包是如何转发的，从原始的 Web 请求开始，到托管应用程序的容器。&lt;/p&gt;
+&lt;h2 id="kubernetes-网络要求"&gt;Kubernetes 网络要求&lt;/h2&gt;
+&lt;p&gt;在深入了解在 Kubernetes 集群中数据包如何流转的细节之前，先明确一下 Kubernetes 对网络的要求。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>翻译</category><category>Kubernetes</category><category>网络</category><category>运维</category><category>学习</category><category>iptables</category><category>CNI</category></item><item><title>如何设置端口仅对指定 IP 开放访问</title><link>https://www.chenshaowen.com/blog/set-port-to-be-accessible-only-to-a-specified-ip.html</link><pubDate>Sat, 20 Aug 2022 08:00:00 +0000</pubDate><atom:modified>Sat, 20 Aug 2022 08:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/set-port-to-be-accessible-only-to-a-specified-ip.html</guid><description>&lt;h2 id="1-主机服务端口"&gt;1. 主机服务端口&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iptables -I INPUT -p tcp --dport &lt;span class="m"&gt;80&lt;/span&gt; -j DROP
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;iptables -I INPUT -p tcp -s 1.2.3.4 --dport &lt;span class="m"&gt;80&lt;/span&gt; -j ACCEPT
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;这里仅允许 &lt;code&gt;1.2.3.4&lt;/code&gt; 访问本地主机的 80 端口。&lt;/p&gt;
+&lt;h2 id="2-docker-服务端口"&gt;2. Docker 服务端口&lt;/h2&gt;
+&lt;p&gt;对于类似 &lt;code&gt;docker run -d -p 80:80 shaowenchen/demo:whoami&lt;/code&gt; 运行的服务，上面的方法无效，需要在 DOCKER-USER 链中添加规则。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Docker</category><category>Linux</category><category>安全</category><category>限制</category><category>运维</category><category>学习</category><category>iptables</category><category>防火墙</category><category>网络</category></item><item><title>SELinux 和 iptables</title><link>https://www.chenshaowen.com/blog/selinux-and-iptables-on-linux.html</link><pubDate>Fri, 21 Sep 2018 00:00:00 +0000</pubDate><atom:modified>Fri, 21 Sep 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/selinux-and-iptables-on-linux.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;最近操作服务器时，遇到了一些不同清楚的概率，查找了一些资料，整理如下。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-blp-安全模型"&gt;1. BLP 安全模型&lt;/h2&gt;
+&lt;p&gt;该模型将信息系统中的实体分为两部分：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;主体（Subject），实时操作的，如用户和进程&lt;/li&gt;
+&lt;li&gt;客体（Object），被操作的对象，如文件和数据库等。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;对主体和客体来说，有两种最重要的安全控制方法：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>安全</category><category>Linux</category><category>iptables</category><category>SELinux</category><category>运维</category></item></channel></rss>

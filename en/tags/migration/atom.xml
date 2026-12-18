@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Migration on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/migration/</link><description>Recent content in Migration on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 12 Aug 2024 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/migration/atom.xml" rel="self" type="application/rss+xml"/><item><title>Migrating JuiceFS Metadata from Redis to PGSQL</title><link>https://www.chenshaowen.com/en/blog/migrate-juicefs-metadata-from-redis-to-pgsql.html</link><pubDate>Mon, 12 Aug 2024 00:00:00 +0000</pubDate><atom:modified>Mon, 12 Aug 2024 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/migrate-juicefs-metadata-from-redis-to-pgsql.html</guid><description>&lt;h2 id="1-why-migrate-metadata-storage-from-redis-to-pgsql"&gt;1. Why Migrate Metadata Storage from Redis to PGSQL&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;PGSQL is cheaper&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Redis stores metadata in memory, while PGSQL stores metadata on disk, so the cost difference is obvious.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;PGSQL performance is tunable&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Different PGSQL services offer different performance IOPS. If you do not have a continuously high performance requirement, PGSQL is a good choice.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>JuiceFS</category><category>Redis</category><category>PGSQL</category><category>Operations</category><category>Storage</category><category>Learning</category><category>Migration</category><category>Metadata</category><category>Troubleshooting</category></item><item><title>Migrating Docker Storage to a New Disk</title><link>https://www.chenshaowen.com/en/blog/how-to-migrate-docker-storage-to-new-disk.html</link><pubDate>Thu, 24 Feb 2022 00:00:00 +0000</pubDate><atom:modified>Thu, 24 Feb 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-migrate-docker-storage-to-new-disk.html</guid><description>&lt;h2 id="1-formatting-the-disk"&gt;1. Formatting the Disk&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Check the new disk&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fdisk -l
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Usually, the second disk is named &lt;code&gt;/dev/sdb&lt;/code&gt;.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Partition the disk&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;fdisk /dev/sdb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;You will be prompted to enter parameters:&lt;/p&gt;
+&lt;p&gt;command (m for help):n&lt;br /&gt;
+Partition number(1-4):1&lt;br /&gt;
+First cylinder (1-22800,default 1):Enter&lt;br /&gt;
+command (m for help):w&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Storage</category><category>Operations</category><category>Migration</category><category>Troubleshooting</category></item><item><title>Backing Up a Kubernetes Cluster with Velero</title><link>https://www.chenshaowen.com/en/blog/backup-kubernetes-cluster-using-velero.html</link><pubDate>Wed, 25 Dec 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 25 Dec 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/backup-kubernetes-cluster-using-velero.html</guid><description>&lt;h2 id="1-introduction-to-velero"&gt;1. Introduction to Velero&lt;/h2&gt;
+&lt;p&gt;Velero is an open-source Kubernetes cluster backup and migration tool from the heptio team (acquired by VMWare).&lt;/p&gt;
+&lt;p&gt;Velero stores cluster resources in object storage. It supports AWS, Azure, and GCP object storage by default, is compatible with the S3 protocol, and can be extended to other platforms such as Aliyun OSS through plugins.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Velero</category><category>Backup</category><category>Operations</category><category>Learning</category><category>Disaster Recovery</category><category>Migration</category><category>Cluster</category></item><item><title>Writing Python2 and Python3 Compatible Code</title><link>https://www.chenshaowen.com/en/blog/writing-python2-python3-compatible-code.html</link><pubDate>Sat, 20 Oct 2018 14:51:47 +0000</pubDate><atom:modified>Sat, 20 Oct 2018 14:51:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/writing-python2-python3-compatible-code.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Python2 to Python3 is a major version update. Today, a large number of projects in production still run on Python2. But that does not mean those projects will stay on Python2 forever — developers also need to consider the project&amp;rsquo;s compatibility with Python3, both to make migration easier and as a way to learn new knowledge. Below is a collection of what I learned.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Compatibility</category><category>R&amp;D</category><category>Learning</category><category>Migration</category></item><item><title>How to Synchronize and Back Up a Git Repository</title><link>https://www.chenshaowen.com/en/blog/how-to-synchronize-the-backup-of-git-repository.html</link><pubDate>Thu, 19 Apr 2018 00:00:00 +0000</pubDate><atom:modified>Thu, 19 Apr 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-synchronize-the-backup-of-git-repository.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Because the Git repository currently in use is about to become unavailable, the repository code needs to be migrated to a new Git repository. The specific procedure is as follows:&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol&gt;
+&lt;li&gt;Log in to the new repository and create a repository.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After creation, the new repository address is: &lt;a href="http://gitlab.your-new-domain.com/project.git"&gt;http://gitlab.your-new-domain.com/project.git&lt;/a&gt;&lt;/p&gt;
+&lt;ol start="2"&gt;
+&lt;li&gt;Clone the old repository as a mirror locally:&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --mirror http://gitlab.your-old-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# If you only need to clone Branches and Tags, you can use --bare instead of --mirror.&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; project.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ol start="3"&gt;
+&lt;li&gt;Push the mirror to the new repository&lt;/li&gt;
+&lt;/ol&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git remote set-url --push origin http://gitlab.your-new-domain.com/project.git
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git push --mirror
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Tips:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Git</category><category>Backup</category><category>Migration</category><category>R&amp;D</category><category>Operations</category></item><item><title>Python2 VS Python3</title><link>https://www.chenshaowen.com/en/blog/python2-vs-python3.html</link><pubDate>Fri, 09 Mar 2018 17:22:45 +0000</pubDate><atom:modified>Fri, 09 Mar 2018 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/python2-vs-python3.html</guid><description>&lt;h2 id="1-differences-between-python-2-and-3"&gt;1. Differences Between Python 2 and 3&lt;/h2&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Feature \ Version&lt;/th&gt;
+&lt;th style="text-align: center"&gt;Python 2&lt;/th&gt;
+&lt;th style="text-align: right"&gt;Python 3&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;print as a function&lt;/td&gt;
+&lt;td style="text-align: center"&gt;print&amp;quot;abc&amp;quot;&lt;/td&gt;
+&lt;td style="text-align: right"&gt;print(&amp;ldquo;abc&amp;rdquo;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Unified class&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Old-style and new-style classes&lt;/td&gt;
+&lt;td style="text-align: right"&gt;New-style classes only&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Floating-point division&lt;/td&gt;
+&lt;td style="text-align: center"&gt;1/2=0&lt;/td&gt;
+&lt;td style="text-align: right"&gt;1/2=0.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;String formatting&lt;/td&gt;
+&lt;td style="text-align: center"&gt;%, Format&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Format,%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;xrange replaces range&lt;/td&gt;
+&lt;td style="text-align: center"&gt;xrange&lt;/td&gt;
+&lt;td style="text-align: right"&gt;range&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;long renamed to int&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Long,int&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Int&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Package imports&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Relative imports&lt;/td&gt;
+&lt;td style="text-align: right"&gt;Absolute imports&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Source file encoding&lt;/td&gt;
+&lt;td style="text-align: center"&gt;Ascii&lt;/td&gt;
+&lt;td style="text-align: right"&gt;utf8&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;The official Python recommendation is strongly in favor of learning Python 3 directly, since Python 2 is only maintained through 2020. But at this stage (2018), a large amount of production is still Python 2, so learning Python 2 first is advisable. At the same time, the differences between Python 2.7 and Python 3 are no more than 10%, and the &lt;code&gt;__future__&lt;/code&gt; library in Python 2 contains a large number of Python 3 features.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Comparison</category><category>R&amp;D</category><category>Learning</category><category>Migration</category></item><item><title>How to Migrate a Blog from Ghost to Hexo</title><link>https://www.chenshaowen.com/en/blog/how-to-migrating-blogs-to-hexo.html</link><pubDate>Sun, 10 Dec 2017 11:22:55 +0000</pubDate><atom:modified>Sun, 10 Dec 2017 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-migrating-blogs-to-hexo.html</guid><description>&lt;h2 id="1-introduction-to-hexo"&gt;1. Introduction to Hexo&lt;/h2&gt;
+&lt;p&gt;Hexo is a concise, efficient, open-source static blog generator built with Node.js. Hexo can render Markdown into static HTML files extremely quickly. Like Jekyll, Ghost, and Octopress, it can be used to create a blog.&lt;/p&gt;
+&lt;p&gt;Hexo has the following advantages:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It uses Node.js, so setting up the environment is simple. Setting up a Jekyll environment is a real pain.&lt;/li&gt;
+&lt;li&gt;It is easy to host on GitHub Pages. Since Hexo generates HTML, deployment is very convenient.&lt;/li&gt;
+&lt;li&gt;It supports Markdown.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-installing-hexo"&gt;2. Installing Hexo&lt;/h2&gt;
+&lt;p&gt;After installing Node.js and NPM, it is recommended to switch to a domestic NPM mirror to speed up dependency installation.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Hexo</category><category>Blog</category><category>Ghost</category><category>Operations</category><category>Migration</category></item><item><title>Several Methods of Django Data Migration (with Code)</title><link>https://www.chenshaowen.com/en/blog/several-methods-of-django-data-migration.html</link><pubDate>Tue, 17 Jan 2017 23:29:15 +0000</pubDate><atom:modified>Tue, 17 Jan 2017 23:29:15 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/several-methods-of-django-data-migration.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;In the course of Web development, migrating data between multiple environments (local, testing, and production) comes up often. This article mainly discusses the possible data migration paths involved in Django development, and seeks feasible methods for them.&lt;/p&gt;
+&lt;h2 id="2-scenarios"&gt;2. Scenarios&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2017/01/django-data.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;There are four data migration targets in total: the testing environment database, the production environment database, the local development machine database, and data sources that exist in other forms. Data sources in other forms here include: 1. Excel, txt, sql, json, etc., which exist as some form of text; 2. data sources that provide an access interface.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Python</category><category>Data</category><category>Migration</category><category>R&amp;D</category></item></channel></rss>

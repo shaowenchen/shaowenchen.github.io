@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>开发环境 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/</link><description>Recent content in 开发环境 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 13 Oct 2020 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83/atom.xml" rel="self" type="application/rss+xml"/><item><title>KubeSphere DevOps 3.0 流水线开发指南</title><link>https://www.chenshaowen.com/blog/the-development-guide-of-kubesphere-devops-3-0-pipeline.html</link><pubDate>Tue, 13 Oct 2020 00:00:00 +0000</pubDate><atom:modified>Tue, 13 Oct 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-development-guide-of-kubesphere-devops-3-0-pipeline.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;KubeSphere DevOps 包含 S2I 和 Pipeline 两部分。在社区中，openshift 提供了一个打包应用的工具 S2I，具体请参考 &lt;a href="https://www.chenshaowen.com/blog/using-s2i-to-build-cloud-native-applications.html"&gt;使用 S2I 构建云原生应用&lt;br /&gt;
+&lt;/a&gt; 。KubeSphere 将其做成了服务，采用 CRD 使用一个单独的 Operator 对其进行管理，功能比较独立。而在 3.0 中 Pipeline 与 KubeShere Core 耦合依然十分紧密，在搭建环境和调试上略显复杂。本篇主要提供开发者维护和二次开发 KubeSphere DevOps 3.0 指引。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>KubeSphere</category><category>Kubernetes</category><category>DevOps</category><category>Jenkins</category><category>开发环境</category><category>研发</category><category>运维</category></item><item><title>搭建远程 Kubernetes 开发环境</title><link>https://www.chenshaowen.com/blog/building-a-remote-kubernetes-development-environment.html</link><pubDate>Thu, 18 Jul 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 18 Jul 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/building-a-remote-kubernetes-development-environment.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Minikube 是 Kubernetes 的单机发行版本，适用于产品体验和日常开发。这里使用 Minikube 搭建开发环境，将 Kubernetes 搭建在 CentOS 云服务器，本地使用 OS X 进行远程开发。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-云服务器安装-minikube"&gt;1. 云服务器安装 Minikube&lt;/h2&gt;
+&lt;p&gt;在 Minikube 的 &lt;a href="https://github.com/kubernetes/minikube/releases"&gt;GitHub&lt;/a&gt; 版本页面，找到合适的版本，进行安装。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>研发</category><category>环境</category><category>实践</category><category>Minikube</category><category>学习</category><category>运维</category><category>开发环境</category></item><item><title>Go 开发配置</title><link>https://www.chenshaowen.com/blog/configuration-of-developing-go.html</link><pubDate>Wed, 23 Jan 2019 00:00:00 +0000</pubDate><atom:modified>Wed, 23 Jan 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/configuration-of-developing-go.html</guid><description>&lt;h2 id="1-常用环境变量"&gt;1. 常用环境变量&lt;/h2&gt;
+&lt;h3 id="11-goroot"&gt;1.1 GOROOT&lt;/h3&gt;
+&lt;p&gt;$GOROOT 是安装 Go 程序包的本地目录。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; /c/Go
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ls
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;AUTHORS CONTRIBUTORS PATENTS VERSION bin favicon.ico misc robots.txt &lt;span class="nb"&gt;test&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;CONTRIBUTING.md LICENSE README.md api doc lib pkg src
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-gopath"&gt;1.2 GOPATH&lt;/h3&gt;
+&lt;p&gt;$GOPATH 是 Go 的工程目录，用来存放代码、第三方库、编译中间文件等。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Go</category><category>入门</category><category>环境变量</category><category>开发环境</category><category>研发</category></item></channel></rss>

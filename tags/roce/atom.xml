@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/RoCE on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/roce/</link><description>Recent content in Tags/RoCE on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/roce/atom.xml" rel="self" type="application/rss+xml"/><item><title>RDMA 运维</title><link>https://www.chenshaowen.com/blog/rdma-ops.html</link><pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate><atom:modified>Sat, 22 Aug 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/rdma-ops.html</guid><description>&lt;h2 id="1-roce"&gt;1. RoCE&lt;/h2&gt;
+&lt;h3 id="11-连接要求"&gt;1.1 连接要求&lt;/h3&gt;
+&lt;p&gt;RDMA 要求端到端同一类网络，比如同一个 B 段网。&lt;/p&gt;
+&lt;p&gt;单交换机。&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;RoCE: 主机 NIC ── 以太交换机(PFC) ── 对端 NIC
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;多台交换机。&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;RoCE: 主机 NIC ── Leaf ── Spine ── Leaf ── 对端 NIC
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;多跳时注意：&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>RDMA</category><category>RoCE</category><category>InfiniBand</category><category>网络</category><category>运维</category><category>高性能计算</category></item></channel></rss>
