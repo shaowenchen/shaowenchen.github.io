@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/Engineering on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/engineering/</link><description>Recent content in Tags/Engineering on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 29 Nov 2026 20:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/engineering/atom.xml" rel="self" type="application/rss+xml"/><item><title>An LLM Is a Three-Dimensional Digital Organism</title><link>https://www.chenshaowen.com/en/blog/llm-3d-digital-organism.html</link><pubDate>Sun, 29 Nov 2026 20:00:00 +0000</pubDate><atom:modified>Sun, 29 Nov 2026 20:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/llm-3d-digital-organism.html</guid><description>&lt;h2 id="1-three-dimensions"&gt;1. Three dimensions&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2026/11/llm-3d-dimensions.jpg" alt="1-D bit stream, 2-D symbols and structure, 3-D semantic tensor"&gt;&lt;/p&gt;
+&lt;h3 id="11-one-dimension-a-bit-stream"&gt;1.1 One dimension: a bit stream&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;0 ── 1 ── 0 ── 0 ── 1 ── 1 ── 0 ── 1 ── ... (linear in time)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Degrees of freedom: 1. There is only one direction — position. Everything has to queue up.&lt;/li&gt;
+&lt;li&gt;Limitation: no simultaneity. Structure can only be flattened into an ordered sequence of events.&lt;/li&gt;
+&lt;li&gt;Strength: reliable. It executes, nothing more.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="12-two-dimensions-adding-a-content-axis-on-top-of-the-bit-stream"&gt;1.2 Two dimensions: adding a content axis on top of the bit stream&lt;/h3&gt;
+&lt;p&gt;The bit stream does not change. Only the way we read it changes: we cut the continuous bits into symbols. The position axis is still there, but it has been re-labelled from &amp;ldquo;which bit&amp;rdquo; to &amp;ldquo;which node of the structural tree&amp;rdquo;. The extra axis is what the symbol is.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>LLM</category><category>AI</category><category>Thinking</category><category>Hallucination</category><category>Engineering</category></item></channel></rss>

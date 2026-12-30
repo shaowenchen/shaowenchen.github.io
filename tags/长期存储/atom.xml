@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/长期存储 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E9%95%BF%E6%9C%9F%E5%AD%98%E5%82%A8/</link><description>Recent content in Tags/长期存储 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Mon, 28 Mar 2022 19:51:48 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E9%95%BF%E6%9C%9F%E5%AD%98%E5%82%A8/atom.xml" rel="self" type="application/rss+xml"/><item><title>Thanos 进阶使用指南</title><link>https://www.chenshaowen.com/blog/an-advanced-user-guide-about-thanos.html</link><pubDate>Mon, 28 Mar 2022 19:51:48 +0000</pubDate><atom:modified>Mon, 28 Mar 2022 19:51:48 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/an-advanced-user-guide-about-thanos.html</guid><description>&lt;h2 id="1-使用-query-聚合数据"&gt;1. 使用 Query 聚合数据&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2022/03/thanos-arch-query.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;如上图，Thanos Query 可以对接的组件有：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Thanos Store Gateway&lt;/li&gt;
+&lt;li&gt;Thanos Query&lt;/li&gt;
+&lt;li&gt;Thanos Receive&lt;/li&gt;
+&lt;li&gt;Prometheus，借助于 Sidecar&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;利用 Thanos Query 之间的级联，我们可以实现跨组件的关联查询，组建超大型的监控系统。这也意味着，每个对接的组件应该提供足够快的 Prometheus API。整个接口的响应时间依赖于最慢组件的响应时间。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Thanos</category><category>监控</category><category>存储</category><category>指标</category><category>Prometheus</category><category>运维</category><category>学习</category><category>可观测性</category><category>长期存储</category></item></channel></rss>

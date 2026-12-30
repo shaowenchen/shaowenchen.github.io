@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>机器学习 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/</link><description>Recent content in 机器学习 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Tue, 10 Sep 2024 10:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/atom.xml" rel="self" type="application/rss+xml"/><item><title>什么是 Token</title><link>https://www.chenshaowen.com/blog/what-is-token.html</link><pubDate>Tue, 10 Sep 2024 10:00:00 +0000</pubDate><atom:modified>Tue, 10 Sep 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-token.html</guid><description>&lt;p&gt;Token 是一个与数据紧密相关的单位，可以用来度量训练模型所需的语料量，还可以用来度量推理时的输入和输出长度。&lt;/p&gt;
+&lt;h2 id="1-token-是什么"&gt;1. token 是什么&lt;/h2&gt;
+&lt;p&gt;Token 可以是一个完整的单词、子词，甚至是一个字符。在语言模型中，文本被拆分为若干个 token，模型逐一处理这些 token 来生成预测或生成新文本。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>机器学习</category><category>大模型</category><category>AI</category><category>Token</category><category>学习</category><category>NLP</category><category>推理</category></item><item><title>什么是 FLOPs</title><link>https://www.chenshaowen.com/blog/what-is-flops.html</link><pubDate>Mon, 09 Sep 2024 10:00:00 +0000</pubDate><atom:modified>Mon, 09 Sep 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-flops.html</guid><description>&lt;h2 id="1-关于-flops"&gt;1. 关于 FLOPs&lt;/h2&gt;
+&lt;p&gt;FLOPs（Floating Point Operations Per Second）指的是每秒执行的浮点数运算次数。&lt;/p&gt;
+&lt;p&gt;具体地说：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;一次浮点加法：如 a + b，被计为一次浮点运算。&lt;/li&gt;
+&lt;li&gt;一次浮点乘法：如 a * b，也被计为一次浮点运算。&lt;/li&gt;
+&lt;li&gt;其他基本浮点运算：如除法和平方根，也可以被计为一次浮点运算。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-单双精度"&gt;2. 单、双精度&lt;/h2&gt;
+&lt;p&gt;根据 ANSI/IEEE Std. 754-1985. 定义的格式，如果用于 32 位数字则称为单精度，用于 64 位数字的称为双精度。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>机器学习</category><category>大模型</category><category>FLOPs</category><category>学习</category><category>算力</category><category>性能</category><category>指标</category></item><item><title>什么是 PD 分离</title><link>https://www.chenshaowen.com/blog/what-is-pd-separation.html</link><pubDate>Sun, 08 Sep 2024 10:00:00 +0000</pubDate><atom:modified>Sun, 08 Sep 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-pd-separation.html</guid><description>&lt;h2 id="1-定义"&gt;1. 定义&lt;/h2&gt;
+&lt;p&gt;LLM 推理过程中存在着两个截然不同的阶段，PD 分离就&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;计算密集型的 Prefill 阶段，&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;LLM 处理所有用户的 input，计算出对应的 KV Cache&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;显存密集型的 Decode 阶段，&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;顺序的产生一个个的 token，每次访存只计算一个 token&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>机器学习</category><category>大模型</category><category>PD</category><category>什么是</category></item><item><title>什么是 MLOps</title><link>https://www.chenshaowen.com/blog/what-is-mlops.html</link><pubDate>Sat, 27 Apr 2024 10:00:00 +0000</pubDate><atom:modified>Sat, 27 Apr 2024 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/what-is-mlops.html</guid><description>&lt;h2 id="1-什么是-mlops"&gt;1. 什么是 MLOps&lt;/h2&gt;
+&lt;p&gt;MLOps 是 Machine Learning Operations 的缩写，描述的是围绕模型研发整个生命周期过程的标准化和工程化。&lt;/p&gt;
+&lt;p&gt;MLOps 包括以下几个关键步骤:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数据管理，数据的存储、访问、清洗、转换&lt;/li&gt;
+&lt;li&gt;模型开发，算法开发、模型构建&lt;/li&gt;
+&lt;li&gt;模型训练与调优，使用数据训练模型，调整超参数优化模型，微调模型&lt;/li&gt;
+&lt;li&gt;模型评估，测试模型的准确性、泛化能力、性能指标&lt;/li&gt;
+&lt;li&gt;模型部署，将模型部署到预期环境，转换模型&lt;/li&gt;
+&lt;li&gt;模型监控，监控模型的表现，性能退化、数据漂移、健壮性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;另一个类似的概念是 ModelOps。ModelOps 涵盖的范围更广，不仅仅包含 MLOps 所关注的机器学习模型，而是所有人工智能领域的模型。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>机器学习</category><category>MLOps</category><category>大模型</category><category>研发</category><category>什么是</category></item><item><title>AI 基础知识点</title><link>https://www.chenshaowen.com/blog/ai-basic-knowledge.html</link><pubDate>Fri, 18 Aug 2023 11:22:55 +0000</pubDate><atom:modified>Fri, 18 Aug 2023 11:22:55 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/ai-basic-knowledge.html</guid><description>&lt;h2 id="1-关键字"&gt;1. 关键字&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;机器学习(ML)&lt;/p&gt;
+&lt;p&gt;从数据中自动获取知识的技术&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;神经网络(NN)&lt;/p&gt;
+&lt;p&gt;模仿生物神经网络结构和学习机制的模型，是机器学习的分支之一&lt;/p&gt;
+&lt;p&gt;神经网络的结构包括，输入层、隐藏层、输出层&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>大模型</category><category>机器学习</category><category>知识点</category><category>学习</category></item><item><title>如何使用 kfctl 安装 Kubeflow</title><link>https://www.chenshaowen.com/blog/how-to-install-kubeflow-using-kfctl.html</link><pubDate>Sun, 12 Apr 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 12 Apr 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-install-kubeflow-using-kfctl.html</guid><description>&lt;h2 id="1-安装基础环境"&gt;1. 安装基础环境&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;安装 Kubernetes&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;参考链接：&lt;a href="https://www.chenshaowen.com/blog/using-kubeadm-to-install-the-kubernetes-cluster.html"&gt;使用 Kubeadm 安装 Kubernetes 集群&lt;br /&gt;
+&lt;/a&gt;。值得注意的是 Kubeflow 并不是对每个版本的 Kubernetes 兼容，&lt;a href="https://www.kubeflow.org/docs/started/k8s/overview/#minimum-system-requirements"&gt;system-requirements&lt;/a&gt;。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl version
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Client Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;15&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.15.12&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;e2a822d9f3c2fdb5c9bfbe64313cf9f657f0a725&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2020-05-06T05:17:59Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.12.17&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;15&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.15.12&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;e2a822d9f3c2fdb5c9bfbe64313cf9f657f0a725&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2020-05-06T05:09:48Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.12.17&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;安装 kustomize&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -s &lt;span class="s2"&gt;&amp;#34;https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh&amp;#34;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; bash
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mv kustomize /usr/local/bin/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kustomize version
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;{&lt;/span&gt;Version:kustomize/v3.5.5 GitCommit:897e7b6e61e65188d846c32bd3af9ef68b0f746a BuildDate:2020-05-11T16:51:33Z GoOs:linux GoArch:amd64&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-安装-kubefolow"&gt;2. 安装 Kubefolow&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;确保有默认的 StorageClass&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl get sc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME PROVISIONER AGE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;nfs-client &lt;span class="o"&gt;(&lt;/span&gt;default&lt;span class="o"&gt;)&lt;/span&gt; cluster.local/nfs-client-nfs-client-provisioner 8m57s
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;参考链接：&lt;a href="https://www.chenshaowen.com/blog/kubernetes-cluster-operations-practices.html#11-%E4%BD%BF%E7%94%A8-storageclass-%E6%8F%90%E4%BE%9B-pv-%E5%8A%A8%E6%80%81%E5%AD%98%E5%82%A8"&gt;使用 StorageClass 提供 PV 动态存储&lt;/a&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubeflow</category><category>Kubernetes</category><category>机器学习</category><category>AI</category><category>运维</category><category>部署</category><category>学习</category></item><item><title>使用 Docker 运行 Tensorflow</title><link>https://www.chenshaowen.com/blog/run-tensorflow-on-docker.html</link><pubDate>Thu, 05 Mar 2020 00:00:00 +0000</pubDate><atom:modified>Thu, 05 Mar 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/run-tensorflow-on-docker.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;前面写过一篇文档，&lt;a href="https://www.chenshaowen.com/blog/how-to-install-gpu-driver-in-centos.html"&gt;如何在 CentOS 安装 GPU 驱动&lt;/a&gt; ，这篇就来看看怎么利用 Docker 运行 Tensorflow 。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-检查当前-cpu-支持的-tensorflow-版本"&gt;1. 检查当前 CPU 支持的 Tensorflow 版本&lt;/h2&gt;
+&lt;p&gt;在不支持 AVX 指令的 CPU 上，运行 Tensorflow &amp;gt; 1.15 版本时，会报错，&lt;code&gt;Illegal instruction (core dumped)&lt;/code&gt;。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>GPU</category><category>Tensorflow</category><category>Docker</category><category>AI</category><category>机器学习</category><category>运维</category><category>学习</category></item><item><title>交互式笔记本-Jupyter</title><link>https://www.chenshaowen.com/blog/interactive-notebook-jupyter.html</link><pubDate>Mon, 25 Dec 2017 17:22:45 +0000</pubDate><atom:modified>Mon, 25 Dec 2017 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/interactive-notebook-jupyter.html</guid><description>&lt;h2 id="1-简介"&gt;1. 简介&lt;/h2&gt;
+&lt;p&gt;Jupyter Notebook（前称 IPython notebook）是一个交互式笔记本，支持运行 40 多种编程语言。&lt;/p&gt;
+&lt;p&gt;Jupyter Notebook 实际上是一个 Web 应用程序，可以创建和共享程序文档，支持实时代码，数学方程，可视化和 Markdown。 用途包括：数据清理和转换，数值模拟，统计建模，机器学习等。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>工具</category><category>Python</category><category>笔记</category><category>Jupyter</category><category>学习</category><category>研发</category><category>数据分析</category><category>机器学习</category><category>可视化</category></item></channel></rss>

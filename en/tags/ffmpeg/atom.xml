@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/FFmpeg on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/ffmpeg/</link><description>Recent content in Tags/FFmpeg on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Wed, 11 Oct 2023 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/ffmpeg/atom.xml" rel="self" type="application/rss+xml"/><item><title>A Simple Tutorial on Using FFmpeg</title><link>https://www.chenshaowen.com/en/blog/simple-tutorial-on-using-ffmpeg.html</link><pubDate>Wed, 11 Oct 2023 00:00:00 +0000</pubDate><atom:modified>Wed, 11 Oct 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/simple-tutorial-on-using-ffmpeg.html</guid><description>&lt;h2 id="1-installing-ffmpeg"&gt;1. Installing FFmpeg&lt;/h2&gt;
+&lt;p&gt;Run this command on macOS:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;brew install ffmpeg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-using-ffmpeg"&gt;2. Using FFmpeg&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ffmpeg &lt;span class="o"&gt;{&lt;/span&gt;1&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;2&lt;span class="o"&gt;}&lt;/span&gt; -i &lt;span class="o"&gt;{&lt;/span&gt;3&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;4&lt;span class="o"&gt;}&lt;/span&gt; &lt;span class="o"&gt;{&lt;/span&gt;5&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The five parts of the arguments are, in order:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Global arguments, such as &lt;code&gt;-y&lt;/code&gt;, &lt;code&gt;-loglevel&lt;/code&gt;, &lt;code&gt;-preset&lt;/code&gt;, which control the overall behavior&lt;/li&gt;
+&lt;li&gt;Input file arguments, such as &lt;code&gt;-i&lt;/code&gt;, &lt;code&gt;-ss&lt;/code&gt;, &lt;code&gt;-t&lt;/code&gt;, &lt;code&gt;-stream_loop&lt;/code&gt;, which control how the input file is read&lt;/li&gt;
+&lt;li&gt;Input file, the path to the audio/video input file to process&lt;/li&gt;
+&lt;li&gt;Output file arguments, such as &lt;code&gt;-c:v&lt;/code&gt;, &lt;code&gt;-c:a&lt;/code&gt;, &lt;code&gt;-vf&lt;/code&gt;, &lt;code&gt;-af&lt;/code&gt;, which control the encoding and filtering of the output&lt;/li&gt;
+&lt;li&gt;Output file, the path to the processed output audio/video file&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Common output arguments:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>FFmpeg</category><category>Video</category><category>Tutorial</category><category>Tools</category><category>Learning</category><category>Multimedia</category></item></channel></rss>

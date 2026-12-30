@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Registry on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/registry/</link><description>Recent content in Registry on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 16 Jul 2022 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/registry/atom.xml" rel="self" type="application/rss+xml"/><item><title>An Image Management and Distribution Scheme Based on Harbor and Registry</title><link>https://www.chenshaowen.com/en/blog/a-image-management-and-distribution-case-based-on-harbor-and-registry.html</link><pubDate>Sat, 16 Jul 2022 00:00:00 +0000</pubDate><atom:modified>Sat, 16 Jul 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-image-management-and-distribution-case-based-on-harbor-and-registry.html</guid><description>&lt;h2 id="1-the-challenge-of-a-cross-region-harbor"&gt;1. The Challenge of a Cross-Region Harbor&lt;/h2&gt;
+&lt;p&gt;If all you need is to store image data in a simple way, Registry is an excellent choice as an image repository. Registry not only supports multiple storage backends, but can also be configured with HTTPS certificates and access credentials. Worth noting: Harbor also uses Registry to store image data.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Harbor</category><category>Registry</category><category>Images</category><category>Distribution</category><category>Kubernetes</category><category>Operations</category><category>Learning</category><category>Multi-Region</category><category>Acceleration</category><category>CICD</category></item><item><title>How to Set Up a Private Registry Mirror</title><link>https://www.chenshaowen.com/en/blog/how-to-run-a-private-registry-mirror.html</link><pubDate>Thu, 29 Apr 2021 00:00:00 +0000</pubDate><atom:modified>Thu, 29 Apr 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-run-a-private-registry-mirror.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;A Docker mirror can only accelerate images from docker.io, not images from private registries.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-why-you-need-a-private-registry-mirror"&gt;1. Why You Need a Private Registry Mirror&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Rate limiting on the public network&lt;/li&gt;
+&lt;li&gt;Docker Hub pull rate limits&lt;/li&gt;
+&lt;li&gt;Reduce image pull time&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-create-a-registry-image-acceleration-service"&gt;2. Create a Registry Image Acceleration Service&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Generate a configuration file&lt;/li&gt;
+&lt;/ul&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;version: 0.1
+log:
+fields:
+service: registry
+storage:
+cache:
+blobdescriptor: inmemory
+filesystem:
+rootdirectory: /var/lib/registry
+http:
+addr: :5000
+headers:
+X-Content-Type-Options: [nosniff]
+health:
+storagedriver:
+enabled: true
+interval: 10s
+threshold: 3
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;But a service started this way can only act as a Registry, not a Mirror. A Registry stores images and serves them directly; a Mirror fetches image data from a Registry and forwards it to clients.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Containers</category><category>Images</category><category>Operations</category><category>Registry</category><category>Acceleration</category></item></channel></rss>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Continuous Integration on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/continuous-integration/</link><description>Recent content in Continuous Integration on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 05 Aug 2018 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/continuous-integration/atom.xml" rel="self" type="application/rss+xml"/><item><title>Jenkins Integrated Robot Framework Automated Testing</title><link>https://www.chenshaowen.com/en/blog/jenkins-integrated-robot-framework-testing.html</link><pubDate>Sun, 05 Aug 2018 00:00:00 +0000</pubDate><atom:modified>Sun, 05 Aug 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-integrated-robot-framework-testing.html</guid><description>&lt;h2 id="1-installing-a-headless-browser"&gt;1. Installing a Headless Browser&lt;/h2&gt;
+&lt;h3 id="11-installing-phantomjs-on-centos"&gt;1.1 Installing PhantomJS on CentOS&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Download and extract&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Visit &lt;a href="http://phantomjs.org/download.html"&gt;Phantomjs&lt;/a&gt;, find the download link for &lt;code&gt;Download phantomjs-2.1.1-linux-x86_64.tar.bz2&lt;/code&gt;, and copy it.&lt;/p&gt;
+&lt;p&gt;Run the following commands on CentOS:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wget https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# 如果没有安装 bzip2 可能会报错&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install bzip2.x86_64
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar -jxvf phantomjs-2.1.1-linux-x86_64.tar.bz2
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;mv phantomjs-2.1.1-linux-x86_64 /usr/local/
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Add it to the environment variables&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;vim /etc/profile
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;Append the following at the end of the file:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>RobotFramework</category><category>Automation</category><category>Continuous Integration</category><category>Testing</category><category>DevOps</category><category>Jenkins</category><category>R&amp;D</category></item><item><title>Some Common CI Scripts</title><link>https://www.chenshaowen.com/en/blog/some-common-scripts-in-ci.html</link><pubDate>Tue, 17 Jul 2018 00:00:00 +0000</pubDate><atom:modified>Tue, 17 Jul 2018 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/some-common-scripts-in-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Because I am responsible for the team&amp;rsquo;s shared CI matters, I often need to configure CI pipelines or help others solve problems, so I put together the CI scripts I use most often for easy reference.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-structure-of-gitlab-ciyml"&gt;1. Structure of &lt;code&gt;.gitlab-ci.yml&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;Below is the structure of a GitLab CI configuration file.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>DevOps</category><category>Continuous Integration</category><category>R&amp;D</category></item><item><title>Frontend Webpack Practice of GitLab CI</title><link>https://www.chenshaowen.com/en/blog/front-webpack-practice-of-gitlab-ci.html</link><pubDate>Wed, 08 Nov 2017 09:15:56 +0000</pubDate><atom:modified>Wed, 08 Nov 2017 09:15:56 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/front-webpack-practice-of-gitlab-ci.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Starting with GitLab 8.0, GitLab began integrating CI (Continuous Integration) functionality. You only need to add a Runner on the server and a .gitlab-ci.yml file in the project, and you can run CI. In &lt;a href="https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html"&gt;GitLab Setup and Configuration&lt;/a&gt; I recorded the whole process of setting up a GitLab service from scratch. In &lt;a href="https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html"&gt;GitLab CI Continuous Integration&lt;/a&gt; I explained some basic concepts of GitLab CI and gave a simple Demo.&lt;br /&gt;
+This article mainly discusses the multi-person development workflow when using Git as the code repository; in the frontend development process, how to use the GitLab-CI tool to automatically compile Webpack projects.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Frontend</category><category>Continuous Integration</category><category>Tools</category><category>DevOps</category><category>GitLab</category><category>CICD</category></item><item><title>Jenkins Pipeline Usage and Debugging</title><link>https://www.chenshaowen.com/en/blog/jenkins-pipeline-usging-and-debug.html</link><pubDate>Mon, 14 Aug 2017 13:13:55 +0000</pubDate><atom:modified>Mon, 14 Aug 2017 13:13:55 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/jenkins-pipeline-usging-and-debug.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;master&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;master is where Jenkins is installed and runs; it is responsible for parsing job scripts, handling tasks, and scheduling compute resources.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;agent&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;agent is responsible for handling tasks dispatched from master; the actual operations are executed through an executor.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;executor&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;An executor is the compute resource that executes tasks; it can run on master or on an agent. Multiple executors can also cooperate to execute some tasks.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Jenkins</category><category>Pipeline</category><category>Continuous Integration</category><category>DevOps</category><category>CICD</category><category>Debugging</category><category>R&amp;D</category></item><item><title>GitLab CI Continuous Integration</title><link>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</link><pubDate>Sun, 13 Aug 2017 08:03:17 +0000</pubDate><atom:modified>Sun, 13 Aug 2017 08:03:17 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/ci-practice-of-using-gitlab.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;GitLab-CI: the continuous integration system provided by GitLab. It manages the build status of a project and runs build tasks through GitLab Runner.&lt;/li&gt;
+&lt;li&gt;GitLab-Runner: used to execute build tasks. The &lt;code&gt;script&lt;/code&gt; portion of &lt;code&gt;.gitlab-ci.yml&lt;/code&gt; is run by GitLab-Runner.&lt;/li&gt;
+&lt;li&gt;.gitlab-ci.yml: a file in the root directory of a git project that records a series of stages and execution rules. After a &lt;code&gt;git push&lt;/code&gt;, GitLab-CI parses it and, based on its contents, calls GitLab-Runner to execute it.&lt;/li&gt;
+&lt;li&gt;Pipeline: one Pipeline is equivalent to one build task, and it can contain multiple flows, such as installing dependencies, running tests, compiling, deploying to a test server, deploying to a production server, and so on.&lt;/li&gt;
+&lt;li&gt;Stages: build stages. Multiple Stages can be defined in one Pipeline. All Stages run in order, and if any Stage fails, the later Stages will not execute.&lt;/li&gt;
+&lt;li&gt;Jobs: build tasks, the tasks executed within each Stage. A Stage can have multiple Jobs, and all Jobs run in parallel.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-installing-gitlab-runner"&gt;2. Installing GitLab-Runner&lt;/h2&gt;
+&lt;p&gt;Using Ubuntu as an example:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>DevOps</category><category>GitLab</category><category>GitLab-CI</category><category>CI</category><category>Tools</category><category>Continuous Integration</category><category>R&amp;D</category></item><item><title>Setting Up and Configuring GitLab</title><link>https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html</link><pubDate>Sat, 12 Aug 2017 00:51:07 +0000</pubDate><atom:modified>Sat, 12 Aug 2017 00:51:07 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/build-and-configure-of-gitlab.html</guid><description>&lt;h2 id="1-introduction"&gt;1. Introduction&lt;/h2&gt;
+&lt;p&gt;GitLab is an open-source application developed with Ruby on Rails. It implements self-hosted Git project repositories, and public or private projects can be accessed through a web interface.&lt;/p&gt;
+&lt;p&gt;It has features similar to GitHub, and can browse source code, manage defects and comments. It can manage team access to repositories; it is very easy to browse committed versions and it provides a file history repository. Team members can communicate using the built-in simple chat program (Wall). It also provides a code snippet collection feature that makes code reuse easy and makes it convenient to find things later when needed.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tools</category><category>Management</category><category>Continuous Integration</category><category>GitLab</category><category>DevOps</category><category>Operations</category></item></channel></rss>

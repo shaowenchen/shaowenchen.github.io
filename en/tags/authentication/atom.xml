@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Authentication on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/authentication/</link><description>Recent content in Authentication on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 24 May 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/authentication/atom.xml" rel="self" type="application/rss+xml"/><item><title>Adding Scrape Credentials to Node Exporter</title><link>https://www.chenshaowen.com/en/blog/how-to-add-basic-auth-for-node-exporter.html</link><pubDate>Sat, 24 May 2025 00:00:00 +0000</pubDate><atom:modified>Sat, 24 May 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-add-basic-auth-for-node-exporter.html</guid><description>&lt;h2 id="1-background"&gt;1. Background&lt;/h2&gt;
+&lt;p&gt;Node Exporter is a common component in the Prometheus ecosystem for collecting host metrics, but by default it does not provide access authentication. This article describes how to add basic authentication to Node Exporter in a Kubernetes environment to improve security.&lt;/p&gt;
+&lt;h2 id="2-configuring-credentials-for-node-exporter"&gt;2. Configuring Credentials for Node Exporter&lt;/h2&gt;
+&lt;h3 id="21-generating-an-encrypted-password"&gt;2.1 Generating an Encrypted Password&lt;/h3&gt;
+&lt;p&gt;Use the &lt;code&gt;htpasswd&lt;/code&gt; tool to generate an encrypted password:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>exporter</category><category>Collector</category><category>Security</category><category>Kubernetes</category><category>Prometheus</category><category>Monitoring</category><category>Operations</category><category>Learning</category><category>Node Exporter</category><category>Basic Auth</category><category>Authentication</category></item><item><title>How to Add Basic Authentication to a Kubernetes Service</title><link>https://www.chenshaowen.com/en/blog/how-to-add-basic-auth-to-kubernetes-service.html</link><pubDate>Sun, 05 Feb 2023 00:00:00 +0000</pubDate><atom:modified>Sun, 05 Feb 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-add-basic-auth-to-kubernetes-service.html</guid><description>&lt;h2 id="1-deploy-the-ingress-controller"&gt;1. Deploy the Ingress Controller&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Check the Kubernetes version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl version --short
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Client Version: v1.21.4
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server Version: v1.21.4
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Find a compatible Nginx Ingress version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Helm Chart version&lt;/th&gt;
+&lt;th&gt;Highest available Helm Chart version&lt;/th&gt;
+&lt;th&gt;Compatible K8s version&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;3.x.x&lt;/td&gt;
+&lt;td&gt;3.36.0&lt;/td&gt;
+&lt;td&gt;1.16+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;4.x.x&lt;/td&gt;
+&lt;td&gt;4.4.2&lt;/td&gt;
+&lt;td&gt;1.19+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;Reference: &lt;a href="https://github.com/kubernetes/ingress-nginx"&gt;https://github.com/kubernetes/ingress-nginx&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Install the Nginx Ingress Controller&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;helm upgrade --install ingress-nginx ingress-nginx &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --repo https://kubernetes.github.io/ingress-nginx &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --namespace ingress-nginx --create-namespace --version v4.4.2
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the services&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl -n ingress-nginx get svc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME TYPE CLUSTER-IP EXTERNAL-IP PORT&lt;span class="o"&gt;(&lt;/span&gt;S&lt;span class="o"&gt;)&lt;/span&gt; AGE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ingress-nginx-controller LoadBalancer 10.233.11.232 &amp;lt;pending&amp;gt; 80:30914/TCP,443:31493/TCP 14m
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ingress-nginx-controller-admission ClusterIP 10.233.56.67 &amp;lt;none&amp;gt; 443/TCP 14m
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kae@node1:~$ kubectl -n ingress-nginx get pod,svc
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME READY STATUS RESTARTS AGE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pod/ingress-nginx-controller-666f45c794-h2zk9 1/1 Running &lt;span class="m"&gt;0&lt;/span&gt; 14m
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;NAME TYPE CLUSTER-IP EXTERNAL-IP PORT&lt;span class="o"&gt;(&lt;/span&gt;S&lt;span class="o"&gt;)&lt;/span&gt; AGE
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;service/ingress-nginx-controller LoadBalancer 10.233.11.232 &amp;lt;pending&amp;gt; 80:30914/TCP,443:31493/TCP 14m
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;service/ingress-nginx-controller-admission ClusterIP 10.233.56.67 &amp;lt;none&amp;gt; 443/TCP 14m
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-add-the-secret"&gt;2. Add the Secret&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Generate the secret&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;htpasswd -nb &lt;span class="s1"&gt;&amp;#39;admin&amp;#39;&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;xxxxxx&amp;#39;&lt;/span&gt; &lt;span class="p"&gt;|&lt;/span&gt; base64
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;xxxxxxxxxxxxxxxxxxxxxx
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;The login user is admin and the login password is xxxxxx&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Kubernetes</category><category>Authentication</category><category>Ingress</category><category>Security</category><category>Operations</category></item><item><title>How to Quickly Adopt a Unified Authentication and Authorization System</title><link>https://www.chenshaowen.com/en/blog/how-to-access-a-unified-auth-system-quickly.html</link><pubDate>Tue, 26 Jul 2022 00:00:00 +0000</pubDate><atom:modified>Tue, 26 Jul 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-access-a-unified-auth-system-quickly.html</guid><description>&lt;h2 id="1-authentication-and-authorization-problems-brought-by-heterogeneous-systems"&gt;1. Authentication and Authorization Problems Brought by Heterogeneous Systems&lt;/h2&gt;
+&lt;p&gt;Enterprise systems can be divided into the following types:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Commercial software you purchase, such as JumpServer&lt;/li&gt;
+&lt;li&gt;Open-source software, such as Kibana and Grafana&lt;/li&gt;
+&lt;li&gt;Software developed in-house, such as an application management platform&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;One thing worth clarifying here: authentication and authorization are two different functions:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Authentication</category><category>Authorization</category><category>Security</category><category>Operations</category><category>Architecture</category><category>SSO</category></item><item><title>Introduction to Third-Party Login and Single Sign-On</title><link>https://www.chenshaowen.com/en/blog/third-party-login-and-single-sign-on.html</link><pubDate>Thu, 04 May 2017 20:41:35 +0000</pubDate><atom:modified>Thu, 04 May 2017 20:41:35 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/third-party-login-and-single-sign-on.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The session mechanism for login: HTTP is a stateless protocol, and every request a browser makes is independent of the others. But not every HTTP request is unrelated to state, so the browser and the server have to jointly maintain a state — this is the session mechanism. One approach: the first time the browser sends a request to the server, the server returns a sessionID to the browser, and every subsequent request from the browser carries that sessionID to verify the same user. Another approach: the server issues a token for user authentication and app authorization. This article mainly introduces two common login methods: third-party login and single sign-on (SSO).&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Security</category><category>DevOps</category><category>Authentication</category><category>SSO</category><category>R&amp;D</category><category>Architecture</category></item><item><title>Unified Login Service</title><link>https://www.chenshaowen.com/en/blog/unified-login-service.html</link><pubDate>Tue, 04 Apr 2017 10:20:45 +0000</pubDate><atom:modified>Tue, 04 Apr 2017 10:20:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/unified-login-service.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The platform currently includes multiple subsystems and multiple versions, and all versions use the same operations system. To make it easy for users to use multiple versions, we need to bind their QQ and WeChat accounts. In addition, to minimize the chance that a failure in some login system leaves users unable to use the APP, we need a unified account management &amp;amp; login service. That service is: [Unified Login Service]. It mainly includes the following features: binding users&amp;rsquo; QQ and WeChat accounts, supporting multiple login methods (QQ, WeChat), supporting operations-configured collaborator QQ (employees of the developer acting as the game&amp;rsquo;s agent), providing a unified login page &amp;amp; REST API, and supporting integration with systems in the xx domain.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Repost</category><category>Services</category><category>Authentication</category><category>Security</category><category>Architecture</category><category>R&amp;D</category></item><item><title>Permission Control in Django</title><link>https://www.chenshaowen.com/en/blog/django-permissions-control.html</link><pubDate>Sun, 22 Jan 2017 09:23:45 +0000</pubDate><atom:modified>Sun, 22 Jan 2017 09:23:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/django-permissions-control.html</guid><description>&lt;h2 id="1-django-built-in-permission-management"&gt;1. Django Built-in Permission Management&lt;/h2&gt;
+&lt;h3 id="11-permission-categories"&gt;1.1 Permission Categories&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;br /&gt;
+Used to define User A&amp;rsquo;s permission on Task.&lt;/li&gt;
+&lt;li&gt;User&lt;br /&gt;
+If User A has permission on Model B, then User A has the corresponding permission on all instances in Model B. The &lt;code&gt;user_permission&lt;/code&gt; field of the User object is used to manage the user&amp;rsquo;s permissions. Use &lt;code&gt;assign_perm&lt;/code&gt; to assign permissions to a User.&lt;/li&gt;
+&lt;li&gt;Group&lt;br /&gt;
+If Group C has permission on Model B, then all Users belonging to Group C have the corresponding permission on Model B.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id="12-configuration-and-implementation"&gt;1.2 Configuration and Implementation&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;Permission&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;After Django defines each model, by default it adds three permissions for that model: add, change, and delete. Custom permissions can be added manually when defining the model:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Development</category><category>Permissions</category><category>Python</category><category>R&amp;D</category><category>Learning</category><category>Security</category><category>RBAC</category><category>Authentication</category></item></channel></rss>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Services on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/services/</link><description>Recent content in Services on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sat, 05 Sep 2020 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/services/atom.xml" rel="self" type="application/rss+xml"/><item><title>Finally Here - GitHub Container Registry (ghcr.io)</title><link>https://www.chenshaowen.com/en/blog/github-container-registry.html</link><pubDate>Sat, 05 Sep 2020 00:00:00 +0000</pubDate><atom:modified>Sat, 05 Sep 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/github-container-registry.html</guid><description>&lt;h2 id="1-github-container-registry"&gt;1. Github Container Registry&lt;/h2&gt;
+&lt;p&gt;On September 1, GitHub announced that Github Container Registry had entered public beta, offering a free, unlimited-capacity Docker image registry service during the testing period.&lt;/p&gt;
+&lt;p&gt;No more worrying about docker.io wiping images out of the blue. How nice, how sweet!&lt;/p&gt;
+&lt;p&gt;GitHub is using hosted code repositories as its entry point and gradually covering the entire R&amp;amp;D toolchain to build a one-stop DevOps platform. Project management has Issues and Projects, package management has Packages, CI has Actions, knowledge management has Wiki — the coverage keeps widening.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>GitHub</category><category>Docker</category><category>Images</category><category>Services</category><category>Containers</category><category>Operations</category></item><item><title>Building Microservices</title><link>https://www.chenshaowen.com/en/blog/book/microservice-design.html</link><pubDate>Tue, 16 Apr 2019 08:47:38 +0000</pubDate><atom:modified>Tue, 16 Apr 2019 08:47:38 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/microservice-design.html</guid><description>&lt;p&gt;Author: [UK] Sam Newman&lt;/p&gt;
+&lt;p&gt;Publication year: 2016-5&lt;/p&gt;
+&lt;p&gt;ISBN: 9787115420268&lt;/p&gt;
+&lt;img src="https://www.chenshaowen.com/blog/images/2019/04/design-micro.jpg" style="width:300px;height:400px;"&gt;
+&lt;p&gt;Notes:&lt;/p&gt;
+&lt;p&gt;It mainly answers a series of questions about microservices. What microservices are, what characteristics they have, how systems evolve, how to divide services, and integration, deployment, and testing strategies.&lt;/p&gt;
+&lt;p&gt;It gives a fairly comprehensive introduction to microservices, and many of its views resonate with me. It suits developers who are dissatisfied with their current project and are about to try microservices. But even after you divide bounded contexts, whether you can ultimately adopt a microservices architecture still depends on whether you have the right staffing. With one person, go full-stack; with two, split frontend and backend; only with three should you consider microservices.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Services</category><category>Architecture</category></item><item><title>Stateless Services</title><link>https://www.chenshaowen.com/en/blog/stateless-service.html</link><pubDate>Wed, 03 Jan 2018 17:22:45 +0000</pubDate><atom:modified>Wed, 03 Jan 2018 17:22:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/stateless-service.html</guid><description>&lt;h2 id="1-problem-description"&gt;1. Problem Description&lt;/h2&gt;
+&lt;p&gt;Background: a SaaS application developed with Django, offering document services externally. Its search feature is implemented through Django Haystack.&lt;/p&gt;
+&lt;p&gt;Problem: &lt;strong&gt;the search feature is sometimes available and sometimes not&lt;/strong&gt;. After repeated testing, the available and unavailable states were found to alternate, each occurring with a probability of roughly 50%.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Django</category><category>Services</category><category>PaaS</category><category>SaaS</category></item><item><title>Building a Django Development Environment with Docker from Scratch (6) uWSGI, Django</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</link><pubDate>Sun, 24 Sep 2017 18:03:22 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 18:03:22 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-6.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;The django-devops-uwsgi directory holds the image build files that package uWSGI and Django. It installs the necessary packages such as uWSGI, pip, and virtualenv into the image.&lt;br&gt;&lt;br /&gt;
+When a container is created from the image, the start.sh script runs: it creates the Python virtual runtime environment, installs the dependency packages from Django&amp;rsquo;s requirements.txt, and finally starts uWSGI to listen on the port and wait for requests.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/app directory is where the Django code goes. Note that to reduce the directory nesting of the project, files that relate to the project as a whole, such as url and settings, were moved to the root directory.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/conf directory stores the uWSGI configuration and environment variables. The environment variables here include the pip source address and so on.&lt;/li&gt;
+&lt;li&gt;The django-devops-compose/www/env directory stores the Python virtual environment created by virtualenv. This avoids having to reinstall the dependency packages every time the container starts, which speeds up container startup.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;└── django-devops-uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── start.sh
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── app
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── manage.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── requirements.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── settings.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── static
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── urls.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── wsgi.py
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── common.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── uwsgi.ini
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── mysql
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ └── uwsgi
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-dockerfile"&gt;2. Dockerfile&lt;/h2&gt;
+&lt;p&gt;Image file: django-devops-uwsgi/Dockerfile&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (5) Nginx</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</link><pubDate>Sun, 24 Sep 2017 14:34:35 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 14:34:35 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-5.html</guid><description>&lt;h2 id="1-directory-structure"&gt;1. Directory Structure&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ └── nginx.repo
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;├── django-devops-compose
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── docker-compose.yml
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── www
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ ├── log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ ├── nginx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── access.log
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;│ │ │ ├── error.log
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;&lt;strong&gt;The Dockerfile for each service&amp;rsquo;s image is placed in its own folder. The django-devops-compose project finally assembles all the images; the ./www/ directory is mounted under each image&amp;rsquo;s /var/www/ directory, and is used to provide dynamic configuration information, the code directory, the data directory, and the log directory.&lt;/strong&gt;&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Nginx</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (4) Project Organization</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</link><pubDate>Sun, 24 Sep 2017 13:32:40 +0000</pubDate><atom:modified>Sun, 24 Sep 2017 13:32:40 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-4.html</guid><description>&lt;h2 id="1-deployment-architecture"&gt;1. Deployment Architecture&lt;/h2&gt;
+&lt;p&gt;The program processing flow when a browser visits a page:&lt;/p&gt;
+&lt;p&gt;(1) The browser sends a request to Nginx. If it matches a static URL on the Nginx side, for example files such as js, css, or 404.html under the /static directory, Nginx returns the file directly. Other request URLs are forwarded to uWSGI for processing via the uwsgi_pass configuration.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (3) Docker Compose</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</link><pubDate>Sat, 23 Sep 2017 19:56:03 +0000</pubDate><atom:modified>Sat, 23 Sep 2017 19:56:03 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-3.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker Compose is a Docker tool for defining and running complex applications. With Docker Compose, you can define a multi-container application in a single file, then use a single command to start your application and finish all the preparation work.&lt;/p&gt;
+&lt;p&gt;Docker Compose positions itself as &amp;lsquo;defining and running complex applications with Docker&amp;rsquo;. Its predecessor was Fig, and it is compatible with Fig template files.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (2) Dockerfile</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</link><pubDate>Fri, 22 Sep 2017 19:52:27 +0000</pubDate><atom:modified>Fri, 22 Sep 2017 19:52:27 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-2.html</guid><description>&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;A Dockerfile is a collection of instructions for building a Docker image. Docker reads Dockerfile instructions to build an image automatically. A Dockerfile is similar to a Makefile: both are text files that organize all the instructions in the order the image is built.&lt;/p&gt;
+&lt;p&gt;The command to build a Docker image:&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Django</category><category>Python</category><category>Services</category><category>Tools</category><category>R&amp;D</category><category>Operations</category></item><item><title>Packaging a Django Development Environment with Docker from Scratch (1) Setting Up the Environment</title><link>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</link><pubDate>Thu, 21 Sep 2017 09:38:47 +0000</pubDate><atom:modified>Thu, 21 Sep 2017 09:38:47 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-package-django-development-environments-using-docker-1.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Vagrant is suited to managing virtual machines, while Docker is suited to managing application environments. To better simulate a real runtime environment, this series of articles uses Docker and Docker Compose to build a development environment of Nginx + uWSGI + Django + MySQL + Redis + Rabbit.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-basic-concepts"&gt;1. Basic Concepts&lt;/h2&gt;
+&lt;p&gt;Docker is an open-source application container engine, written in Go and released under the Apache 2.0 license. Docker lets developers package an application together with its dependencies into a lightweight, portable container, and then publish it to a machine.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Docker</category><category>Services</category><category>Tools</category><category>Django</category><category>Python</category><category>R&amp;D</category><category>Operations</category></item><item><title>Free APP Domain Name Service Provided by the PaaS Platform</title><link>https://www.chenshaowen.com/en/blog/free-app-domain-name-service-of-paas-platform.html</link><pubDate>Tue, 05 Sep 2017 19:00:58 +0000</pubDate><atom:modified>Tue, 05 Sep 2017 19:00:58 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/free-app-domain-name-service-of-paas-platform.html</guid><description>&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Provider&lt;/th&gt;
+&lt;th&gt;Domain&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;Google App Engine&lt;/td&gt;
+&lt;td&gt;appspot.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Sina App Engine&lt;/td&gt;
+&lt;td&gt;sinaapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Baidu App Engine&lt;/td&gt;
+&lt;td&gt;duapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Heroku&lt;/td&gt;
+&lt;td&gt;herokuapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AWS Elastic Beanstalk&lt;/td&gt;
+&lt;td&gt;elasticbeanstalk.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;OpenShift&lt;/td&gt;
+&lt;td&gt;rhcloud.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;DaoCloud&lt;/td&gt;
+&lt;td&gt;daocloud.io second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;TenxCloud&lt;/td&gt;
+&lt;td&gt;tenxapp.com second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Alauda&lt;/td&gt;
+&lt;td&gt;myalauda.cn second-level domain&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Domain Names</category><category>Services</category><category>PaaS</category><category>Platform</category><category>Operations</category></item><item><title>Unified Login Service</title><link>https://www.chenshaowen.com/en/blog/unified-login-service.html</link><pubDate>Tue, 04 Apr 2017 10:20:45 +0000</pubDate><atom:modified>Tue, 04 Apr 2017 10:20:45 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/unified-login-service.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;The platform currently includes multiple subsystems and multiple versions, and all versions use the same operations system. To make it easy for users to use multiple versions, we need to bind their QQ and WeChat accounts. In addition, to minimize the chance that a failure in some login system leaves users unable to use the APP, we need a unified account management &amp;amp; login service. That service is: [Unified Login Service]. It mainly includes the following features: binding users&amp;rsquo; QQ and WeChat accounts, supporting multiple login methods (QQ, WeChat), supporting operations-configured collaborator QQ (employees of the developer acting as the game&amp;rsquo;s agent), providing a unified login page &amp;amp; REST API, and supporting integration with systems in the xx domain.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Repost</category><category>Services</category><category>Authentication</category><category>Security</category><category>Architecture</category><category>R&amp;D</category></item><item><title>Microservices Architecture</title><link>https://www.chenshaowen.com/en/blog/micro-service.html</link><pubDate>Sun, 25 Dec 2016 00:19:01 +0000</pubDate><atom:modified>Sun, 25 Dec 2016 00:19:01 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/micro-service.html</guid><description>&lt;h2 id="1-soa"&gt;1. SOA&lt;/h2&gt;
+&lt;p&gt;Service-Oriented Architecture (SOA) holds that a complex enterprise IT system should be divided along different, reusable granularities, organizing a group of functionally related service providers together to serve consumers. Its purpose is to solve the information silo problem caused by different IT resources within an enterprise being unable to interconnect.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Microservices</category><category>Services</category><category>Architecture</category><category>SOA</category><category>R&amp;D</category></item></channel></rss>

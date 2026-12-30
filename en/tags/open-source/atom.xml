@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Open Source on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/open-source/</link><description>Recent content in Open Source on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 01 Aug 2025 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/open-source/atom.xml" rel="self" type="application/rss+xml"/><item><title>Watch Him Rise, Watch Him Turn to Mud - KubeSphere</title><link>https://www.chenshaowen.com/en/blog/a-journey-with-kubesphere.html</link><pubDate>Fri, 01 Aug 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 01 Aug 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-journey-with-kubesphere.html</guid><description>&lt;h2 id="1-a-slap-in-the-face-deleting-the-repo-the-images-the-docs"&gt;1. A Slap in the Face: Deleting the Repo, the Images, the Docs&lt;/h2&gt;
+&lt;p&gt;On Ray&amp;rsquo;s last day at QingCloud as the project&amp;rsquo;s initiator, the frontend, docs, and images of the open source project KubeSphere were deleted, and users received an [Announcement on the Adjustment of the KubeSphere Open Source Project] through various channels.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>KubeSphere</category><category>Kubernetes</category><category>Open Source</category><category>Thoughts</category></item><item><title>Learning the Structure of Large Models Using Qwen as an Example</title><link>https://www.chenshaowen.com/en/blog/structure-of-large-models-with-qwen.html</link><pubDate>Sun, 09 Feb 2025 00:00:00 +0000</pubDate><atom:modified>Sun, 09 Feb 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/structure-of-large-models-with-qwen.html</guid><description>&lt;h2 id="1-introduction-to-the-qwen-model"&gt;1. Introduction to the Qwen Model&lt;/h2&gt;
+&lt;p&gt;In April 2023, Alibaba released the beta version of Qwen.&lt;/p&gt;
+&lt;p&gt;In December 2023, Alibaba open-sourced the first version of Qwen.&lt;/p&gt;
+&lt;p&gt;In September 2024, Alibaba released Qwen2.5.&lt;/p&gt;
+&lt;p&gt;In January 2025, Alibaba released Qwen 2.5-Max.&lt;/p&gt;
+&lt;p&gt;Qwen 2.5 is the latest series of the Qwen large language model. The reason it is called a series is that, after a pretrained model has been trained, we fine-tune, distill, prune, and quantize the model according to business scenarios and resource requirements to produce different models, so as to maximize the model&amp;rsquo;s value and strike a balance between performance and resource consumption for different purposes.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Qwen</category><category>LLM</category><category>AI</category><category>Learning</category><category>Architecture</category><category>Transformer</category><category>Open Source</category><category>R&amp;D</category></item><item><title>Documentation as Tooling - The Ops Tool</title><link>https://www.chenshaowen.com/en/blog/a-open-source-ops-tool-project.html</link><pubDate>Tue, 11 Apr 2023 00:00:00 +0000</pubDate><atom:modified>Tue, 11 Apr 2023 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-open-source-ops-tool-project.html</guid><description>&lt;h2 id="1-what-documentation-as-tooling-means"&gt;1. What Documentation as Tooling Means&lt;/h2&gt;
+&lt;p&gt;&amp;ldquo;Documentation as tooling, tooling as a product&amp;rdquo; is a slogan I have repeated many times in my previous blog posts.&lt;/p&gt;
+&lt;p&gt;A good document is no match for a tool that is pleasant to use. A script or a single command is more direct than reading documentation and can solve the problem faster. At the same time, a lot of documentation leaves readers dizzy with knowledge; when they are in an urgent window to solve a problem and cannot fill in their knowledge system in time, misunderstandings form easily.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Ops</category><category>Tools</category><category>Project</category><category>Open Source</category><category>Operations</category></item><item><title>How to Build the istio Project on CentOS 8</title><link>https://www.chenshaowen.com/en/blog/how-to-build-istio-under-centos.html</link><pubDate>Thu, 08 Apr 2021 00:00:00 +0000</pubDate><atom:modified>Thu, 08 Apr 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-build-istio-under-centos.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This article mainly describes how to build the &lt;a href="https://github.com/istio/istio"&gt;https://github.com/istio/istio&lt;/a&gt; project on CentOS 8.2 using local tools. Another approach is to use the &lt;code&gt;BUILD_WITH_CONTAINER&lt;/code&gt; parameter to build inside a container, which depends only on make and docker.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-install-and-upgrade-ruby--26"&gt;1. Install and Upgrade Ruby &amp;gt;= 2.6&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Install Ruby&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y ruby
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the Ruby version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ruby -v
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ruby 2.5.5p157 &lt;span class="o"&gt;(&lt;/span&gt;2019-03-15 revision 67260&lt;span class="o"&gt;)&lt;/span&gt; &lt;span class="o"&gt;[&lt;/span&gt;x86_64-linux&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Install RVM&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yum install -y tar
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl -sSL https://get.rvm.io &lt;span class="p"&gt;|&lt;/span&gt; bash -s stable
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;source&lt;/span&gt; /etc/profile.d/rvm.sh
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Install Ruby 2.6&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;rvm install 2.6
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;Check the Ruby version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ruby -v
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;ruby 2.6.6p146 &lt;span class="o"&gt;(&lt;/span&gt;2020-03-31 revision 67876&lt;span class="o"&gt;)&lt;/span&gt; &lt;span class="o"&gt;[&lt;/span&gt;x86_64-linux&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-install-fpm"&gt;2. Install FPM&lt;/h2&gt;
+&lt;p&gt;FPM is a packaging tool that can package source code into rpm, deb, pkg, and other formats. istio currently uses FPM.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>CentOS</category><category>Istio</category><category>Kubernetes</category><category>Operations</category><category>Learning</category><category>Service Mesh</category><category>Compilation</category><category>Open Source</category></item><item><title>The Road to Open Source for a ToB Startup - KubeSphere</title><link>https://www.chenshaowen.com/en/blog/the-road-to-open-source-for-tob.html</link><pubDate>Tue, 30 Mar 2021 00:00:00 +0000</pubDate><atom:modified>Tue, 30 Mar 2021 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-road-to-open-source-for-tob.html</guid><description>&lt;h2 id="1-an-open-source-centric-business-model"&gt;1. An Open-Source-Centric Business Model&lt;/h2&gt;
+&lt;p&gt;One of the charms of open source is its inclusiveness. It accepts people with all kinds of intentions — the engineer obsessed with technology, the merchant with ulterior motives, the volunteer passionate about public welfare, even the casual bystander — all of them can collide and mingle here, forming a force.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Open Source</category><category>ToB</category><category>Thoughts</category><category>KubeSphere</category><category>Kubernetes</category></item><item><title>The Cathedral and the Bazaar</title><link>https://www.chenshaowen.com/en/blog/book/musings-on-linux-and-open-source.html</link><pubDate>Tue, 16 Mar 2021 10:00:00 +0000</pubDate><atom:modified>Tue, 16 Mar 2021 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/book/musings-on-linux-and-open-source.html</guid><description>&lt;p&gt;Author: Eric S. Raymond (US)&lt;/p&gt;
+&lt;p&gt;Publisher: China Machine Press&lt;/p&gt;
+&lt;p&gt;Original title: The Cathedral &amp;amp; the Bazaar: Musings on Linux and Open Source by an Accidental Revolutionary&lt;/p&gt;
+&lt;p&gt;Translator: Wei Jianfan&lt;/p&gt;
+&lt;p&gt;Publication Year: 2014-5&lt;/p&gt;
+&lt;p&gt;ISBN: 9787111452478&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2021/03/musings-on-linux-and-open-source.jpg" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Notes:&lt;/p&gt;
+&lt;p&gt;The cathedral metaphor stands for a closed development model in which a handful of experts create the work and do not release it until it is finished; the bazaar metaphor stands for an agile development model of collective effort and small, rapid steps.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Books</category><category>Open Source</category><category>Community</category><category>Thoughts</category></item><item><title>At the Core of Open Source Is Managing and Operating a Community</title><link>https://www.chenshaowen.com/en/blog/the-core-of-open-source-is-community.html</link><pubDate>Mon, 09 Nov 2020 00:00:00 +0000</pubDate><atom:modified>Mon, 09 Nov 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/the-core-of-open-source-is-community.html</guid><description>&lt;h2 id="1-open-source-is-growing-more-and-more-popular"&gt;1. Open Source Is Growing More and More Popular&lt;/h2&gt;
+&lt;p&gt;The 2019 IDC North America Open Source Software Usage Survey showed that 71% of enterprises are using open source software, and 54% plan to expand their usage. The 2020 Red Hat Enterprise Open Source Survey showed that 95% of IT leaders consider enterprise open source critical to their enterprise infrastructure software strategy.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Thoughts</category><category>Open Source</category><category>Community</category><category>Operations</category><category>Cloud Native</category></item><item><title>A Complete Git Submission Process</title><link>https://www.chenshaowen.com/en/blog/a-complete-git-submission-process.html</link><pubDate>Tue, 19 May 2020 00:00:00 +0000</pubDate><atom:modified>Tue, 19 May 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/a-complete-git-submission-process.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;This is also a complete Git process for submitting a PR to an open source project.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-local-configuration"&gt;1. Local Configuration&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Set the commit user information&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git config --global user.name &lt;span class="s2"&gt;&amp;#34;username&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git config --global user.email &lt;span class="s2"&gt;&amp;#34;user@email.com&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;GPG configuration&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Reference: &lt;a href="https://www.chenshaowen.com/en/blog/git-skills-you-do-not-notice.html"&gt;GPG Verified Commits&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id="2-cloning-the-code"&gt;2. Cloning the Code&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;First fork the original repository&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Git</category><category>R&amp;D</category><category>Open Source</category><category>Learning</category></item><item><title>Open Source Is Refactoring the Business Model</title><link>https://www.chenshaowen.com/en/blog/open-source-is-refactoring-the-business-model.html</link><pubDate>Thu, 01 Aug 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 01 Aug 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/open-source-is-refactoring-the-business-model.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Adobe acquired Magento for $1.67 billion, Microsoft acquired GitHub for $7.5 billion, IBM acquired Red Hat for $34 billion — open source turns out to be a good business too. This article is mainly a record of, and some thoughts about, open source.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-what-open-source-is"&gt;1. What Open Source Is&lt;/h2&gt;
+&lt;h3 id="11-history"&gt;1.1 History&lt;/h3&gt;
+&lt;p&gt;In 1969, Bell Labs shared the Unix source code with the community, laying an important foundation for open source.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Open Source</category><category>Thoughts</category><category>Business Model</category><category>Industry</category><category>Business</category><category>ToB</category></item><item><title>How to Package a Python Package and Upload It to PyPI</title><link>https://www.chenshaowen.com/en/blog/how-to-pack-a-python-package-and-upload-it-to-pypi.html</link><pubDate>Fri, 06 Oct 2017 20:50:41 +0000</pubDate><atom:modified>Fri, 06 Oct 2017 20:50:41 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/how-to-pack-a-python-package-and-upload-it-to-pypi.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;Recently I have been thinking about how to improve development efficiency. From web crawlers to data processing, and then to artificial intelligence, Python&amp;rsquo;s strength lies in having a large set of out-of-the-box toolkits, so you do not have to reinvent the wheel, which greatly improves development efficiency. So why not modularize the functional pieces of a project and package them as reusable Python packages? This article is mainly about how to package a piece of functionality as a Python package and upload it to PyPI.&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Python</category><category>Django</category><category>Deployment</category><category>PyPI</category><category>R&amp;D</category><category>Open Source</category><category>Learning</category></item></channel></rss>

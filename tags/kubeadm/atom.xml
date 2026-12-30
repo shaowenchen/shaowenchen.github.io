@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Kubeadm on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/kubeadm/</link><description>Recent content in Kubeadm on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 10 Jun 2022 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/kubeadm/atom.xml" rel="self" type="application/rss+xml"/><item><title>如何更新 Kubernetes 证书</title><link>https://www.chenshaowen.com/blog/how-to-renew-kubernetes-certs-manually.html</link><pubDate>Fri, 10 Jun 2022 00:00:00 +0000</pubDate><atom:modified>Fri, 10 Jun 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-renew-kubernetes-certs-manually.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;在默认情况下，Kubernetes 的证书每隔一年需要 renew 一次，下面是记录的一次证书更新过程。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-查看证书"&gt;1. 查看证书&lt;/h2&gt;
+&lt;p&gt;在 Master 节点上查看证书过期时间:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubeadm certs check-expiration
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;低版本的集群下，执行命令会报错，可以执行命令: &lt;code&gt;kubeadm alpha certs check-expiration&lt;/code&gt;&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>证书</category><category>运维</category><category>安全</category><category>kubeadm</category><category>故障排查</category><category>学习</category></item><item><title>如何升级 Kubernetes 集群</title><link>https://www.chenshaowen.com/blog/how-upgrade-kubernetes-cluster.html</link><pubDate>Mon, 07 Mar 2022 00:00:00 +0000</pubDate><atom:modified>Mon, 07 Mar 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-upgrade-kubernetes-cluster.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;升级思路是，驱逐负载、摘除流量之后，先升级控制节点，后升级工作节点。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-查看集群版本"&gt;1. 查看集群版本&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;kubectl version
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Client Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;20&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.20.4&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;e87da0bd6e03ec3fea7933c4b5263d151aafd07c&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2021-02-18T16:12:00Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.15.8&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Server Version: version.Info&lt;span class="o"&gt;{&lt;/span&gt;Major:&lt;span class="s2"&gt;&amp;#34;1&amp;#34;&lt;/span&gt;, Minor:&lt;span class="s2"&gt;&amp;#34;22&amp;#34;&lt;/span&gt;, GitVersion:&lt;span class="s2"&gt;&amp;#34;v1.22.0&amp;#34;&lt;/span&gt;, GitCommit:&lt;span class="s2"&gt;&amp;#34;c2b5237ccd9c0f1d600d3072634ca66cefdf272f&amp;#34;&lt;/span&gt;, GitTreeState:&lt;span class="s2"&gt;&amp;#34;clean&amp;#34;&lt;/span&gt;, BuildDate:&lt;span class="s2"&gt;&amp;#34;2021-08-04T17:57:25Z&amp;#34;&lt;/span&gt;, GoVersion:&lt;span class="s2"&gt;&amp;#34;go1.16.6&amp;#34;&lt;/span&gt;, Compiler:&lt;span class="s2"&gt;&amp;#34;gc&amp;#34;&lt;/span&gt;, Platform:&lt;span class="s2"&gt;&amp;#34;linux/amd64&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;当前版本是 1.22，由于 kubeadm 不允许跨版本升级，这里准备升级到 1.23 。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>升级</category><category>运维</category><category>集群</category><category>kubeadm</category><category>故障排查</category><category>学习</category></item><item><title>Kubernetes 1.6.0 安装问题汇总</title><link>https://www.chenshaowen.com/blog/summary-of-installation-problems-for-kubernetes-1.6.0.html</link><pubDate>Fri, 20 Sep 2019 00:00:00 +0000</pubDate><atom:modified>Fri, 20 Sep 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/summary-of-installation-problems-for-kubernetes-1.6.0.html</guid><description>&lt;h2 id="1-cni-问题"&gt;1. CNI 问题&lt;/h2&gt;
+&lt;p&gt;错误日志&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;journalctl -u kubelet
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;...Unable to update cni config: No networks found in /etc/cni/net.d
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;由于没有安装 CNI ，需要移除 &lt;code&gt;/var/lib/kubelet/kubeadm-flags.env&lt;/code&gt; 参数中的&lt;code&gt;--network-plugin=cni&lt;/code&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;cat /var/lib/kubelet/kubeadm-flags.env
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;KUBELET_KUBEADM_ARGS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;--cgroup-driver=systemd --pod-infra-container-image=k8s.gcr.io/pause:3.1&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id="2-节点-notready"&gt;2. 节点 NotReady&lt;/h2&gt;
+&lt;p&gt;节点 NotReady 可能的原因有很多。通常会是网络、容器配置错误导致，需要逐一排查。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>安装</category><category>故障排查</category><category>运维</category><category>CNI</category><category>学习</category><category>kubeadm</category></item><item><title>使用 Kubeadm 安装 Kubernetes 集群</title><link>https://www.chenshaowen.com/blog/using-kubeadm-to-install-the-kubernetes-cluster.html</link><pubDate>Thu, 15 Aug 2019 00:00:00 +0000</pubDate><atom:modified>Thu, 15 Aug 2019 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-kubeadm-to-install-the-kubernetes-cluster.html</guid><description>&lt;h2 id="1-集群规划"&gt;1. 集群规划&lt;/h2&gt;
+&lt;p&gt;准备三个主机，一个 Master ，两个 Node。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;操作系统，CentOS 7&lt;/li&gt;
+&lt;li&gt;配置，2 Core 4 GB&lt;/li&gt;
+&lt;li&gt;Docker 版本，18.06.3&lt;/li&gt;
+&lt;li&gt;Kubernetes 版本，1.15.3&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;如果是购买的云主机，请将以下端口打开:&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Kubernetes</category><category>Kubeadm</category><category>安装</category><category>运维</category><category>集群</category><category>学习</category></item></channel></rss>

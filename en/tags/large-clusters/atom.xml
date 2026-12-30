@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Tags/Large Clusters on Shaowen Chen's Website</title><link>https://www.chenshaowen.com/en/tags/large-clusters/</link><description>Recent content in Tags/Large Clusters on Shaowen Chen's Website</description><generator>Hugo -- gohugo.io</generator><language>en</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Thu, 10 Nov 2022 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/en/tags/large-clusters/atom.xml" rel="self" type="application/rss+xml"/><item><title>Tekton Stress Testing and Build Cluster Parameter Optimization</title><link>https://www.chenshaowen.com/en/blog/tekton-stress-test-and-optimize-k8s-cluster.html</link><pubDate>Thu, 10 Nov 2022 00:00:00 +0000</pubDate><atom:modified>Thu, 10 Nov 2022 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/en/blog/tekton-stress-test-and-optimize-k8s-cluster.html</guid><description>&lt;h2 id="1-purpose-of-the-test"&gt;1. Purpose of the Test&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Tune the parameters of the build cluster&lt;/li&gt;
+&lt;li&gt;Probe the upper limit on the number of concurrent Tekton pipelines&lt;/li&gt;
+&lt;li&gt;Give the optimal concurrency limit for a single cluster&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-related-components-and-machine-configuration"&gt;2. Related Components and Machine Configuration&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Kubernetes version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;v1.21.4&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Tekton version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;v0.24.1, kept consistent with production&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;OpenEBS version&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;localpv version 3.3.0, kept consistent with production&lt;/p&gt;</description><dc:creator>WeChat Official Account</dc:creator><category>Tekton</category><category>Kubernetes</category><category>Stress Testing</category><category>Large Clusters</category><category>Optimization</category><category>CICD</category><category>Operations</category></item></channel></rss>

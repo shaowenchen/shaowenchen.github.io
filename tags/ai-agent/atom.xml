@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>AI Agent on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/ai-agent/</link><description>Recent content in AI Agent on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Sun, 27 Sep 2026 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/ai-agent/atom.xml" rel="self" type="application/rss+xml"/><item><title>更适合 VibeCoding 的应用部署平台 - AppLab</title><link>https://www.chenshaowen.com/blog/applab.html</link><pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 27 Sep 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/applab.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;这是一个开源项目 &lt;a href="https://github.com/shaowenchen/applab"&gt;https://github.com/shaowenchen/applab&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-使用-applab-开发一个应用"&gt;1. 使用 AppLab 开发一个应用&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;克隆仓库&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone https://x:xxx@applab.chenshaowen.com/applab/git/app.git
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;ul&gt;
+&lt;li&gt;让 Agent 开发&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;claude
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;描述需求之后，只需静静等待，会看到如下输出：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;span class="lnt"&gt;13
+&lt;/span&gt;&lt;span class="lnt"&gt;14
+&lt;/span&gt;&lt;span class="lnt"&gt;15
+&lt;/span&gt;&lt;span class="lnt"&gt;16
+&lt;/span&gt;&lt;span class="lnt"&gt;17
+&lt;/span&gt;&lt;span class="lnt"&gt;18
+&lt;/span&gt;&lt;span class="lnt"&gt;19
+&lt;/span&gt;&lt;span class="lnt"&gt;20
+&lt;/span&gt;&lt;span class="lnt"&gt;21
+&lt;/span&gt;&lt;span class="lnt"&gt;22
+&lt;/span&gt;&lt;span class="lnt"&gt;23
+&lt;/span&gt;&lt;span class="lnt"&gt;24
+&lt;/span&gt;&lt;span class="lnt"&gt;25
+&lt;/span&gt;&lt;span class="lnt"&gt;26
+&lt;/span&gt;&lt;span class="lnt"&gt;27
+&lt;/span&gt;&lt;span class="lnt"&gt;28
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;构建成功，镜像已产出（shaowenchen/applab:demo-myapp1-cb6c88944e41）。但 deploy 那次只是触发了构建，应用还没部署。再部署一次复用这个镜像。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 3s, ran &lt;span class="m"&gt;2&lt;/span&gt; shell commands
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;部署成功：1/1 就绪，0 次重启。现在对线上地址做端到端验证。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;线上服务已跑起来。现在测完整的上传→列表→下载→删除链路，重点验证中文文件名（走 filename*）和二进制的类型嗅探。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; Thought &lt;span class="k"&gt;for&lt;/span&gt; 2s, ran &lt;span class="m"&gt;1&lt;/span&gt; shell &lt;span class="nb"&gt;command&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;路径里的空格把我的 curl 参数拆散了，换个无空格的临时文件名。
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;⏺ Running &lt;span class="m"&gt;1&lt;/span&gt; shell command…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; ⎿ $ &lt;span class="nv"&gt;BASE&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;https://applab.chenshaowen.com/applab/apps/myapp1
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;hello 文件上传\n第二行\n&amp;#39;&lt;/span&gt; &amp;gt; /tmp/src.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nv"&gt;NAME&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;python3 -c &lt;span class="s2"&gt;&amp;#34;import urllib.parse;print(urllib.parse.quote(&amp;#39;测试 文档.txt&amp;#39;))&amp;#34;&lt;/span&gt;&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;#34;=== 上传中文名文本 ===&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; curl -sS -X POST &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$BASE&lt;/span&gt;&lt;span class="s2"&gt;/api/upload?name=&lt;/span&gt;&lt;span class="nv"&gt;$NAME&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; -H &lt;span class="s2"&gt;&amp;#34;Content-Type: text/plain&amp;#34;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt; --data-binary @/tm…
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✶ 部署上线… &lt;span class="o"&gt;(&lt;/span&gt;5m 42s · ↓ 61.0k tokens · thinking with medium effort&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 用 Python 重写文件上传服务
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改 Dockerfile 为单阶段 Python 构建
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 改前端上传为原始请求体
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✔ 删除 Go 源码并更新 README
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;◼ 推送构建并部署上线
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;不需要在各种 Web、Agent 端来回切换，基于一个 Git 仓库，在一个 CLI 端就能完成应用的完整开发和部署上线。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AppLab</category><category>VibeCoding</category><category>AI Agent</category><category>平台</category><category>部署</category><category>研发</category></item><item><title>你也可以这样落地 AI Agent - SOPS 篇</title><link>https://www.chenshaowen.com/blog/how-to-land-ai-agent-sops.html</link><pubDate>Sat, 28 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Sat, 28 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-land-ai-agent-sops.html</guid><description>&lt;h2 id="1-建立-sops-基本盘"&gt;1. 建立 SOPS 基本盘&lt;/h2&gt;
+&lt;p&gt;SOPS，Standard Operating Procedures，标准化操作程序。在我们进行的生产活动中，经常会有一些基础的、重复的操作流程，这些操作就是 SOPS。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>AI Agent</category><category>MCP</category><category>大模型</category><category>研发</category></item><item><title>OpenViking 使用与 OpenClaw 集成</title><link>https://www.chenshaowen.com/blog/openviking-usage-and-openclaw-integration.html</link><pubDate>Tue, 24 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Tue, 24 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/openviking-usage-and-openclaw-integration.html</guid><description>&lt;h2 id="1-openviking-简介"&gt;1. OpenViking 简介&lt;/h2&gt;
+&lt;h3 id="11-适用场景"&gt;1.1 适用场景&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;问题&lt;/th&gt;
+&lt;th&gt;OpenViking 的做法&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;上下文碎片化&lt;/td&gt;
+&lt;td&gt;用文件系统范式统一管理：记忆、资源、技能都映射到 &lt;code&gt;viking://&lt;/code&gt; 虚拟目录，像管理文件一样管理上下文&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Token 消耗大&lt;/td&gt;
+&lt;td&gt;L0/L1/L2 分层：L0 摘要约 100 token 做检索，L1 概览约 2k token 做决策，L2 按需加载全文，显著节省成本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;检索效果差&lt;/td&gt;
+&lt;td&gt;目录递归检索：先向量定位到高分区目录，再在目录内递归细化，结合语义与层级结构，提升准确率&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;检索不可观测&lt;/td&gt;
+&lt;td&gt;检索路径对应明确 URI，支持可视化检索轨迹，便于调试和优化&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;记忆难以迭代&lt;/td&gt;
+&lt;td&gt;自动会话管理：对话结束后自动压缩、归档，并用 LLM 抽取长期记忆写入 &lt;code&gt;user/memories&lt;/code&gt;、&lt;code&gt;agent/memories&lt;/code&gt;，越用越准&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3 id="12-核心概念"&gt;1.2 核心概念&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;三种上下文类型&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Resource（用户添加的知识与文档）、Memory（用户/Agent 的记忆）、Skill（可调用的能力），统一用 Viking URI 组织&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>OpenViking</category><category>OpenClaw</category><category>AI Agent</category></item><item><title>如何远程给OpenClaw发送消息</title><link>https://www.chenshaowen.com/blog/how-to-send-messages-to-openclaw-remotely.html</link><pubDate>Thu, 05 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 05 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-send-messages-to-openclaw-remotely.html</guid><description>&lt;h2 id="1-配置-hooks"&gt;1. 配置 hooks&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;在 openclaw.json 中配置 hooks&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;hooks&amp;#34;&lt;/span&gt;: &lt;span class="o"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;enabled&amp;#34;&lt;/span&gt;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;token&amp;#34;&lt;/span&gt;: &lt;span class="s2"&gt;&amp;#34;xxx&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;path&amp;#34;&lt;/span&gt;: &lt;span class="s2"&gt;&amp;#34;/openclaw/hooks&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;allowRequestSessionKey&amp;#34;&lt;/span&gt;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="s2"&gt;&amp;#34;allowedAgentIds&amp;#34;&lt;/span&gt;: &lt;span class="o"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;*&amp;#34;&lt;/span&gt;&lt;span class="o"&gt;]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="o"&gt;}&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;参考 &lt;code&gt;https://docs.openclaw.ai/automation/webhook&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;这里的 token 不能与 gateway 的 token 相同。&lt;/p&gt;
+&lt;h2 id="2-发送消息"&gt;2. 发送消息&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt; 1
+&lt;/span&gt;&lt;span class="lnt"&gt; 2
+&lt;/span&gt;&lt;span class="lnt"&gt; 3
+&lt;/span&gt;&lt;span class="lnt"&gt; 4
+&lt;/span&gt;&lt;span class="lnt"&gt; 5
+&lt;/span&gt;&lt;span class="lnt"&gt; 6
+&lt;/span&gt;&lt;span class="lnt"&gt; 7
+&lt;/span&gt;&lt;span class="lnt"&gt; 8
+&lt;/span&gt;&lt;span class="lnt"&gt; 9
+&lt;/span&gt;&lt;span class="lnt"&gt;10
+&lt;/span&gt;&lt;span class="lnt"&gt;11
+&lt;/span&gt;&lt;span class="lnt"&gt;12
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;curl --location &lt;span class="s1"&gt;&amp;#39;https://xxx.com/openclaw/hooks/agent&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--header &lt;span class="s1"&gt;&amp;#39;Content-Type: application/json&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--header &lt;span class="s1"&gt;&amp;#39;Authorization: Bearer xxx&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="se"&gt;&lt;/span&gt;--data &lt;span class="s1"&gt;&amp;#39;{
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;message&amp;#34;: &amp;#34;介绍下自己，将消息发送到 https://xxx.com/api/v1/webhook/send?key=xxx&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;agentId&amp;#34;: &amp;#34;main&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;sessionKey&amp;#34;: &amp;#34;hooks-api-002&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;wakeMode&amp;#34;: &amp;#34;now&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;deliver&amp;#34;: true,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;thinking&amp;#34;: &amp;#34;low&amp;#34;,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt; &amp;#34;timeoutSeconds&amp;#34;: 120
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="s1"&gt;}&amp;#39;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;由于以上请求是异步的，响应中只有 runId，但又没有接口查询结果，所以让 OpenClaw 将结果发送到指定的 webhook 地址。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>OpenClaw</category><category>消息</category><category>自动化</category><category>运维</category><category>AI Agent</category></item><item><title>使用 Skills 和 MCP 扩展 OpenClaw</title><link>https://www.chenshaowen.com/blog/using-skills-and-mcp-to-extend-openclaw.html</link><pubDate>Sun, 01 Mar 2026 00:00:00 +0000</pubDate><atom:modified>Sun, 01 Mar 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-skills-and-mcp-to-extend-openclaw.html</guid><description>&lt;h2 id="1-什么是-skills"&gt;1. 什么是 Skills&lt;/h2&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;openclaw skills list
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Skills &lt;span class="o"&gt;(&lt;/span&gt;7/51 ready&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;OpenClaw 内置有一些 skills，可以通过 &lt;code&gt;openclaw skills list&lt;/code&gt; 查看。&lt;/p&gt;
+&lt;p&gt;在 &lt;a href="https://github.com/openclaw/openclaw/tree/main/skills"&gt;https://github.com/openclaw/openclaw/tree/main/skills&lt;/a&gt; 可以查看到这些 Skills 具体实现。Skills 文件中主要描述的是 Skills 的元数据、什么时候适用、什么时候不适用、怎么配置和使用。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>AI Agent</category><category>Skills</category><category>MCP</category><category>OpenClaw</category><category>运维</category><category>学习</category></item><item><title>Cursor 之下，何以立足</title><link>https://www.chenshaowen.com/blog/how-to-survive-in-the-cursor-world.html</link><pubDate>Sun, 01 Feb 2026 10:00:00 +0000</pubDate><atom:modified>Sun, 01 Feb 2026 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/how-to-survive-in-the-cursor-world.html</guid><description>&lt;h2 id="1-ai-ide-引起的量变"&gt;1. AI IDE 引起的量变&lt;/h2&gt;
+&lt;p&gt;AI 生成了大量代码引入工程。AI IDE 实在太好用，从之前的命名补全，到函数实现的生成，再到现在整个功能代码的交付。甚至你不需要会写代码，通过聊天对话，也能完成很多的软件迭代任务，代码交付从未如此简单。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>思考</category><category>AI</category><category>AI Agent</category><category>智能体</category><category>Cursor</category></item><item><title>你也可以这样落地 AI Agent - MCP 篇</title><link>https://www.chenshaowen.com/blog/using-mcp-to-power-ai-agent.html</link><pubDate>Thu, 29 Jan 2026 00:00:00 +0000</pubDate><atom:modified>Thu, 29 Jan 2026 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-mcp-to-power-ai-agent.html</guid><description>&lt;h2 id="1-mcp-是什么"&gt;1. MCP 是什么&lt;/h2&gt;
+&lt;p&gt;MCP 是 Model Context Protocol 的缩写，是一个用于在模型和应用程序之间传递上下文的协议。&lt;/p&gt;
+&lt;p&gt;MCP 最大的价值是，在模型大战快结束，AI 应用爆发前夕，让开发者们对模型之外的能力调用有了统一的标准。如果模型、服务商各自定制一套协议，应用开发者们将面临巨大的学习成本、维护成本。同时，有了 MCP，存量的服务能力可以被复用，这无疑大大扩展了 AI 应用的边界。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>AI Agent</category><category>MCP</category><category>大模型</category><category>研发</category></item><item><title>你也可以这样落地 AI Agent - 运维事件篇</title><link>https://www.chenshaowen.com/blog/using-ops-event-to-power-ai-agent.html</link><pubDate>Wed, 14 Jan 2026 10:00:00 +0000</pubDate><atom:modified>Wed, 14 Jan 2026 10:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/using-ops-event-to-power-ai-agent.html</guid><description>&lt;h2 id="1-为什么是运维事件"&gt;1. 为什么是运维事件&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;更小的入侵性&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Metrics、Log 维度的观测数据，运维团队通常都有所沉淀。运维事件可以是一个新的切入点，在不影响现有系统稳定性的情况下，引入新的运维能力。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI Agent</category><category>AI</category><category>运维</category><category>大模型</category></item><item><title>你也可以这样落地 AI Agent - 案例篇</title><link>https://www.chenshaowen.com/blog/some-case-of-ai-agent.html</link><pubDate>Sat, 29 Nov 2025 00:00:00 +0000</pubDate><atom:modified>Sat, 29 Nov 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/some-case-of-ai-agent.html</guid><description>&lt;h2 id="1-处理确定故障"&gt;1. 处理确定故障&lt;/h2&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/12/agent-example1.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;对于有具体处理方式的故障，直接使用 Agent 处理，发通知周知即可。&lt;/p&gt;
+&lt;p&gt;类似的自动处理，我们有应用层的异常负载删除、节点层的磁盘清理、GPU 掉卡屏蔽卡、屏蔽节点等。先找出团队中遇到得最多、需要最多人力的事情，对其进行自动化处理。你可以认为，此时 Agent 就是 LLM + SOP，模型帮你选择合适的标准流程处理标准的故障得到标准结果。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>AI</category><category>AI Agent</category><category>大模型</category><category>运维</category><category>自动化</category></item><item><title>Opscli 支持 MCP 提供 Cline\Cursor 集成</title><link>https://www.chenshaowen.com/blog/opscli-support-mcp-provide-cline-cursor-integration.html</link><pubDate>Fri, 04 Apr 2025 00:00:00 +0000</pubDate><atom:modified>Fri, 04 Apr 2025 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/opscli-support-mcp-provide-cline-cursor-integration.html</guid><description>&lt;h2 id="1-cline-使用-ops"&gt;1. Cline 使用 Ops&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;查询有哪些集群&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/04/cline-mcp-1.png" alt=""&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;获取节点的详情&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://www.chenshaowen.com/blog/images/2025/04/cline-mcp-2.png" alt=""&gt;&lt;/p&gt;
+&lt;p&gt;Case 非常简单但数据真实，说明 Cline 已经能够对接 Ops 进行运维操作。至于更复杂的一些 Case 需要更多测试。具体的玩法可能在于: 给定一些特定的 Workspace 作为上下文信息、设置自定义的指令强化某些特征等。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>Ops</category><category>Cline</category><category>Cursor</category><category>AI Agent</category><category>MCP</category><category>运维</category></item></channel></rss>

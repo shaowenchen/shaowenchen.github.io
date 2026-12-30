@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>运营 on 陈少文的网站</title><link>https://www.chenshaowen.com/tags/%E8%BF%90%E8%90%A5/</link><description>Recent content in 运营 on 陈少文的网站</description><generator>Hugo -- gohugo.io</generator><language>zh</language><copyright>&amp;copy;2016 - {year}, All Rights Reserved.</copyright><lastBuildDate>Fri, 18 Dec 2020 00:00:00 +0000</lastBuildDate><sy:updatePeriod>weekly</sy:updatePeriod><atom:link href="https://www.chenshaowen.com/tags/%E8%BF%90%E8%90%A5/atom.xml" rel="self" type="application/rss+xml"/><item><title>运营不再是拍脑袋的事</title><link>https://www.chenshaowen.com/blog/make-decisions-through-data.html</link><pubDate>Fri, 18 Dec 2020 00:00:00 +0000</pubDate><atom:modified>Fri, 18 Dec 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/make-decisions-through-data.html</guid><description>&lt;blockquote&gt;
+&lt;p&gt;更多的技巧，请持续关注本文的更新。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id="1-运营不再是拍脑袋的事"&gt;1. 运营不再是拍脑袋的事&lt;/h2&gt;
+&lt;p&gt;万物互联，互联网对物理世界的建模越来越准确。我们的地理位置、行动轨迹、在电子设备上的操作都在被记录。如果能汇集各大厂商的用户画像，我们的数字版就出来了。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>数据</category><category>数据化</category><category>思考</category><category>策略</category><category>经营</category><category>运营</category><category>决策</category><category>数据分析</category></item><item><title>开源的核心是管理和运营社区</title><link>https://www.chenshaowen.com/blog/the-core-of-open-source-is-community.html</link><pubDate>Mon, 09 Nov 2020 00:00:00 +0000</pubDate><atom:modified>Mon, 09 Nov 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-core-of-open-source-is-community.html</guid><description>&lt;h2 id="1-开源越来越受欢迎"&gt;1. 开源越来越受欢迎&lt;/h2&gt;
+&lt;p&gt;2019 年的 IDC 北美开源软件使用调查显示，71% 的企业正在使用开源软件，54% 的企业计划扩大使用范围。2020 年的 RedHat 企业开源现状调查显示，有 95% 的 IT 领导者认为企业开源对于企业基础架构软件战略至关重要。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>思考</category><category>开源</category><category>社区</category><category>运营</category><category>云原生</category></item><item><title>研发如练兵，运营如用兵</title><link>https://www.chenshaowen.com/blog/the-strategy-for-rd-and-ops.html</link><pubDate>Sun, 14 Jun 2020 00:00:00 +0000</pubDate><atom:modified>Sun, 14 Jun 2020 00:00:00 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/the-strategy-for-rd-and-ops.html</guid><description>&lt;h2 id="1-思想驱动行为"&gt;1. 思想驱动行为&lt;/h2&gt;
+&lt;p&gt;思想驱动行为，行为产生效益。接人、待物、处事来源于文化，不会因为技术的迅猛发展而产生跃变。拥有悠久历史的中华民族，沉淀了极具韧性的思想智慧。王朝更迭，政治更替，都打不到她。即使用武力征服，最终也会被同化。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>研发</category><category>思考</category><category>团队</category><category>管理</category><category>运营</category><category>文化</category></item><item><title>GrowingIO 数据采集字段分析</title><link>https://www.chenshaowen.com/blog/growingio-collect-js-field-analysis.html</link><pubDate>Tue, 08 Aug 2017 22:01:35 +0000</pubDate><atom:modified>Tue, 08 Aug 2017 22:01:35 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/growingio-collect-js-field-analysis.html</guid><description>&lt;h2 id="1-字段含义"&gt;1. 字段含义&lt;/h2&gt;
+&lt;h3 id="11-u-用户id"&gt;1.1 u， 用户ID&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="nx"&gt;cookie&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;has&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;gr_user_id&lt;/span&gt;&lt;span class="p"&gt;){&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//使用 cookie 中的 gr_user_id 有效期十年
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;else&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//按照 &amp;#34;xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&amp;#34; 格式，随机生成一个 gr_user_id
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="12-s会话id"&gt;1.2 s，会话ID&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;span class="lnt"&gt;2
+&lt;/span&gt;&lt;span class="lnt"&gt;3
+&lt;/span&gt;&lt;span class="lnt"&gt;4
+&lt;/span&gt;&lt;span class="lnt"&gt;5
+&lt;/span&gt;&lt;span class="lnt"&gt;6
+&lt;/span&gt;&lt;span class="lnt"&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="nx"&gt;cookie&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;has&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;gr_session_id_&lt;/span&gt;&lt;span class="p"&gt;){&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//使用 cookie 中的 gr_session_id_
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt; &lt;span class="c1"&gt;//gr_session_id_，的有效期为 100 分钟
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;else&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &lt;span class="c1"&gt;//按照 &amp;#34;xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx&amp;#34; 格式，随机生成一个 gr_session_id_
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id="13-t事件类型"&gt;1.3 t，事件类型&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;imp，显示&lt;/li&gt;
+&lt;li&gt;vst，访问&lt;/li&gt;
+&lt;li&gt;clck，点击&lt;/li&gt;
+&lt;li&gt;chng，变更&lt;/li&gt;
+&lt;li&gt;sbmt，提交&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="14-tm当前时间"&gt;1.4 tm，当前时间&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;div class="chroma"&gt;
+&lt;table class="lntable"&gt;&lt;tr&gt;&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code&gt;&lt;span class="lnt"&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class="lntd"&gt;
+&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-javascript" data-lang="javascript"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="nb"&gt;Date&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;now&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;数据发出时，浏览器当前时间。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>数据</category><category>前端</category><category>分析</category><category>埋点</category><category>运营</category><category>研发</category><category>学习</category><category>数据采集</category></item><item><title>运营埋点与方案设计</title><link>https://www.chenshaowen.com/blog/operation-buried-point-and-design.html</link><pubDate>Fri, 21 Jul 2017 13:34:15 +0000</pubDate><atom:modified>Fri, 21 Jul 2017 13:34:15 +0000</atom:modified><guid>https://www.chenshaowen.com/blog/operation-buried-point-and-design.html</guid><description>&lt;h2 id="1-名词解释"&gt;1. 名词解释&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;xpath ： 分为精确路径和概略路径两种做法。精确路径 ： body&amp;gt;div[0]&amp;gt;div[3]&amp;gt;ul&amp;gt;li[5]&amp;gt;a[0] ，从被点击的元素不断向上查找到根节点，并记录过程中每个节点。概略路径：body&amp;gt;div.header&amp;gt;div.nav&amp;gt;a[23]，在前者的基础上省略上溯路径中非白名单中的节点。&lt;/li&gt;
+&lt;li&gt;瞬发事件：点击等。&lt;/li&gt;
+&lt;li&gt;持续事件：页面滚动等。&lt;/li&gt;
+&lt;li&gt;全量日志：对页面采集到的所有事件进行上报。&lt;/li&gt;
+&lt;li&gt;埋点： 植入代码，对用户的行为进行记录。&lt;/li&gt;
+&lt;li&gt;点击埋点：用户进行了点击、刷新、触碰等主动操作后，打点。 例如：用户点击“注册”按钮，向服务器发送一条日志。&lt;/li&gt;
+&lt;li&gt;曝光埋点：当被埋点的数据得到展示的时候，打点。页面曝光，页面被展示的时候，打点。局部曝光，例如：用户浏览首页，看完第一屏，意犹未尽，于是翻页了，这时候发送一条曝光日志，表示第二屏的内容被用户看到了。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id="2-前端埋点"&gt;2. 前端埋点&lt;/h2&gt;
+&lt;h3 id="21-代码埋点"&gt;2.1 代码埋点&lt;/h3&gt;
+&lt;p&gt;在代码中，直接植入数据收集代码，抓取用户行为数据后上传。&lt;/p&gt;</description><dc:creator>陈少文</dc:creator><category>数据</category><category>设计</category><category>方案</category><category>研发</category><category>埋点</category><category>运营</category><category>学习</category><category>数据分析</category></item></channel></rss>
